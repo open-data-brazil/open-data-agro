@@ -1,12 +1,14 @@
 {
   "datasetId": "argentina.bcra-cambio",
   "endpoints": [
-    "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/USD?fechaDesde=2024-01-01\u0026fechaHasta=2026-12-01",
+    "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/USD?fechaDesde=2024-01-01\u0026fechaHasta=2026-12-03",
     "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
   ],
-  "consecutiveFailureDays": 0,
+  "consecutiveFailureDays": 1,
+  "firstFailureDate": "2026-12-03",
+  "lastFailureDate": "2026-12-03",
   "lastSuccessDate": "2026-12-01",
-  "severity": "ok",
-  "message": "Official source responded successfully (sample probe).",
+  "severity": "warning",
+  "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 400 for https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/USD?fechaDesde=2024-01-01\u0026fechaHasta=2026-12-03)",
   "lastSampleSha256": "2ad71237f9a582bdf20c5b61530b153bd20b0a4a91f95e52ab1212e4ea0054bd"
 }
