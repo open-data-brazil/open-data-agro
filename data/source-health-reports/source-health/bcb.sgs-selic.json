@@ -1,12 +1,14 @@
 {
   "datasetId": "bcb.sgs-selic",
   "endpoints": [
-    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?dataFinal=11%2F12%2F2026\u0026dataInicial=11%2F09%2F2026\u0026formato=json",
+    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?dataFinal=12%2F12%2F2026\u0026dataInicial=12%2F09%2F2026\u0026formato=json",
     "https://dadosabertos.bcb.gov.br/"
   ],
-  "consecutiveFailureDays": 0,
+  "consecutiveFailureDays": 1,
+  "firstFailureDate": "2026-12-12",
+  "lastFailureDate": "2026-12-12",
   "lastSuccessDate": "2026-12-11",
-  "severity": "ok",
-  "message": "Official source responded successfully (sample probe).",
+  "severity": "warning",
+  "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?dataFinal=12%2F12%2F2026\u0026dataInicial=12%2F09%2F2026\u0026formato=json)",
   "lastSampleSha256": "c8e5303dc582c8d7864c54b6d3a365feb820c2a505d1e570002e991b314336fc"
 }
