@@ -2,195 +2,72 @@
 
 ### Source health probe
 
-- Executed at: 2026-12-12T17:56:27Z
-- Run date: 2026-12-12
+- Executed at: 2026-12-13T17:06:25Z
+- Run date: 2026-12-13
 - Datasets probed: 131
-- OK: 69 · Warning: 52 · Critical: 10
-- Updated samples: 19
-- Deprecated (2+ days): 10
+- OK: 110 · Warning: 3 · Critical: 18
+- Updated samples: 23
+- Deprecated (2+ days): 18
 
 ### Source health alerts
 
-- **anp.combustiveis-precos-medios-municipios** (warning, day 1): Possible link deprecation — official source unreachable after retries. (fetch LPC listing: Get "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas": dial tcp 161.148.164.31:443: i/o timeout)
-  - https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas
-- **anp.combustiveis-precos-postos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (fetch LPC listing: Get "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas": dial tcp 161.148.164.31:443: i/o timeout)
-  - https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas
-- **anp.etanol-precos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (fetch LPC listing: Get "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas": dial tcp 161.148.164.31:443: i/o timeout)
-  - https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas
-  - https://www.gov.br/anp/pt-br/assuntos/precos-e-indices/precos-de-combustiveis
-- **bcb.cim-agro-credito-rural** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json)
-  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json
+- **antt.volume-trafego-pedagio** (warning, day 1): Possible link deprecation — official source unreachable after retries. (parse ckan response: invalid character '<' looking for beginning of value)
+  - https://dados.antt.gov.br/dataset/volume-trafego-praca-pedagio
+- **antt.receita-por-praca** (warning, day 1): Possible link deprecation — official source unreachable after retries. (parse ckan response: invalid character '<' looking for beginning of value)
+  - https://dados.antt.gov.br/dataset/receita-por-praca
+- **antt.pracas-pedagio** (warning, day 1): Possible link deprecation — official source unreachable after retries. (parse ckan response: invalid character '<' looking for beginning of value)
+  - https://dados.antt.gov.br/dataset/praca-de-pedagio
+- **bcb.cim-agro-credito-rural** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 502 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json)
+  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json
   - https://www.bcb.gov.br/publicacoes/cim
-- **bcb.sgs-ipca** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json)
-  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json
+- **bcb.sgs-ipca** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json)
+  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json
   - https://dadosabertos.bcb.gov.br/
-- **bcb.sgs-ipca-12m** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json)
-  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json
+- **bcb.sgs-ipca-12m** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json)
+  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json
   - https://dadosabertos.bcb.gov.br/
-- **bcb.sgs-ptax-usd-venda** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json)
-  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json
+- **bcb.sgs-ptax-usd-venda** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 502 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json)
+  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json
   - https://dadosabertos.bcb.gov.br/
-- **bcb.sgs-ptax-usd-compra** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.10813/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json)
-  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.10813/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json
+- **bcb.sgs-ptax-usd-compra** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 502 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.10813/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json)
+  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.10813/dados?dataFinal=13%2F12%2F2026&dataInicial=13%2F09%2F2026&formato=json
   - https://dadosabertos.bcb.gov.br/
-- **bcb.sgs-igpm** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json)
-  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json
-  - https://dadosabertos.bcb.gov.br/
-- **bcb.sgs-selic** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 503 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json)
-  - https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?dataFinal=12%2F12%2F2026&dataInicial=12%2F09%2F2026&formato=json
-  - https://dadosabertos.bcb.gov.br/
-- **bndes.desembolsos-linhas-agro** (warning, day 1): Possible link deprecation — official source unreachable after retries. (ckan package_show: Get "https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos": dial tcp 200.225.101.94:443: connect: connection refused)
+- **bndes.desembolsos-linhas-agro** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (ckan package_show: Get "https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos": dial tcp 200.225.101.94:443: connect: connection refused)
   - https://dadosabertos.bndes.gov.br/dataset/desembolsos
-- **bndes.financiamento-agro** (warning, day 1): Possible link deprecation — official source unreachable after retries. (ckan package_show: Get "https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos": dial tcp 200.225.101.94:443: connect: connection refused)
+- **bndes.financiamento-agro** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (ckan package_show: Get "https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos": dial tcp 200.225.101.94:443: connect: connection refused)
   - https://dadosabertos.bndes.gov.br/dataset/desembolsos
-- **cepea.soja-paranagua** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/soja/soja-indicador-cepea-esalq-porto-paranagua)
+- **cepea.soja-paranagua** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/soja/soja-indicador-cepea-esalq-porto-paranagua)
   - https://www.noticiasagricolas.com.br/cotacoes/soja/soja-indicador-cepea-esalq-porto-paranagua
   - https://www.cepea.org.br/br/indicador/soja.aspx
-- **cepea.soja-parana** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/soja/indicador-cepea-esalq-soja-parana)
+- **cepea.soja-parana** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/soja/indicador-cepea-esalq-soja-parana)
   - https://www.noticiasagricolas.com.br/cotacoes/soja/indicador-cepea-esalq-soja-parana
   - https://www.cepea.org.br/br/indicador/soja.aspx
-- **cepea.milho** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho)
+- **cepea.milho** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho)
   - https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho
   - https://www.cepea.org.br/br/indicador/milho.aspx
-- **cepea.boi-gordo** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/boi-gordo/boi-gordo-indicador-esalq-bmf)
+- **cepea.boi-gordo** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://www.noticiasagricolas.com.br/cotacoes/boi-gordo/boi-gordo-indicador-esalq-bmf)
   - https://www.noticiasagricolas.com.br/cotacoes/boi-gordo/boi-gordo-indicador-esalq-bmf
   - https://www.cepea.org.br/br/indicador/boi-gordo.aspx
-- **dnit.condicoes-conservacao-rodovias** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=condicoes-do-pavimento": dial tcp 189.9.19.9:443: i/o timeout)
+- **dnit.condicoes-conservacao-rodovias** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=condicoes-do-pavimento": dial tcp 189.9.19.9:443: i/o timeout)
   - https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=condicoes-do-pavimento
   - https://servicos.dnit.gov.br/dadosabertos/dataset/condicoes-do-pavimento
-- **dnit.snv-rodovias-federais** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias": dial tcp 189.9.19.9:443: i/o timeout)
+- **dnit.snv-rodovias-federais** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias": dial tcp 189.9.19.9:443: i/o timeout)
   - https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias
   - https://servicos.dnit.gov.br/dadosabertos/dataset/jurisdicao-de-vias
-- **ibama.sisfogo-incendios** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://dadosabertos.ibama.gov.br/dados/SISFOGO/ROI.csv)
-  - https://dadosabertos.ibama.gov.br/dados/SISFOGO/ROI.csv
-  - https://dadosabertos.ibama.gov.br/dataset/sisfogo-incendios-florestais
-- **ibama.licencas-ambientais** (critical, day 4): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama)
+- **ibama.licencas-ambientais** (critical, day 5): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 502 for https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama)
   - https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama
   - https://dadosabertos.ibama.gov.br/dataset/licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama
-- **ibama.autos-infracao** (critical, day 4): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 403 for https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=fiscalizacao-auto-de-infracao)
+- **ibama.autos-infracao** (critical, day 5): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 502 for https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=fiscalizacao-auto-de-infracao)
   - https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=fiscalizacao-auto-de-infracao
   - https://dadosabertos.ibama.gov.br/dataset/fiscalizacao-auto-de-infracao
-- **ibge.censo-agro-estabelecimentos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/6878/n3/all/p/2017/v/all)
-  - https://apisidra.ibge.gov.br/values/t/6878/n3/all/p/2017/v/all
-  - https://censoagro2017.ibge.gov.br/
-- **ibge.pnad-continua-rural** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/6385/n3/11,12,13,14,15,16,17/p/last%201/v/all)
-  - https://apisidra.ibge.gov.br/values/t/6385/n3/11,12,13,14,15,16,17/p/last%201/v/all
-  - https://sidra.ibge.gov.br/pesquisa/pnad
-- **ibge.localidades-municipios** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome)
-  - https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome
-  - https://servicodados.ibge.gov.br/api/docs/localidades
-- **ibge.localidades-ufs** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome)
-  - https://servicodados.ibge.gov.br/api/v1/localidades/estados?orderBy=nome
-  - https://servicodados.ibge.gov.br/api/docs/localidades
-- **ibge.localidades-regioes** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/v1/localidades/regioes?orderBy=nome)
-  - https://servicodados.ibge.gov.br/api/v1/localidades/regioes?orderBy=nome
-  - https://servicodados.ibge.gov.br/api/docs/localidades
-- **ibge.localidades-mesorregioes** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/v1/localidades/mesorregioes?orderBy=nome)
-  - https://servicodados.ibge.gov.br/api/v1/localidades/mesorregioes?orderBy=nome
-  - https://servicodados.ibge.gov.br/api/docs/localidades
-- **ibge.localidades-microrregioes** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/v1/localidades/microrregioes?orderBy=nome)
-  - https://servicodados.ibge.gov.br/api/v1/localidades/microrregioes?orderBy=nome
-  - https://servicodados.ibge.gov.br/api/docs/localidades
-- **ibge.lspa-area-producao** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/6588/n3/in%20n3%2011/p/202512/v/109/c48/39443)
-  - https://apisidra.ibge.gov.br/values/t/6588/n3/in%20n3%2011/p/202512/v/109/c48/39443
-  - https://sidra.ibge.gov.br/pesquisa/lspa
-- **ibge.pam-area-quantidade** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2716)
-  - https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2716
-  - https://sidra.ibge.gov.br/pesquisa/pam
-- **ibge.pam-rendimento-valor** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/1613/n6/in%20n3%2011/p/2024/v/112/c82/2711)
-  - https://apisidra.ibge.gov.br/values/t/1613/n6/in%20n3%2011/p/2024/v/112/c82/2711
-  - https://sidra.ibge.gov.br/pesquisa/pam
-- **ibge.pam-estabelecimentos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/5457/n6/in%20n3%2011/p/2024/v/8331/c782/2713)
-  - https://apisidra.ibge.gov.br/values/t/5457/n6/in%20n3%2011/p/2024/v/8331/c782/2713
-  - https://sidra.ibge.gov.br/pesquisa/pam
-- **ibge.pevs-producao-vegetal** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/289/n3/all/p/2023/v/144)
-  - https://apisidra.ibge.gov.br/values/t/289/n3/all/p/2023/v/144
-  - https://sidra.ibge.gov.br/pesquisa/pevs
-- **ibge.ppm-producao-municipal** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/74/n6/in%20n3%2011/p/2023/v/106)
-  - https://apisidra.ibge.gov.br/values/t/74/n6/in%20n3%2011/p/2023/v/106
-  - https://sidra.ibge.gov.br/pesquisa/pam
-- **ibge.ppm-efetivo-rebanhos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/3939/n3/11/p/2023/v/all)
-  - https://apisidra.ibge.gov.br/values/t/3939/n3/11/p/2023/v/all
-  - https://sidra.ibge.gov.br/pesquisa/ppm
-- **ibge.ppm-vacas-ordenhadas** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/94/n3/11/p/2023/v/all)
-  - https://apisidra.ibge.gov.br/values/t/94/n3/11/p/2023/v/all
-  - https://sidra.ibge.gov.br/pesquisa/ppm
-- **ibge.ppm-ovinos-tosquiados** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/95/n3/11/p/2023/v/all)
-  - https://apisidra.ibge.gov.br/values/t/95/n3/11/p/2023/v/all
-  - https://sidra.ibge.gov.br/pesquisa/ppm
-- **ibge.ppm-aquicultura** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/3940/n3/11/p/2023/v/all)
-  - https://apisidra.ibge.gov.br/values/t/3940/n3/11/p/2023/v/all
-  - https://sidra.ibge.gov.br/pesquisa/ppm
-- **ibge.pam-precos-produtor** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2713)
-  - https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2713
-  - https://sidra.ibge.gov.br/pesquisa/pam
-- **ibge.pam-culturas-estendidas** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2713)
-  - https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2713
-  - https://sidra.ibge.gov.br/pesquisa/pam
-- **ibge.lspa-rendimento-medio** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/6588/n3/in%20n3%2011/p/202512/v/35/c48/39443)
-  - https://apisidra.ibge.gov.br/values/t/6588/n3/in%20n3%2011/p/202512/v/35/c48/39443
-  - https://sidra.ibge.gov.br/pesquisa/lspa
-- **ibge.censo-agro-area-uso-solo** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/6879/n3/all/p/2017/v/all)
-  - https://apisidra.ibge.gov.br/values/t/6879/n3/all/p/2017/v/all
-  - https://censoagro2017.ibge.gov.br/
-- **ibge.censo-agro-maquinario** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/6880/n3/all/p/2017/v/all)
-  - https://apisidra.ibge.gov.br/values/t/6880/n3/all/p/2017/v/all
-  - https://censoagro2017.ibge.gov.br/
-- **ibge.pnad-rural-renda-ocupacao** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://apisidra.ibge.gov.br/values/t/6385/n3/11,12,13,14,15,16,17/p/last%201/v/all)
-  - https://apisidra.ibge.gov.br/values/t/6385/n3/11,12,13,14,15,16,17/p/last%201/v/all
-  - https://sidra.ibge.gov.br/pesquisa/pnad
-- **inmet.estacoes-automaticas** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://apitempo.inmet.gov.br/estacoes/T": dial tcp 201.57.198.188:443: i/o timeout)
-  - https://apitempo.inmet.gov.br/estacoes/T
-  - https://portal.inmet.gov.br/paginas/catalogoaut
-- **inmet.estacoes-convencionais** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://apitempo.inmet.gov.br/estacoes/M": dial tcp 201.57.198.188:443: i/o timeout)
-  - https://apitempo.inmet.gov.br/estacoes/M
-  - https://portal.inmet.gov.br/paginas/catalogoman
-- **inmet.bdmep-diario** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://portal.inmet.gov.br/uploads/dadoshistoricos/2025.zip": dial tcp 201.57.198.188:443: i/o timeout)
-  - https://portal.inmet.gov.br/uploads/dadoshistoricos/2025.zip
-  - https://bdmep.inmet.gov.br/
-- **inmet.bdmep-mensal** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://portal.inmet.gov.br/uploads/dadoshistoricos/2025.zip": dial tcp 201.57.198.188:443: i/o timeout)
-  - https://portal.inmet.gov.br/uploads/dadoshistoricos/2025.zip
-  - https://bdmep.inmet.gov.br/
-- **inmet.pacote-anual-automaticas** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://portal.inmet.gov.br/uploads/dadoshistoricos/2025.zip": dial tcp 201.57.198.188:443: i/o timeout)
-  - https://portal.inmet.gov.br/uploads/dadoshistoricos/2025.zip
-  - https://portal.inmet.gov.br/dadoshistoricos
-- **jrc.mars-crop-yield** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 503 for https://agricultural-production-hotspots.ec.europa.eu/data/yield-forecast/recent/Central%20America_2024_75p.csv)
+- **jrc.mars-crop-yield** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: unexpected status 503 for https://agricultural-production-hotspots.ec.europa.eu/data/yield-forecast/recent/Central%20America_2024_75p.csv)
   - https://agricultural-production-hotspots.ec.europa.eu/data/yield-forecast/recent/Central%20America_2024_75p.csv
   - https://mars.jrc.ec.europa.eu/dataset
-- **mapa.agrofit-produtos-formulados** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/dataset/6c913699-e82e-4da3-a0a1-fb6c431e367f/resource/d30b30d7-e256-484e-9ab8-cd40974e1238/download/agrofitprodutosformulados.csv": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/dataset/6c913699-e82e-4da3-a0a1-fb6c431e367f/resource/d30b30d7-e256-484e-9ab8-cd40974e1238/download/agrofitprodutosformulados.csv
-  - https://dados.agricultura.gov.br/dataset/agrofit-produtos-formulados
-- **mapa.agrofit-produtos-tecnicos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/dataset/6c913699-e82e-4da3-a0a1-fb6c431e367f/resource/a200c70b-e025-4a9a-be1b-ec7275d7921f/download/agrofitprodutostecnicos.csv": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/dataset/6c913699-e82e-4da3-a0a1-fb6c431e367f/resource/a200c70b-e025-4a9a-be1b-ec7275d7921f/download/agrofitprodutostecnicos.csv
-  - https://dados.agricultura.gov.br/dataset/sistema-de-agrotoxicos-fitossanitarios-agrofit
-- **mapa.sif-abate-estatisticas** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/dataset/062166e3-b515-4274-8e7d-68aadd64b820/resource/341dc717-4716-42ab-b189-c8d7a9d2a1ba/download/sigsifrelatorioabates.csv": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/dataset/062166e3-b515-4274-8e7d-68aadd64b820/resource/341dc717-4716-42ab-b189-c8d7a9d2a1ba/download/sigsifrelatorioabates.csv
-  - https://dados.agricultura.gov.br/dataset/servico-de-inspecao-federal-sif
-- **mapa.sigef-producao-sementes** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/api/3/action/package_show?id=dados-referentes-ao-controle-da-producao-de-sementes-sigef": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/api/3/action/package_show?id=dados-referentes-ao-controle-da-producao-de-sementes-sigef
-  - https://dados.agricultura.gov.br/dataset/dados-referentes-ao-controle-da-producao-de-sementes-sigef
-- **mapa.sigef-areas** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/api/3/action/package_show?id=dados-referentes-ao-controle-da-producao-de-sementes-sigef": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/api/3/action/package_show?id=dados-referentes-ao-controle-da-producao-de-sementes-sigef
-  - https://dados.agricultura.gov.br/dataset/dados-referentes-ao-controle-da-producao-de-sementes-sigef
-- **mapa.sipeagro-estabelecimentos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/api/3/action/package_show?id=sipeagro": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/api/3/action/package_show?id=sipeagro
-  - https://dados.agricultura.gov.br/dataset/sipeagro
-- **mapa.sipeagro-produtos** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/api/3/action/package_show?id=sipeagro": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/api/3/action/package_show?id=sipeagro
-  - https://dados.agricultura.gov.br/dataset/sipeagro
-- **mapa.sisser-seguro-rural** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://dados.agricultura.gov.br/api/3/action/package_show?id=sisser3": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/api/3/action/package_show?id=sisser3
-  - https://dados.agricultura.gov.br/dataset/sisser3
-- **mapa.zarc-tabua-risco** (warning, day 1): Possible link deprecation — official source unreachable after retries. (ckan package_show: Get "https://dados.agricultura.gov.br/api/3/action/package_show?id=tabua-de-risco-zoneamento-agricola-de-risco-climatico": dial tcp 201.57.198.178:443: i/o timeout)
-  - https://dados.agricultura.gov.br/dataset/tabua-de-risco-zoneamento-agricola-de-risco-climatico
-- **suframa.comercio-mercadorias-zfm** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx": dial tcp 161.148.164.31:443: i/o timeout)
+- **suframa.comercio-mercadorias-zfm** (critical, day 2): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get "https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx": dial tcp 161.148.164.31:443: connect: connection refused)
   - https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx
   - https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados
-- **transportes.mtr-bit-malha-rodoviaria** (critical, day 10): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias": dial tcp 189.9.19.9:443: i/o timeout)
+- **transportes.mtr-bit-malha-rodoviaria** (critical, day 11): Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias": dial tcp 189.9.19.9:443: i/o timeout)
   - https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias
-  - https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas
-- **transportes.mtr-bit-malha-shapefile** (warning, day 1): Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get "https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas/Base-GEO/BaseFerro.zip": dial tcp 161.148.164.31:443: i/o timeout)
-  - https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas/Base-GEO/BaseFerro.zip
   - https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas
 
 
