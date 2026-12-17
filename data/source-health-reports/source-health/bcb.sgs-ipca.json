@@ -1,12 +1,14 @@
 {
   "datasetId": "bcb.sgs-ipca",
   "endpoints": [
-    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=16%2F12%2F2026\u0026dataInicial=16%2F09%2F2026\u0026formato=json",
+    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=17%2F12%2F2026\u0026dataInicial=17%2F09%2F2026\u0026formato=json",
     "https://dadosabertos.bcb.gov.br/"
   ],
-  "consecutiveFailureDays": 0,
+  "consecutiveFailureDays": 1,
+  "firstFailureDate": "2026-12-17",
+  "lastFailureDate": "2026-12-17",
   "lastSuccessDate": "2026-12-16",
-  "severity": "ok",
-  "message": "Official source responded successfully (sample probe).",
+  "severity": "warning",
+  "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=17%2F12%2F2026\u0026dataInicial=17%2F09%2F2026\u0026formato=json)",
   "lastSampleSha256": "4de7cfc08ff25c967cb4c75cfe9abf6463971925e512454914f8c1ca5b9affe7"
 }

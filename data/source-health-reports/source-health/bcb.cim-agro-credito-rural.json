@@ -1,12 +1,14 @@
 {
   "datasetId": "bcb.cim-agro-credito-rural",
   "endpoints": [
-    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=16%2F12%2F2026\u0026dataInicial=16%2F09%2F2026\u0026formato=json",
+    "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=17%2F12%2F2026\u0026dataInicial=17%2F09%2F2026\u0026formato=json",
     "https://www.bcb.gov.br/publicacoes/cim"
   ],
-  "consecutiveFailureDays": 0,
+  "consecutiveFailureDays": 1,
+  "firstFailureDate": "2026-12-17",
+  "lastFailureDate": "2026-12-17",
   "lastSuccessDate": "2026-12-16",
-  "severity": "ok",
-  "message": "Official source responded successfully (sample probe).",
+  "severity": "warning",
+  "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: unexpected status 403 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=17%2F12%2F2026\u0026dataInicial=17%2F09%2F2026\u0026formato=json)",
   "lastSampleSha256": "fac965df47c5b59f22792ee8855583a809fc53e70948730cda0b18ff75120164"
 }

@@ -3,24 +3,18 @@
   "endpoints": [
     {
       "role": "source",
-      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?dataFinal=16%2F12%2F2026\u0026dataInicial=16%2F09%2F2026\u0026formato=json",
-      "status": "ok",
-      "httpStatus": 200,
-      "sampleBytes": 112,
-      "sampleSha256": "e2fdc893010953360a9c26db9104a9f7e526bf580890e30d1393716b537752ea",
-      "contentType": "application/json; charset=utf-8"
+      "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?dataFinal=17%2F12%2F2026\u0026dataInicial=17%2F09%2F2026\u0026formato=json",
+      "status": "unavailable",
+      "error": "probe failed after 3 attempts: unexpected status 403 for https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?dataFinal=17%2F12%2F2026\u0026dataInicial=17%2F09%2F2026\u0026formato=json"
     },
     {
       "role": "portal",
       "url": "https://dadosabertos.bcb.gov.br/",
-      "status": "ok",
-      "httpStatus": 200,
-      "sampleBytes": 4096,
-      "sampleSha256": "cfd1571db9648c7ee45e627c9bf71239ceb9f4fdf957e4693bd2f8cd7cc1bbaa",
-      "contentType": "text/html; charset=utf-8"
+      "status": "unavailable",
+      "error": "probe failed after 3 attempts: unexpected status 403 for https://dadosabertos.bcb.gov.br/"
     }
   ],
-  "probedAt": "2026-12-16T13:58:11.405384686Z",
-  "overallOk": true,
+  "probedAt": "2026-12-17T09:20:09.385980602Z",
+  "overallOk": false,
   "hasUpdate": false
 }
