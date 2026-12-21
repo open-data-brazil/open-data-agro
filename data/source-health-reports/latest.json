@@ -1,13 +1,13 @@
 {
   "summary": {
-    "executedAt": "2026-12-20T09:04:06.204199219Z",
-    "runDate": "2026-12-20",
+    "executedAt": "2026-12-21T10:11:19.276595662Z",
+    "runDate": "2026-12-21",
     "totalDatasets": 131,
-    "okCount": 93,
-    "warningCount": 2,
-    "criticalCount": 36,
-    "updatedCount": 13,
-    "deprecatedCount": 36
+    "okCount": 113,
+    "warningCount": 4,
+    "criticalCount": 14,
+    "updatedCount": 23,
+    "deprecatedCount": 14
   },
   "outcomes": [
     {
@@ -33,7 +33,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:13.15951926Z",
+      "probedAt": "2026-12-21T10:05:59.87171082Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -60,7 +60,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:13.159464166Z",
+      "probedAt": "2026-12-21T10:05:59.871793013Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -87,7 +87,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:14.531559457Z",
+      "probedAt": "2026-12-21T10:06:00.250857943Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -97,24 +97,18 @@
         {
           "role": "source",
           "url": "https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "6f46667f58227f2a9c46544f086a59566ebcf839f7ca78a8e1f7947ec8616958",
-          "contentType": "text/xml; charset=utf-8"
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
         },
         {
           "role": "portal",
           "url": "https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "7523f2c80127af120c3d5bf67753d3eab1550d14c15e9c293ebf8f2920c69a85",
-          "contentType": "text/html;charset=utf-8"
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos\": dial tcp 161.148.164.31:443: i/o timeout"
         }
       ],
-      "probedAt": "2026-12-20T09:00:14.532116684Z",
-      "overallOk": true,
+      "probedAt": "2026-12-21T10:06:01.04924401Z",
+      "overallOk": false,
       "hasUpdate": false
     },
     {
@@ -123,11 +117,8 @@
         {
           "role": "source",
           "url": "https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "6f46667f58227f2a9c46544f086a59566ebcf839f7ca78a8e1f7947ec8616958",
-          "contentType": "text/xml; charset=utf-8"
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
         },
         {
           "role": "portal",
@@ -139,8 +130,8 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:13.159334806Z",
-      "overallOk": true,
+      "probedAt": "2026-12-21T10:06:02.066274609Z",
+      "overallOk": false,
       "hasUpdate": false
     },
     {
@@ -162,11 +153,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "ffd5149639dfe9e9c4b4ae17b82486fc4c5d687faa501fed00ce023636741c09",
+          "sampleSha256": "5529910f0d1299af9c54688f339f5911df42e98b762d3d5051ee5c98bd9da4ba",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:29.362266916Z",
+      "probedAt": "2026-12-21T10:07:01.255666089Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -180,8 +171,7 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "88bb2be58472f07b7666012e6403ed5e83d3b24246c13a56b0d7bc97776fa0ae",
-          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          "updated": true
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         },
         {
           "role": "portal",
@@ -193,9 +183,9 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:29.377120585Z",
+      "probedAt": "2026-12-21T10:06:55.800360605Z",
       "overallOk": true,
-      "hasUpdate": true
+      "hasUpdate": false
     },
     {
       "datasetId": "anp.combustiveis-precos-postos",
@@ -207,8 +197,7 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "ac943569480f97e0111ddf759213c35b2c72fef7333a258a46ea9ae1ea461e09",
-          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          "updated": true
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         },
         {
           "role": "portal",
@@ -220,9 +209,9 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:33.117120937Z",
+      "probedAt": "2026-12-21T10:06:56.791264229Z",
       "overallOk": true,
-      "hasUpdate": true
+      "hasUpdate": false
     },
     {
       "datasetId": "anp.etanol-precos",
@@ -234,8 +223,7 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "88bb2be58472f07b7666012e6403ed5e83d3b24246c13a56b0d7bc97776fa0ae",
-          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          "updated": true
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         },
         {
           "role": "portal",
@@ -244,9 +232,9 @@
           "error": "probe failed after 3 attempts: unexpected status 404 for https://www.gov.br/anp/pt-br/assuntos/precos-e-indices/precos-de-combustiveis"
         }
       ],
-      "probedAt": "2026-12-20T09:00:33.714677234Z",
+      "probedAt": "2026-12-21T10:06:55.270009929Z",
       "overallOk": true,
-      "hasUpdate": true
+      "hasUpdate": false
     },
     {
       "datasetId": "antt.volume-trafego-pedagio",
@@ -271,7 +259,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:33.942875674Z",
+      "probedAt": "2026-12-21T10:07:03.580947874Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -298,7 +286,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:13.159543758Z",
+      "probedAt": "2026-12-21T10:07:05.435783686Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -325,7 +313,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:13.159521038Z",
+      "probedAt": "2026-12-21T10:07:06.699016207Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -334,7 +322,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/USD?fechaDesde=2024-01-01\u0026fechaHasta=2026-12-20",
+          "url": "https://api.bcra.gob.ar/estadisticascambiarias/v1.0/Cotizaciones/USD?fechaDesde=2024-01-01\u0026fechaHasta=2026-12-21",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
@@ -348,11 +336,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "a0e01477dcedb89d10154d888dd0c8df84bf9b4a89bbe1eb5a1f7c53293d6d3b",
-          "lastModified": "Sun, 20 Dec 2026 03:10:12 GMT",
+          "lastModified": "Mon, 21 Dec 2026 09:14:02 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:14.989539116Z",
+      "probedAt": "2026-12-21T10:05:59.871523612Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -378,7 +366,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:15.020961248Z",
+      "probedAt": "2026-12-21T10:05:59.871793122Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -392,11 +380,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "b7b2b7b0111a0543d9773ab4f66716c9e6f864fef7cf091dbf0a68034307c1c0",
-          "lastModified": "Sun, 20 Dec 2026 08:37:23 GMT",
+          "lastModified": "Mon, 21 Dec 2026 09:50:05 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:15.658531049Z",
+      "probedAt": "2026-12-21T10:05:59.871808381Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -410,11 +398,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "b7b2b7b0111a0543d9773ab4f66716c9e6f864fef7cf091dbf0a68034307c1c0",
-          "lastModified": "Sun, 20 Dec 2026 08:37:23 GMT",
+          "lastModified": "Mon, 21 Dec 2026 09:50:05 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.042619258Z",
+      "probedAt": "2026-12-21T10:06:02.094775486Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -428,11 +416,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "b7b2b7b0111a0543d9773ab4f66716c9e6f864fef7cf091dbf0a68034307c1c0",
-          "lastModified": "Sun, 20 Dec 2026 08:37:23 GMT",
+          "lastModified": "Mon, 21 Dec 2026 09:50:05 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.136869784Z",
+      "probedAt": "2026-12-21T10:06:58.301345689Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -446,11 +434,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "b7b2b7b0111a0543d9773ab4f66716c9e6f864fef7cf091dbf0a68034307c1c0",
-          "lastModified": "Sun, 20 Dec 2026 08:37:23 GMT",
+          "lastModified": "Mon, 21 Dec 2026 09:50:05 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.174450805Z",
+      "probedAt": "2026-12-21T10:06:58.460485256Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -464,11 +452,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "b7b2b7b0111a0543d9773ab4f66716c9e6f864fef7cf091dbf0a68034307c1c0",
-          "lastModified": "Sun, 20 Dec 2026 08:37:23 GMT",
+          "lastModified": "Mon, 21 Dec 2026 09:50:05 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.281693965Z",
+      "probedAt": "2026-12-21T10:06:58.496786216Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -477,7 +465,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=20%2F12%2F2026\u0026dataInicial=20%2F09%2F2026\u0026formato=json",
+          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.21087/dados?dataFinal=21%2F12%2F2026\u0026dataInicial=21%2F09%2F2026\u0026formato=json",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 75,
@@ -495,7 +483,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.318670164Z",
+      "probedAt": "2026-12-21T10:06:58.803936789Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -504,7 +492,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=20%2F12%2F2026\u0026dataInicial=20%2F09%2F2026\u0026formato=json",
+          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?dataFinal=21%2F12%2F2026\u0026dataInicial=21%2F09%2F2026\u0026formato=json",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 112,
@@ -517,11 +505,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "bedac8cfe2c40f8de0a29752fa5db91e5d4f0cae7b38b8021e025fa8f0390158",
+          "sampleSha256": "3a3b8ca49b103828daa789e7be7761ac15d554c594f616d47da3056dbf87a78a",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.326744266Z",
+      "probedAt": "2026-12-21T10:06:59.040144425Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -530,7 +518,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?dataFinal=20%2F12%2F2026\u0026dataInicial=20%2F09%2F2026\u0026formato=json",
+          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados?dataFinal=21%2F12%2F2026\u0026dataInicial=21%2F09%2F2026\u0026formato=json",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 112,
@@ -543,11 +531,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "bfa94d712fab9ea41e2ca134d33142ad1b9f3f3f963e7254943ed4a7b5877c71",
+          "sampleSha256": "819aa065dc43d7f54bc878975b1c5a5e8b986b2bf3815f3a77eda34dbf55149a",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.422072848Z",
+      "probedAt": "2026-12-21T10:06:59.96915088Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -556,7 +544,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?dataFinal=20%2F12%2F2026\u0026dataInicial=20%2F09%2F2026\u0026formato=json",
+          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?dataFinal=21%2F12%2F2026\u0026dataInicial=21%2F09%2F2026\u0026formato=json",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 2419,
@@ -569,11 +557,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "bedac8cfe2c40f8de0a29752fa5db91e5d4f0cae7b38b8021e025fa8f0390158",
+          "sampleSha256": "cd33af7f657299cb5fc98cb226d0650d425277f79c678739f77d03fb9bcf248d",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.496760551Z",
+      "probedAt": "2026-12-21T10:07:00.911357349Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -582,7 +570,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.10813/dados?dataFinal=20%2F12%2F2026\u0026dataInicial=20%2F09%2F2026\u0026formato=json",
+          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.10813/dados?dataFinal=21%2F12%2F2026\u0026dataInicial=21%2F09%2F2026\u0026formato=json",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 2419,
@@ -595,11 +583,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "bedac8cfe2c40f8de0a29752fa5db91e5d4f0cae7b38b8021e025fa8f0390158",
+          "sampleSha256": "8983826dfe912990976ebd63f7d56d7e4c902ca7754547cd13ec85913441f3dd",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:16.648692663Z",
+      "probedAt": "2026-12-21T10:07:02.188091212Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -608,7 +596,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?dataFinal=20%2F12%2F2026\u0026dataInicial=20%2F09%2F2026\u0026formato=json",
+          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.189/dados?dataFinal=21%2F12%2F2026\u0026dataInicial=21%2F09%2F2026\u0026formato=json",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 112,
@@ -621,11 +609,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "bedac8cfe2c40f8de0a29752fa5db91e5d4f0cae7b38b8021e025fa8f0390158",
+          "sampleSha256": "da5e0e15b9859982f81dd9d9e1be07cd1091b4a4f8068854440451eaebd49083",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.065165931Z",
+      "probedAt": "2026-12-21T10:07:02.816970532Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -634,7 +622,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?dataFinal=20%2F12%2F2026\u0026dataInicial=20%2F09%2F2026\u0026formato=json",
+          "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.11/dados?dataFinal=21%2F12%2F2026\u0026dataInicial=21%2F09%2F2026\u0026formato=json",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 2543,
@@ -647,11 +635,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "bedac8cfe2c40f8de0a29752fa5db91e5d4f0cae7b38b8021e025fa8f0390158",
+          "sampleSha256": "19ba30c1f26055fc47115dfca7a76971fe96d7e35708aaa87b2c0397399cd3eb",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.18811158Z",
+      "probedAt": "2026-12-21T10:07:04.128882234Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -662,10 +650,10 @@
           "role": "source",
           "url": "https://dadosabertos.bndes.gov.br/dataset/desembolsos",
           "status": "resolve_error",
-          "error": "ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.102.94:443: connect: connection refused"
+          "error": "ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.101.94:443: connect: connection refused"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.269843879Z",
+      "probedAt": "2026-12-21T10:05:59.871262734Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -676,10 +664,10 @@
           "role": "source",
           "url": "https://dadosabertos.bndes.gov.br/dataset/desembolsos",
           "status": "resolve_error",
-          "error": "ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.102.94:443: connect: connection refused"
+          "error": "ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.101.94:443: connect: connection refused"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.276299906Z",
+      "probedAt": "2026-12-21T10:06:02.27781Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -698,12 +686,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "77ec921a0730145e2d13c962dd43e656d29aba04c48a1539a582898afa7b1353",
-          "lastModified": "Sun, 20 Dec 2026 09:00:05 GMT",
+          "sampleSha256": "fd5dc07aac89b5694560899925eb0759eeea08a38dee1094aebfaa1f2b933d62",
+          "lastModified": "Mon, 21 Dec 2026 10:05:03 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.380508943Z",
+      "probedAt": "2026-12-21T10:06:03.315345157Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -722,12 +710,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "711e6d53ec0128131bff71b1cafc4dbab66f304c277515d292fa9d872dd5629c",
-          "lastModified": "Sun, 20 Dec 2026 09:00:05 GMT",
+          "sampleSha256": "2e0760ea561cbdc59847649795da457eb8f7e002f53d69a9cfbc0042a898fb1c",
+          "lastModified": "Mon, 21 Dec 2026 10:05:03 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.513194663Z",
+      "probedAt": "2026-12-21T10:06:03.696571885Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -746,12 +734,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "4d6a3fdc2f31185ea070e2a0c45d231ba1f4720803cbaaf87d41dc339b6460df",
-          "lastModified": "Sun, 20 Dec 2026 09:00:05 GMT",
+          "sampleSha256": "44b1fbd3444527fd0779d72a30046c51d4517369eff0e2a9587ed65b0af66c99",
+          "lastModified": "Mon, 21 Dec 2026 10:05:04 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.665054368Z",
+      "probedAt": "2026-12-21T10:06:03.750672258Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -770,12 +758,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "dfc2b9152ca79c927594855ac852b73f5d003ea99ba8c7eb415718ff0d62bc87",
-          "lastModified": "Sun, 20 Dec 2026 09:00:04 GMT",
+          "sampleSha256": "2537639b34c238f767bc5e2b4febdb682b9a70aa0ae6fb0b2f35d9c3b8835d67",
+          "lastModified": "Mon, 21 Dec 2026 10:06:03 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.674442959Z",
+      "probedAt": "2026-12-21T10:06:03.794947466Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -799,7 +787,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.696836256Z",
+      "probedAt": "2026-12-21T10:06:03.877565978Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -809,19 +797,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Estoques.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Estoques.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "19b89b6fde63bbb1dfb8182d87e5df372de36d6722f4966dbda53ebc7c09230e",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:13.159481033Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:04.291824971Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.operacoes-comercializacao",
@@ -829,19 +826,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Leilao.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Leilao.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "00616f94c8aa61bf18d2373bedd7c669aab17ff2b922e1d955a99547214395b1",
+          "lastModified": "Sun, 20 Dec 2026 12:00:19 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:18.023972371Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:05.269244352Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.vendas-balcao",
@@ -849,19 +855,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/VendaBalcao.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/VendaBalcao.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "bf7200a0c33ec4bfcf840c2e7a8a7205454d9b2308c8a1e4233fb55bf6a39c97",
+          "lastModified": "Sun, 20 Dec 2026 12:00:17 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:18.171377107Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:06.325197523Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.alimenta-brasil-entregas",
@@ -869,19 +884,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_Entregas.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_Entregas.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "27698b5cf92db47bb75af8a20fcb16e24b018fc0c44a00b767ac1be06b3727fd",
+          "lastModified": "Sun, 20 Dec 2026 12:00:14 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:19.013338084Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:06.50094478Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.alimenta-brasil-propostas",
@@ -889,19 +913,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_PropostaFormalizadasExecutada.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_PropostaFormalizadasExecutada.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "a50642eb0b6767b00bbaa322bb2301dcdbe070cbf0f80247d1f0b6d428818213",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:19.015622392Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:06.93920995Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.armazenagem",
@@ -909,19 +942,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ArmazensCadastrados.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ArmazensCadastrados.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "80a13a89f839722a8b3ad1f37ca1cf0f13a922cd9f16e29f19dc68639db367e8",
+          "lastModified": "Sun, 20 Dec 2026 12:00:14 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:19.177507061Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:07.257801066Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.frete",
@@ -929,19 +971,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Frete.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Frete.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "5a0ac3975e755cf16830139e116a6315af853191d5010b5e8b13553887b594a5",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:19.996711282Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:07.39609661Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.serie-historica-capacidade-estatica",
@@ -949,19 +1000,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/exportacao_capacidade_estatica.xls",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/exportacao_capacidade_estatica.xls\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "47476f7b7849bb89f5c2ba2d39d5429a2c6aab1c1872477638397df367b2ec9b",
+          "lastModified": "Sat, 19 Dec 2026 12:00:12 GMT",
+          "contentType": "application/vnd.ms-excel",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:20.004849618Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:07.756624618Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.oferta-demanda",
@@ -969,18 +1029,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/OfertaDemanda.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/OfertaDemanda.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "6d0510e1b1bbe9c20c86b1942f65588155ff32695caea41fe2109ecb3a738068",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:20.00766249Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:07.936597227Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -989,18 +1057,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecoMinimo.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecoMinimo.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "f436305638181c8d5213a36def40dad1403ea15beb7e37945aaf9e7b745d5241",
+          "lastModified": "Sun, 20 Dec 2026 12:00:14 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:20.752037518Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:08.26427745Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1009,18 +1085,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalUF.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalUF.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "9d552cbdc44ed37f21ace74cbcafccad733b36a72f3900941adec7f21833c669",
+          "lastModified": "Sun, 20 Dec 2026 12:00:17 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:20.976715928Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:08.286537116Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1029,18 +1113,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalMunicipio.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalMunicipio.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "f37977ea067e3bc33ff5b89ce232234ecd630d194b0175f87c42c5fce013efe4",
+          "lastModified": "Sun, 20 Dec 2026 12:00:17 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:21.74023421Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:08.414638615Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1049,19 +1141,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalUF.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalUF.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "83b19684ba22afab264777cc05ef450313cd5fe857492e9ea5edd186c10dfee4",
+          "lastModified": "Sun, 20 Dec 2026 12:00:16 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:21.7405342Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:08.807966536Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.precos-agropecuarios-semanal-municipio",
@@ -1069,19 +1170,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalMunicipio.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalMunicipio.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "23351ee2c61b8e905d05ff36fb110d42c1c3dc9df2155ae970388e682a2349d0",
+          "lastModified": "Sun, 20 Dec 2026 12:00:17 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:22.421220554Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:08.817629478Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.prohort-diario",
@@ -1089,18 +1199,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortDiario.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortDiario.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "5d968c4de53eb7ec6d68604240ae99f09cbb77653bd33a0546620d5c798d3377",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:22.494628349Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:08.981937637Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1109,19 +1227,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortMensal.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortMensal.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dbc272b79a24039df84ebe6fd9cf201c65899f3e949b99919ac2f39f8e735aa5",
+          "lastModified": "Sun, 20 Dec 2026 12:00:35 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:22.746913483Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:09.220043717Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.custo-producao",
@@ -1129,18 +1256,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/CustoProducao.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/CustoProducao.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "e05d4af151a2af8bd170a770ae3d7e86626d5af0689447c4d4d1f0d774bec6fc",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:23.252037827Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:09.30333121Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1149,18 +1284,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCana.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCana.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "80a9e8d4a6597ed554374e60c464222b98f4aaa7faefd3c9403972a7ebbd907b",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:23.486318596Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:09.412457945Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1169,18 +1312,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoGraos.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoGraos.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "3cfef7743db45c3612924a6385adba462275cff9e18f86dd7f9c4cbea363272c",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:23.487300849Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:09.670122243Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1189,18 +1340,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCana.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCana.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "bcbffbb08fb211f0d54b12391360767e4fdea4a97a7c94446d00c569801a348e",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:24.246075863Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:09.848931924Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1209,18 +1368,26 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaGraos.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaGraos.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "53e17280b50f2bc4ee0654636feceed257f38755156a24a88d117e27b9db2379",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8"
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:24.96276302Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:06:10.025040818Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -1229,19 +1396,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCafe.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCafe.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "f40fbdf4a26ce007d48ea08ef3f5c3dcfd2740050c12451ca022f7ab73e73e39",
+          "lastModified": "Sun, 20 Dec 2026 12:00:13 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:25.600802756Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:10.385012391Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "conab.serie-historica-cafe",
@@ -1249,19 +1425,28 @@
         {
           "role": "source",
           "url": "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCafe.txt",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCafe.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "5b03afa6a83b2a9d7a0f83021378c39fd1a022b112d32ef9525c223f2f9e9b7e",
+          "lastModified": "Sun, 20 Dec 2026 12:00:17 GMT",
+          "contentType": "text/plain; charset=utf-8",
+          "updated": true
         },
         {
           "role": "portal",
           "url": "https://portaldeinformacoes.conab.gov.br/download-arquivos.html",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/download-arquivos.html\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "dc9c76dbf89104235680d3232c1871a5ede4b001ba158aa45c567a830c9346f5",
+          "lastModified": "Thu, 17 Dec 2026 23:06:06 GMT",
+          "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:25.947986322Z",
-      "overallOk": false,
-      "hasUpdate": false
+      "probedAt": "2026-12-21T10:06:10.432264789Z",
+      "overallOk": true,
+      "hasUpdate": true
     },
     {
       "datasetId": "copernicus.era5-agroclimate",
@@ -1276,7 +1461,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:26.211324822Z",
+      "probedAt": "2026-12-21T10:06:10.516180111Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1296,7 +1481,7 @@
           "error": "probe failed after 3 attempts: Get \"https://servicos.dnit.gov.br/dadosabertos/dataset/condicoes-do-pavimento\": dial tcp 189.9.19.9:443: i/o timeout"
         }
       ],
-      "probedAt": "2026-12-20T09:00:26.471507623Z",
+      "probedAt": "2026-12-21T10:06:10.669575906Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -1316,7 +1501,7 @@
           "error": "probe failed after 3 attempts: Get \"https://servicos.dnit.gov.br/dadosabertos/dataset/jurisdicao-de-vias\": dial tcp 189.9.19.9:443: i/o timeout"
         }
       ],
-      "probedAt": "2026-12-20T09:00:26.600230802Z",
+      "probedAt": "2026-12-21T10:06:10.738674341Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -1339,7 +1524,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:26.883338327Z",
+      "probedAt": "2026-12-21T10:06:10.792763017Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1349,15 +1534,12 @@
         {
           "role": "source",
           "url": "https://www.agroapi.cnptia.embrapa.br/store/apis/info?name=AGROFIT\u0026provider=agroapi\u0026version=v1",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "376d982b3e59a4c6eaddf3e03e0a9e1600b0f6019761227ba290b31a4a11fd61",
-          "contentType": "text/html"
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://www.agroapi.cnptia.embrapa.br/store/apis/info?name=AGROFIT\u0026provider=agroapi\u0026version=v1\": net/http: TLS handshake timeout"
         }
       ],
-      "probedAt": "2026-12-20T09:00:27.037685327Z",
-      "overallOk": true,
+      "probedAt": "2026-12-21T10:06:11.051492002Z",
+      "overallOk": false,
       "hasUpdate": false
     },
     {
@@ -1378,11 +1560,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "f04a18870bad25bf8dfad8909a2b99305b0e18510eb5833cad1c563eb4211fb5",
+          "sampleSha256": "65efcbe89d57cc02ff15d4c40a2964e5339c0e39c15a80c7d7457ec0f8621148",
           "contentType": "text/html;charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:27.323492014Z",
+      "probedAt": "2026-12-21T10:06:12.328660659Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1410,7 +1592,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:29.200046927Z",
+      "probedAt": "2026-12-21T10:06:13.266777871Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1437,7 +1619,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:35.626650691Z",
+      "probedAt": "2026-12-21T10:06:13.446023071Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1463,7 +1645,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:36.029084736Z",
+      "probedAt": "2026-12-21T10:06:14.176767384Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1491,7 +1673,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:36.380609746Z",
+      "probedAt": "2026-12-21T10:06:14.791531697Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1519,7 +1701,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:17.700326669Z",
+      "probedAt": "2026-12-21T10:06:15.238451824Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1542,7 +1724,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:24.240813077Z",
+      "probedAt": "2026-12-21T10:06:15.521881468Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -1562,7 +1744,7 @@
           "error": "probe failed after 3 attempts: Get \"https://dadosabertos.ibama.gov.br/dataset/sisfogo-incendios-florestais\": dial tcp: lookup dadosabertos.ibama.gov.br on 127.0.0.53:53: no such host"
         }
       ],
-      "probedAt": "2026-12-20T09:00:24.247369147Z",
+      "probedAt": "2026-12-21T10:06:24.827942414Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -1582,7 +1764,7 @@
           "error": "probe failed after 3 attempts: Get \"https://dadosabertos.ibama.gov.br/dataset/licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama\": dial tcp: lookup dadosabertos.ibama.gov.br on 127.0.0.53:53: no such host"
         }
       ],
-      "probedAt": "2026-12-20T09:00:24.475609492Z",
+      "probedAt": "2026-12-21T10:06:25.136206419Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -1602,7 +1784,7 @@
           "error": "probe failed after 3 attempts: Get \"https://dadosabertos.ibama.gov.br/dataset/fiscalizacao-auto-de-infracao\": dial tcp: lookup dadosabertos.ibama.gov.br on 127.0.0.53:53: no such host"
         }
       ],
-      "probedAt": "2026-12-20T09:00:24.695123366Z",
+      "probedAt": "2026-12-21T10:06:25.418250316Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -1621,11 +1803,15 @@
         {
           "role": "portal",
           "url": "https://censoagro2017.ibge.gov.br/",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: unexpected status 403 for https://censoagro2017.ibge.gov.br/"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "acba0475d90c8b5d8afd01bc325715fe0bfa9cea7c05e8892219bf4cf9f68450",
+          "lastModified": "Mon, 21 Dec 2026 10:06:27 GMT",
+          "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:25.164952703Z",
+      "probedAt": "2026-12-21T10:06:25.703201813Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1648,7 +1834,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pnad"
         }
       ],
-      "probedAt": "2026-12-20T09:00:33.377572089Z",
+      "probedAt": "2026-12-21T10:06:27.450817591Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1671,7 +1857,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-20T09:00:38.873013902Z",
+      "probedAt": "2026-12-21T10:06:27.901057621Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1694,7 +1880,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-20T09:00:37.563945206Z",
+      "probedAt": "2026-12-21T10:06:28.295962821Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1717,7 +1903,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-20T09:00:37.844176079Z",
+      "probedAt": "2026-12-21T10:06:28.486540047Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1740,7 +1926,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-20T09:00:38.719442191Z",
+      "probedAt": "2026-12-21T10:06:28.67668748Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1763,7 +1949,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-20T09:00:39.034508565Z",
+      "probedAt": "2026-12-21T10:06:29.055064891Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1786,7 +1972,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/lspa"
         }
       ],
-      "probedAt": "2026-12-20T09:00:39.192650462Z",
+      "probedAt": "2026-12-21T10:06:29.255648798Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1809,7 +1995,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-20T09:00:39.516447261Z",
+      "probedAt": "2026-12-21T10:06:29.563662557Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1818,11 +2004,11 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://apisidra.ibge.gov.br/values/t/1613/n6/in%20n3%2011/p/2024/v/112/c82/2711",
+          "url": "https://apisidra.ibge.gov.br/values/t/1613/n6/in%20n3%2011/p/2024/v/112/c82/2716",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "9fdc9143baa355fa81479f5f2a2b7556579f68f18d13ad1a7f87f11d806fb2c7",
+          "sampleSha256": "07dbebf68df21fc551d5d899fd7ba90f83842ece2209ad535b55414f5b5a2619",
           "contentType": "application/json; charset=utf-8",
           "updated": true
         },
@@ -1833,7 +2019,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-20T09:00:40.176212798Z",
+      "probedAt": "2026-12-21T10:06:30.070989365Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -1856,7 +2042,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-20T09:00:40.718496295Z",
+      "probedAt": "2026-12-21T10:06:30.572681938Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1879,7 +2065,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pevs"
         }
       ],
-      "probedAt": "2026-12-20T09:00:40.805963533Z",
+      "probedAt": "2026-12-21T10:06:31.062656738Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1902,7 +2088,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-20T09:00:41.149947102Z",
+      "probedAt": "2026-12-21T10:06:31.490493751Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1925,7 +2111,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-20T09:00:41.37597187Z",
+      "probedAt": "2026-12-21T10:06:32.05826768Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1948,7 +2134,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-20T09:00:41.627434533Z",
+      "probedAt": "2026-12-21T10:06:32.327824576Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1971,7 +2157,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-20T09:00:41.999970106Z",
+      "probedAt": "2026-12-21T10:06:32.594563462Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1994,7 +2180,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-20T09:00:42.042054029Z",
+      "probedAt": "2026-12-21T10:06:32.851312149Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2017,7 +2203,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-20T09:00:42.531619424Z",
+      "probedAt": "2026-12-21T10:06:33.156039098Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2026,11 +2212,11 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2713",
+          "url": "https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2711",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "a8b95cb6bdc910913a28a252ba917f9b8bb7cb0df65b9fbb1aa3cb49c3ca0736",
+          "sampleSha256": "e0ec63cb642c3bb95bc24477dec07a281d2880b86fad4915919cf533364f6a13",
           "contentType": "application/json; charset=utf-8",
           "updated": true
         },
@@ -2041,7 +2227,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-20T09:00:59.67403123Z",
+      "probedAt": "2026-12-21T10:06:33.600446731Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2064,7 +2250,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/lspa"
         }
       ],
-      "probedAt": "2026-12-20T09:00:59.169146684Z",
+      "probedAt": "2026-12-21T10:06:34.161152865Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2083,11 +2269,15 @@
         {
           "role": "portal",
           "url": "https://censoagro2017.ibge.gov.br/",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: unexpected status 403 for https://censoagro2017.ibge.gov.br/"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "acba0475d90c8b5d8afd01bc325715fe0bfa9cea7c05e8892219bf4cf9f68450",
+          "lastModified": "Mon, 21 Dec 2026 10:06:35 GMT",
+          "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:37.552063076Z",
+      "probedAt": "2026-12-21T10:06:34.3695251Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2106,11 +2296,15 @@
         {
           "role": "portal",
           "url": "https://censoagro2017.ibge.gov.br/",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: unexpected status 403 for https://censoagro2017.ibge.gov.br/"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "acba0475d90c8b5d8afd01bc325715fe0bfa9cea7c05e8892219bf4cf9f68450",
+          "lastModified": "Mon, 21 Dec 2026 10:06:36 GMT",
+          "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:41.016699256Z",
+      "probedAt": "2026-12-21T10:06:34.89331849Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2133,7 +2327,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pnad"
         }
       ],
-      "probedAt": "2026-12-20T09:00:42.515415547Z",
+      "probedAt": "2026-12-21T10:06:35.325114298Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2146,9 +2340,10 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "bc4db6d363926471424b1b705b21e5440b75bd4c9d120cd9afdeb75800c5a60d",
-          "lastModified": "Fri, 18 Dec 2026 09:52:41 GMT",
-          "contentType": "application/vnd.ms-excel.sheet.binary.macroEnabled.12"
+          "sampleSha256": "12468bd94ea2428c7a83150d6c7f400b7b809006d76f90d159cb20d5d40e50d9",
+          "lastModified": "Mon, 21 Dec 2026 09:11:30 GMT",
+          "contentType": "application/vnd.ms-excel.sheet.binary.macroEnabled.12",
+          "updated": true
         },
         {
           "role": "portal",
@@ -2160,9 +2355,9 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:42.778225489Z",
+      "probedAt": "2026-12-21T10:06:36.153065226Z",
       "overallOk": true,
-      "hasUpdate": false
+      "hasUpdate": true
     },
     {
       "datasetId": "inmet.estacoes-automaticas",
@@ -2182,11 +2377,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "3a8709ae144ecca626dacf39abe847fe65273b2df427906acb17c986977450ea",
+          "sampleSha256": "9795e28a7fe3d68ed91a07a909b1802b4ad1245d999d22d4bca58448c96d21b4",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:43.096374504Z",
+      "probedAt": "2026-12-21T10:06:36.800254864Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2208,11 +2403,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "3a8709ae144ecca626dacf39abe847fe65273b2df427906acb17c986977450ea",
+          "sampleSha256": "9795e28a7fe3d68ed91a07a909b1802b4ad1245d999d22d4bca58448c96d21b4",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:43.184165424Z",
+      "probedAt": "2026-12-21T10:06:39.346335287Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2235,12 +2430,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 2300,
-          "sampleSha256": "9ec9db3ba995fed91700ea37e92d804b9df1576827ff66585a1c7da3e3cdf28e",
+          "sampleSha256": "6197db8afddb345f0c2973952fdea82d9dc792a76435dddf2f3d945a106e9512",
           "lastModified": "Tue, 03 Feb 2026 20:49:45 GMT",
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:45.485611916Z",
+      "probedAt": "2026-12-21T10:06:41.625520539Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2263,12 +2458,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 2300,
-          "sampleSha256": "9ec9db3ba995fed91700ea37e92d804b9df1576827ff66585a1c7da3e3cdf28e",
+          "sampleSha256": "6197db8afddb345f0c2973952fdea82d9dc792a76435dddf2f3d945a106e9512",
           "lastModified": "Tue, 03 Feb 2026 20:49:45 GMT",
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:45.519489225Z",
+      "probedAt": "2026-12-21T10:06:42.177206751Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2291,11 +2486,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "3a8709ae144ecca626dacf39abe847fe65273b2df427906acb17c986977450ea",
+          "sampleSha256": "9795e28a7fe3d68ed91a07a909b1802b4ad1245d999d22d4bca58448c96d21b4",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:48.741826235Z",
+      "probedAt": "2026-12-21T10:06:43.355121602Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2318,7 +2513,7 @@
           "error": "probe failed after 3 attempts: unexpected status 404 for https://www.gov.br/ana/pt-br/servicos/monitor-de-seca"
         }
       ],
-      "probedAt": "2026-12-20T09:00:50.825195313Z",
+      "probedAt": "2026-12-21T10:06:43.516047209Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2331,7 +2526,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "48b74306e72ecaf6aa9e40212f79068cd99e49bd02f7b97f919bd51172cfcfd7",
+          "sampleSha256": "fa7a38db37efb0f6cb944e172d366adfcea27ba901c328a3b14b59be80ec6b34",
           "contentType": "application/xml",
           "updated": true
         },
@@ -2345,7 +2540,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:50.826190009Z",
+      "probedAt": "2026-12-21T10:06:45.619483725Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2368,11 +2563,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "70ad62ab0da723a9c4a6a1aa67eed186795861a3d584312caf06322fb1ddfd5a",
-          "lastModified": "Sun, 20 Dec 2026 08:32:50 GMT",
+          "lastModified": "Mon, 21 Dec 2026 09:21:25 GMT",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:51.083980442Z",
+      "probedAt": "2026-12-21T10:06:46.698522892Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2390,7 +2585,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:53.178236637Z",
+      "probedAt": "2026-12-21T10:06:47.339519904Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2413,7 +2608,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:53.231922124Z",
+      "probedAt": "2026-12-21T10:06:47.914287181Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -2427,7 +2622,7 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "2a97859f25ff96c94601632479f312697ab9d872890d46477ee372e62ec180a4",
-          "lastModified": "Sun, 20 Dec 2026 07:05:03 GMT",
+          "lastModified": "Mon, 21 Dec 2026 07:04:58 GMT",
           "contentType": "text/csv"
         },
         {
@@ -2437,7 +2632,7 @@
           "error": "probe failed after 3 attempts: unexpected status 404 for https://dados.agricultura.gov.br/dataset/agrofit-produtos-formulados"
         }
       ],
-      "probedAt": "2026-12-20T09:00:53.482023074Z",
+      "probedAt": "2026-12-21T10:06:49.722150372Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2451,7 +2646,7 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "3c55d625096e35d68af26d21623143331608086007db56795067515ca8996cab",
-          "lastModified": "Sat, 19 Dec 2026 12:30:12 GMT",
+          "lastModified": "Sun, 20 Dec 2026 12:30:10 GMT",
           "contentType": "text/csv"
         },
         {
@@ -2464,7 +2659,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:53.573772832Z",
+      "probedAt": "2026-12-21T10:06:50.622425242Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2491,7 +2686,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:55.013550072Z",
+      "probedAt": "2026-12-21T10:06:52.11200207Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2517,7 +2712,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:55.181480222Z",
+      "probedAt": "2026-12-21T10:06:53.328110197Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2543,7 +2738,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:20.748852727Z",
+      "probedAt": "2026-12-21T10:06:54.225230269Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2556,7 +2751,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "9d16c944e181950fe4c33cbadefbbe8b89396cb86f8c9be30e770792e1685444",
+          "sampleSha256": "2097884fbca2cfe91666daf0da9284e9404b4654e44a6fa7139328c908c4fbfd",
           "contentType": "application/json;charset=utf-8",
           "updated": true
         },
@@ -2570,7 +2765,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:28.294612325Z",
+      "probedAt": "2026-12-21T10:06:54.54986436Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2583,7 +2778,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "9d16c944e181950fe4c33cbadefbbe8b89396cb86f8c9be30e770792e1685444",
+          "sampleSha256": "2097884fbca2cfe91666daf0da9284e9404b4654e44a6fa7139328c908c4fbfd",
           "contentType": "application/json;charset=utf-8",
           "updated": true
         },
@@ -2597,7 +2792,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:36.507687024Z",
+      "probedAt": "2026-12-21T10:06:02.002908632Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2623,7 +2818,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:34.529889017Z",
+      "probedAt": "2026-12-21T10:07:08.119009331Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2637,20 +2832,17 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "a6b7dd760431f7520a41e5baec1db0b585a51f9754e85903e7b821069f1223c5",
-          "lastModified": "Sun, 20 Dec 2026 07:11:35 GMT",
+          "lastModified": "Mon, 21 Dec 2026 07:11:36 GMT",
           "contentType": "text/csv"
         },
         {
           "role": "portal",
           "url": "https://dados.agricultura.gov.br/dataset/tabua-de-risco-zoneamento-agricola-de-risco-climatico",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "3bc5744576daf45d17685c46923481661bf60223933fb476f108aa295847ffb0",
-          "contentType": "text/html; charset=utf-8"
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://dados.agricultura.gov.br/dataset/tabua-de-risco-zoneamento-agricola-de-risco-climatico\": dial tcp 201.57.198.178:443: i/o timeout"
         }
       ],
-      "probedAt": "2026-12-20T09:00:37.597232486Z",
+      "probedAt": "2026-12-21T10:07:09.061532816Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2677,7 +2869,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:38.104520276Z",
+      "probedAt": "2026-12-21T10:07:09.858132142Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2704,7 +2896,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:38.131800672Z",
+      "probedAt": "2026-12-21T10:07:11.448942449Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2731,7 +2923,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:59.388964931Z",
+      "probedAt": "2026-12-21T10:07:12.010428875Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2758,7 +2950,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:36.002762032Z",
+      "probedAt": "2026-12-21T10:07:12.579783019Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2770,8 +2962,8 @@
           "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=PRECTOTCORR,T2M\u0026community=AG\u0026longitude=-47.9\u0026latitude=-15.8\u0026start=20240101\u0026end=20240107\u0026format=JSON",
           "status": "ok",
           "httpStatus": 200,
-          "sampleBytes": 775,
-          "sampleSha256": "8d796663b4014a5391834fd2a08fbb4fe05d574adde04e4ae56d8563dd245ec8",
+          "sampleBytes": 776,
+          "sampleSha256": "4519debfc9fd260e9720d82004f008c3ab0ab390285d72cfd929f729f1128f21",
           "contentType": "application/json",
           "updated": true
         },
@@ -2786,7 +2978,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:56.513531327Z",
+      "probedAt": "2026-12-21T10:07:13.287337802Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2813,7 +3005,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:56.634828603Z",
+      "probedAt": "2026-12-21T10:09:08.456930754Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2839,7 +3031,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:56.896205037Z",
+      "probedAt": "2026-12-21T10:09:11.578953295Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2852,7 +3044,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "e3e9872fca698fde20efe5f9f146dd0c28e90a9107e66547bafc593e9df26e37",
+          "sampleSha256": "a5b0c9adcc562db0d95871d915b59a0940ace08ebb9b0323f892bb4b00e908cb",
           "lastModified": "2024-06-28",
           "contentType": "application/json; charset=utf-8",
           "updated": true
@@ -2864,7 +3056,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://www.oecd.org/en/data/datasets/oecd-fao-agricultural-outlook.html"
         }
       ],
-      "probedAt": "2026-12-20T09:00:56.988748254Z",
+      "probedAt": "2026-12-21T10:09:16.676722635Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2877,7 +3069,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "5c304a83a6eda032aebd13844b6df0189aa8a2d22397af33837847d97f31e85a",
+          "sampleSha256": "af62ec722add3442a64479087221ff35613d6e988a46e8ea892fbc5939fe9377",
           "contentType": "application/json;charset=utf-8",
           "updated": true
         },
@@ -2887,11 +3079,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "fa0f06fa4bd0f8b7d28d21e80978140521fc4a69f18bf5bb2b59cbcc07e4648a",
+          "sampleSha256": "05fca538518b5c188539ec771cd4f6addb82078cb5d09fa07a1b071b98b8ca01",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:57.232590024Z",
+      "probedAt": "2026-12-21T10:09:08.047118443Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2908,7 +3100,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:57.405392639Z",
+      "probedAt": "2026-12-21T10:09:08.94569056Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2918,8 +3110,11 @@
         {
           "role": "source",
           "url": "https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx\": dial tcp 161.148.164.31:443: i/o timeout"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "57f76229e2ae53cf192b36b3ee1999a19c55efc6b32ab2244644271340595259",
+          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         },
         {
           "role": "portal",
@@ -2928,8 +3123,8 @@
           "error": "probe failed after 3 attempts: Get \"https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados\": dial tcp 161.148.164.31:443: i/o timeout"
         }
       ],
-      "probedAt": "2026-12-20T09:00:55.426932917Z",
-      "overallOk": false,
+      "probedAt": "2026-12-21T10:09:16.745761991Z",
+      "overallOk": true,
       "hasUpdate": false
     },
     {
@@ -2944,11 +3139,14 @@
         {
           "role": "portal",
           "url": "https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas",
-          "status": "unavailable",
-          "error": "probe failed after 3 attempts: Get \"https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas\": dial tcp 161.148.164.31:443: i/o timeout"
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleBytes": 4096,
+          "sampleSha256": "a4619cda751930b33252fc24af194094a85ad8115e589dc61965915d55937e19",
+          "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:01:00.153966096Z",
+      "probedAt": "2026-12-21T10:07:13.710588063Z",
       "overallOk": false,
       "hasUpdate": false
     },
@@ -2958,12 +3156,8 @@
         {
           "role": "source",
           "url": "https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas/Base-GEO/BaseFerro.zip",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "35a182deaad873e22b087cc0e8c111a721e6609cb9ba30d3c8506476df91bf9a",
-          "contentType": "text/html; charset=utf-8",
-          "updated": true
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas/Base-GEO/BaseFerro.zip\": dial tcp 161.148.164.31:443: i/o timeout"
         },
         {
           "role": "portal",
@@ -2971,13 +3165,13 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "57326ec6ca7c0ed51177ed7bcab6bfd6ab384be6ab33cfb4547e2462c3a16897",
+          "sampleSha256": "cd5931aeea5e7cda12b0000de5679368680e1d6726351a61dbb2882fb169e12b",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:57.71585381Z",
-      "overallOk": true,
-      "hasUpdate": true
+      "probedAt": "2026-12-21T10:08:42.466466462Z",
+      "overallOk": false,
+      "hasUpdate": false
     },
     {
       "datasetId": "un.comtrade-bulk",
@@ -2988,7 +3182,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 973,
-          "sampleSha256": "ffd6a7fec148a02ae2ecc147b1b3eebdaf64d7e4ffb564a9873e438fe6c6086a",
+          "sampleSha256": "6a20c16535c9a485490cf8c1a0fba5302b2bb2a015a868fd6f51a8f3555b48b6",
           "contentType": "application/json; charset=utf-8",
           "updated": true
         },
@@ -2998,11 +3192,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "e9492d5d56b7eac928e791f8c5affabad39d30f594f64c04a6a6f060839074d0",
+          "sampleSha256": "6d42f925b98655059a70153ad608fbb751d9ab85fd903b6f47fe246768855466",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:58.715436085Z",
+      "probedAt": "2026-12-21T10:09:05.567591569Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -3026,7 +3220,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://www.usda.gov/oce/commodity-markets/wasde"
         }
       ],
-      "probedAt": "2026-12-20T09:00:57.499960625Z",
+      "probedAt": "2026-12-21T10:09:07.504328738Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3050,11 +3244,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "2b8de18dbb4113e89a35a7dc80da16eb6b482626c16eb727be3ed3069d5effce",
-          "lastModified": "Fri, 18 Dec 2026 16:26:51 GMT",
+          "lastModified": "Fri, 18 Dec 2026 16:26:57 GMT",
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:57.675626867Z",
+      "probedAt": "2026-12-21T10:09:07.932682715Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3078,33 +3272,53 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "2b8de18dbb4113e89a35a7dc80da16eb6b482626c16eb727be3ed3069d5effce",
-          "lastModified": "Fri, 18 Dec 2026 16:26:51 GMT",
+          "lastModified": "Fri, 18 Dec 2026 16:26:57 GMT",
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-20T09:00:55.193627969Z",
+      "probedAt": "2026-12-21T10:07:08.769655902Z",
       "overallOk": true,
       "hasUpdate": false
     }
   ],
   "alerts": [
     {
-      "datasetId": "bndes.desembolsos-linhas-agro",
+      "datasetId": "ana.hidrologia-series",
       "severity": "warning",
-      "message": "Possible link deprecation — official source unreachable after retries. (ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.102.94:443: connect: connection refused)",
+      "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get \"https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL\": context deadline exceeded (Client.Timeout exceeded while awaiting headers))",
       "endpoints": [
-        "https://dadosabertos.bndes.gov.br/dataset/desembolsos"
+        "https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL",
+        "https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos"
       ],
       "consecutiveFailureDays": 1
     },
     {
-      "datasetId": "bndes.financiamento-agro",
+      "datasetId": "ana.pluviometria-redes",
       "severity": "warning",
-      "message": "Possible link deprecation — official source unreachable after retries. (ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.102.94:443: connect: connection refused)",
+      "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get \"https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL\": context deadline exceeded (Client.Timeout exceeded while awaiting headers))",
+      "endpoints": [
+        "https://telemetriaws1.ana.gov.br/ServiceANA.asmx?WSDL",
+        "https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos"
+      ],
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "bndes.desembolsos-linhas-agro",
+      "severity": "critical",
+      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.101.94:443: connect: connection refused)",
       "endpoints": [
         "https://dadosabertos.bndes.gov.br/dataset/desembolsos"
       ],
-      "consecutiveFailureDays": 1
+      "consecutiveFailureDays": 2
+    },
+    {
+      "datasetId": "bndes.financiamento-agro",
+      "severity": "critical",
+      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (ckan package_show: Get \"https://dadosabertos.bndes.gov.br/api/3/action/package_show?id=desembolsos\": dial tcp 200.225.101.94:443: connect: connection refused)",
+      "endpoints": [
+        "https://dadosabertos.bndes.gov.br/dataset/desembolsos"
+      ],
+      "consecutiveFailureDays": 2
     },
     {
       "datasetId": "cepea.soja-paranagua",
@@ -3114,7 +3328,7 @@
         "https://www.noticiasagricolas.com.br/cotacoes/soja/soja-indicador-cepea-esalq-porto-paranagua",
         "https://www.cepea.org.br/br/indicador/soja.aspx"
       ],
-      "consecutiveFailureDays": 18
+      "consecutiveFailureDays": 19
     },
     {
       "datasetId": "cepea.soja-parana",
@@ -3124,7 +3338,7 @@
         "https://www.noticiasagricolas.com.br/cotacoes/soja/indicador-cepea-esalq-soja-parana",
         "https://www.cepea.org.br/br/indicador/soja.aspx"
       ],
-      "consecutiveFailureDays": 18
+      "consecutiveFailureDays": 19
     },
     {
       "datasetId": "cepea.milho",
@@ -3134,7 +3348,7 @@
         "https://www.noticiasagricolas.com.br/cotacoes/milho/indicador-cepea-esalq-milho",
         "https://www.cepea.org.br/br/indicador/milho.aspx"
       ],
-      "consecutiveFailureDays": 18
+      "consecutiveFailureDays": 19
     },
     {
       "datasetId": "cepea.boi-gordo",
@@ -3144,237 +3358,7 @@
         "https://www.noticiasagricolas.com.br/cotacoes/boi-gordo/boi-gordo-indicador-esalq-bmf",
         "https://www.cepea.org.br/br/indicador/boi-gordo.aspx"
       ],
-      "consecutiveFailureDays": 18
-    },
-    {
-      "datasetId": "conab.estoques-publicos",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Estoques.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Estoques.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.operacoes-comercializacao",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Leilao.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Leilao.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.vendas-balcao",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/VendaBalcao.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/VendaBalcao.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.alimenta-brasil-entregas",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_Entregas.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_Entregas.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.alimenta-brasil-propostas",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_PropostaFormalizadasExecutada.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PAA_PropostaFormalizadasExecutada.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.armazenagem",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ArmazensCadastrados.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ArmazensCadastrados.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.frete",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Frete.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/Frete.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.serie-historica-capacidade-estatica",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/exportacao_capacidade_estatica.xls\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/exportacao_capacidade_estatica.xls",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.oferta-demanda",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/OfertaDemanda.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/OfertaDemanda.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.precos-minimos",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecoMinimo.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecoMinimo.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.precos-agropecuarios-mensal-uf",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalUF.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalUF.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.precos-agropecuarios-mensal-municipio",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalMunicipio.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosMensalMunicipio.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.precos-agropecuarios-semanal-uf",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalUF.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalUF.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.precos-agropecuarios-semanal-municipio",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalMunicipio.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/PrecosSemanalMunicipio.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.prohort-diario",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortDiario.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortDiario.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.prohort-mensal",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortMensal.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/ProhortMensal.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.custo-producao",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/CustoProducao.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/CustoProducao.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.estimativa-cana",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCana.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCana.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.estimativa-graos",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoGraos.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoGraos.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.serie-historica-cana",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCana.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCana.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.serie-historica-graos",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaGraos.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaGraos.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.estimativa-cafe",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCafe.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/LevantamentoCafe.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
-    },
-    {
-      "datasetId": "conab.serie-historica-cafe",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCafe.txt\": tls: failed to verify certificate: x509: certificate is valid for barramento.conab.gov.br, not portaldeinformacoes.conab.gov.br)",
-      "endpoints": [
-        "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/SerieHistoricaCafe.txt",
-        "https://portaldeinformacoes.conab.gov.br/download-arquivos.html"
-      ],
-      "consecutiveFailureDays": 2
+      "consecutiveFailureDays": 19
     },
     {
       "datasetId": "dnit.condicoes-conservacao-rodovias",
@@ -3384,7 +3368,7 @@
         "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=condicoes-do-pavimento",
         "https://servicos.dnit.gov.br/dadosabertos/dataset/condicoes-do-pavimento"
       ],
-      "consecutiveFailureDays": 18
+      "consecutiveFailureDays": 19
     },
     {
       "datasetId": "dnit.snv-rodovias-federais",
@@ -3394,7 +3378,16 @@
         "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias",
         "https://servicos.dnit.gov.br/dadosabertos/dataset/jurisdicao-de-vias"
       ],
-      "consecutiveFailureDays": 18
+      "consecutiveFailureDays": 19
+    },
+    {
+      "datasetId": "embrapa.agroapi-agrofit",
+      "severity": "warning",
+      "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get \"https://www.agroapi.cnptia.embrapa.br/store/apis/info?name=AGROFIT\u0026provider=agroapi\u0026version=v1\": net/http: TLS handshake timeout)",
+      "endpoints": [
+        "https://www.agroapi.cnptia.embrapa.br/store/apis/info?name=AGROFIT\u0026provider=agroapi\u0026version=v1"
+      ],
+      "consecutiveFailureDays": 1
     },
     {
       "datasetId": "fred.commodity-indexes",
@@ -3404,7 +3397,7 @@
         "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PALLFNFINDEXM",
         "https://fred.stlouisfed.org/"
       ],
-      "consecutiveFailureDays": 2
+      "consecutiveFailureDays": 3
     },
     {
       "datasetId": "ibama.sisfogo-incendios",
@@ -3414,7 +3407,7 @@
         "https://dadosabertos.ibama.gov.br/dados/SISFOGO/ROI.csv",
         "https://dadosabertos.ibama.gov.br/dataset/sisfogo-incendios-florestais"
       ],
-      "consecutiveFailureDays": 6
+      "consecutiveFailureDays": 7
     },
     {
       "datasetId": "ibama.licencas-ambientais",
@@ -3424,7 +3417,7 @@
         "https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama",
         "https://dadosabertos.ibama.gov.br/dataset/licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama"
       ],
-      "consecutiveFailureDays": 12
+      "consecutiveFailureDays": 13
     },
     {
       "datasetId": "ibama.autos-infracao",
@@ -3434,7 +3427,7 @@
         "https://dadosabertos.ibama.gov.br/api/3/action/package_show?id=fiscalizacao-auto-de-infracao",
         "https://dadosabertos.ibama.gov.br/dataset/fiscalizacao-auto-de-infracao"
       ],
-      "consecutiveFailureDays": 12
+      "consecutiveFailureDays": 13
     },
     {
       "datasetId": "jrc.mars-crop-yield",
@@ -3444,17 +3437,7 @@
         "https://agricultural-production-hotspots.ec.europa.eu/data/yield-forecast/recent/Central%20America_2024_75p.csv",
         "https://mars.jrc.ec.europa.eu/dataset"
       ],
-      "consecutiveFailureDays": 18
-    },
-    {
-      "datasetId": "suframa.comercio-mercadorias-zfm",
-      "severity": "critical",
-      "message": "Consultation link deprecated — official source unreachable for 2 or more consecutive days. (probe failed after 3 attempts: Get \"https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx\": dial tcp 161.148.164.31:443: i/o timeout)",
-      "endpoints": [
-        "https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx",
-        "https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados"
-      ],
-      "consecutiveFailureDays": 4
+      "consecutiveFailureDays": 19
     },
     {
       "datasetId": "transportes.mtr-bit-malha-rodoviaria",
@@ -3464,29 +3447,20 @@
         "https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias",
         "https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas"
       ],
-      "consecutiveFailureDays": 18
+      "consecutiveFailureDays": 19
+    },
+    {
+      "datasetId": "transportes.mtr-bit-malha-shapefile",
+      "severity": "warning",
+      "message": "Possible link deprecation — official source unreachable after retries. (probe failed after 3 attempts: Get \"https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas/Base-GEO/BaseFerro.zip\": dial tcp 161.148.164.31:443: i/o timeout)",
+      "endpoints": [
+        "https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas/Base-GEO/BaseFerro.zip",
+        "https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas"
+      ],
+      "consecutiveFailureDays": 1
     }
   ],
   "updated": [
-    "anp.combustiveis-precos-medios-municipios",
-    "anp.combustiveis-precos-postos",
-    "anp.etanol-precos",
-    "ibge.pam-rendimento-valor",
-    "ibge.pam-culturas-estendidas",
-    "inpe.deter-alertas-desmatamento",
-    "mapa.sipeagro-estabelecimentos",
-    "mapa.sipeagro-produtos",
-    "nasa.power-agroclimatology",
-    "oecd-fao.ag-outlook",
-    "ons.carga-energetica",
-    "transportes.mtr-bit-malha-shapefile",
-    "un.comtrade-bulk"
-  ],
-  "deprecated": [
-    "cepea.soja-paranagua",
-    "cepea.soja-parana",
-    "cepea.milho",
-    "cepea.boi-gordo",
     "conab.estoques-publicos",
     "conab.operacoes-comercializacao",
     "conab.vendas-balcao",
@@ -3495,21 +3469,29 @@
     "conab.armazenagem",
     "conab.frete",
     "conab.serie-historica-capacidade-estatica",
-    "conab.oferta-demanda",
-    "conab.precos-minimos",
-    "conab.precos-agropecuarios-mensal-uf",
-    "conab.precos-agropecuarios-mensal-municipio",
     "conab.precos-agropecuarios-semanal-uf",
     "conab.precos-agropecuarios-semanal-municipio",
-    "conab.prohort-diario",
     "conab.prohort-mensal",
-    "conab.custo-producao",
-    "conab.estimativa-cana",
-    "conab.estimativa-graos",
-    "conab.serie-historica-cana",
-    "conab.serie-historica-graos",
     "conab.estimativa-cafe",
     "conab.serie-historica-cafe",
+    "ibge.pam-rendimento-valor",
+    "ibge.pam-culturas-estendidas",
+    "igc.goi-index",
+    "inpe.deter-alertas-desmatamento",
+    "mapa.sipeagro-estabelecimentos",
+    "mapa.sipeagro-produtos",
+    "nasa.power-agroclimatology",
+    "oecd-fao.ag-outlook",
+    "ons.carga-energetica",
+    "un.comtrade-bulk"
+  ],
+  "deprecated": [
+    "bndes.desembolsos-linhas-agro",
+    "bndes.financiamento-agro",
+    "cepea.soja-paranagua",
+    "cepea.soja-parana",
+    "cepea.milho",
+    "cepea.boi-gordo",
     "dnit.condicoes-conservacao-rodovias",
     "dnit.snv-rodovias-federais",
     "fred.commodity-indexes",
@@ -3517,8 +3499,7 @@
     "ibama.licencas-ambientais",
     "ibama.autos-infracao",
     "jrc.mars-crop-yield",
-    "suframa.comercio-mercadorias-zfm",
     "transportes.mtr-bit-malha-rodoviaria"
   ],
-  "commitMessage": "chore(source-health): daily probe 2026-12-20T09:04:06Z — 36 deprecated (2+ days unreachable) — 13 updated samples"
+  "commitMessage": "chore(source-health): daily probe 2026-12-21T10:11:19Z — 14 deprecated (2+ days unreachable) — 23 updated samples"
 }
