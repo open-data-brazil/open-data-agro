@@ -11,8 +11,6 @@ import (
 )
 
 func TestResolveLatestCKANResourceURL(t *testing.T) {
-	t.Parallel()
-
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(ckanPackageResponse{
 			Success: true,
@@ -42,8 +40,6 @@ func TestResolveLatestCKANResourceURL(t *testing.T) {
 }
 
 func TestResolveURLCKAN(t *testing.T) {
-	t.Parallel()
-
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(ckanPackageResponse{
 			Success: true,
