@@ -274,6 +274,8 @@ Municipal animal-origin production quantity and value — SIDRA chunked by UF ba
 
 **Fonte oficial:** [ANEEL Dados Abertos](https://dadosabertos.aneel.gov.br/dataset/bandeiras-tarifarias) · CKAN package `bandeiras-tarifarias`, CSV semicolon, resource name contains `Acionamento`
 
+**Probe fallback:** [dados.gov.br — `bandeiras-tarifarias`](https://dados.gov.br/dados/conjuntos-dados/bandeiras-tarifarias) metadata + resource preview when the ANEEL CKAN host times out from CI.
+
 Electricity tariff flag activation history — input cost context for farm energy.
 
 ### BNDES — Financiamento agro (Phase 44)

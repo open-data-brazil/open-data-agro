@@ -64,6 +64,9 @@ jobs:
       - name: Test
         run: go test ./...
 
+      - name: Race detector (ingest/sourceprobe)
+        run: go test -race ./internal/ingest/... ./internal/sourceprobe/... -count=1
+
       - name: DuckDB integration
         run: |
           export PATH="${{ github.workspace }}/.local/bin:${PATH}"

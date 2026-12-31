@@ -3,10 +3,13 @@ package ingest
 import (
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -169,6 +172,85 @@ func TestProbeDadosGovBrPreviewUnavailableIsMetadataOnly(t *testing.T) {
 	}
 	if probe.SampleSHA256 == "" {
 		t.Fatal("expected metadata fingerprint hash")
+	}
+}
+
+func TestProbeDadosGovBrFallsBackToPowerBI(t *testing.T) {
+	const slug = "bandeiras-tarifarias"
+	const reportID = "875d1c05-ea1b-4214-a116-0cf312b2b76b"
+	token := base64.RawURLEncoding.EncodeToString([]byte(`{"k":"` + reportID + `","t":"tenant"}`))
+	embedURL := "https://app.powerbi.com/view?r=" + token
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/publico/conjuntos-dados/"+slug, func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"name": slug,
+			"resources": []map[string]any{
+				{
+					"id":                "csv-1",
+					"format":            "CSV",
+					"name":              "Bandeira Tarifária - Acionamento",
+					"url":               "https://dadosabertos.aneel.gov.br/dataset/x/resource/y/download/acionamento.csv",
+					"last_modified":     "2026-12-28T08:00:29",
+					"metadata_modified": "29/12/2026 10:00:00",
+				},
+				{
+					"id":                "html-1",
+					"format":            "HTML",
+					"name":              "Dashboard",
+					"url":               embedURL,
+					"last_modified":     "2026-12-28T08:00:29",
+					"metadata_modified": "29/12/2026 10:00:00",
+				},
+			},
+		})
+	})
+	mux.HandleFunc("/api/publico/recurso/preview", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusUnprocessableEntity)
+	})
+	mux.HandleFunc("/view", func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = fmt.Fprint(w, `<script>var clusterAssignmentRecord = {"FixedClusterUri":"https://wabi-brazil-south-d-primary-redirect.analysis.windows.net/"};</script>`)
+	})
+	mux.HandleFunc("/public/reports/"+reportID+"/modelsAndExploration", func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"models": []map[string]any{{
+				"id":              1993411,
+				"dbName":          "db-1",
+				"displayName":     "ANEEL",
+				"LastRefreshTime": "2026-12-28T09:09:56.717",
+				"sizeInMBs":       10,
+			}},
+		})
+	})
+	server := httptest.NewServer(mux)
+	defer server.Close()
+	stubDadosGovBrEndpoints(t, server.URL)
+	target, err := url.Parse(server.URL)
+	if err != nil {
+		t.Fatalf("parse server url: %v", err)
+	}
+	origClient := dadosGovBrHTTPClient
+	dadosGovBrHTTPClient = &http.Client{Transport: powerBITestTransport{target: target}}
+	t.Cleanup(func() { dadosGovBrHTTPClient = origClient })
+
+	entry := catalog.RegistryEntry{
+		DatasetID:                catalog.MustParseDatasetID("aneel.tarifas-energia"),
+		CKANResourceFormat:       "CSV",
+		CKANResourceNameContains: "Acionamento",
+		DadosGovBrSlug:           slug,
+	}
+	probe, err := probeDadosGovBr(context.Background(), entry)
+	if err != nil {
+		t.Fatalf("probeDadosGovBr: %v", err)
+	}
+	if probe.Status != sourceprobe.ProbeOK {
+		t.Fatalf("status: got %s want %s (error=%s)", probe.Status, sourceprobe.ProbeOK, probe.Error)
+	}
+	if probe.URL != embedURL {
+		t.Fatalf("url: got %q want Power BI embed URL %q", probe.URL, embedURL)
+	}
+	if probe.LastModified != "2026-12-28T09:09:56.717" {
+		t.Fatalf("last modified: got %q", probe.LastModified)
 	}
 }
 
