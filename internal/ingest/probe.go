@@ -244,7 +244,7 @@ func probeDataset(ctx context.Context, client *sourceprobe.Client, entry catalog
 	}
 
 	source := sourceEndpointOutcome(&outcome)
-	outcome.OverallOK = source != nil && (source.Status == sourceprobe.ProbeOK || source.Status == sourceprobe.ProbeSkipped)
+	outcome.OverallOK = source != nil && (source.Status == sourceprobe.ProbeOK || source.Status == sourceprobe.ProbeSkipped || source.Status == sourceprobe.ProbeMetadataOnly)
 	return outcome
 }
 

@@ -2,6 +2,7 @@ package sourceprobe
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -89,6 +90,15 @@ func TestApplyOutcomeSkippedClearsFailureStreak(t *testing.T) {
 	}
 	if state.ConsecutiveFailureDays != 0 {
 		t.Fatalf("expected failure streak cleared, got %d", state.ConsecutiveFailureDays)
+	}
+}
+
+func TestIsRetryableConnectionRefused(t *testing.T) {
+	if !isRetryable(errors.New("dial tcp 200.225.101.94:443: connect: connection refused")) {
+		t.Fatal("expected connection refused to be retryable")
+	}
+	if isRetryable(errors.New("unexpected status 404")) {
+		t.Fatal("expected HTTP 404 not to be retryable")
 	}
 }
 

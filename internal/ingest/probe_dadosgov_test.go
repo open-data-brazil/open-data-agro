@@ -172,6 +172,43 @@ func TestProbeDadosGovBrPreviewUnavailableIsMetadataOnly(t *testing.T) {
 	}
 }
 
+func TestProbeDatasetMetadataOnlyIsOverallOK(t *testing.T) {
+	slug := "praca-de-pedagio"
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/publico/conjuntos-dados/"+slug, func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"name": slug,
+			"resources": []map[string]any{{
+				"id":                "csv-1",
+				"format":            "CSV",
+				"name":              "Dados dos Praças de Pedágio",
+				"url":               "https://dados.antt.gov.br/dataset/x/resource/y/download/pracas.csv",
+				"last_modified":     "2026-11-03T18:07:51",
+				"metadata_modified": "25/12/2026 02:31:12",
+			}},
+		})
+	})
+	mux.HandleFunc("/api/publico/recurso/preview", func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusUnprocessableEntity)
+	})
+	server := httptest.NewServer(mux)
+	defer server.Close()
+	stubDadosGovBrEndpoints(t, server.URL)
+
+	entry := catalog.RegistryEntry{
+		DatasetID:          catalog.MustParseDatasetID("antt.pracas-pedagio"),
+		CKANResourceFormat: "CSV",
+		DadosGovBrSlug:     slug,
+	}
+	outcome := probeDataset(context.Background(), sourceprobe.NewClient(), entry)
+	if !outcome.OverallOK {
+		t.Fatalf("expected metadata-only fallback outcome to be overall OK: %+v", outcome)
+	}
+	if len(outcome.Endpoints) != 1 || outcome.Endpoints[0].Status != sourceprobe.ProbeMetadataOnly {
+		t.Fatalf("unexpected endpoints: %+v", outcome.Endpoints)
+	}
+}
+
 func TestProbeCatalogEntryUsesDadosGovBrFallback(t *testing.T) {
 	const slug = "praca-de-pedagio"
 	const preview = "\"praca\";\"rodovia\"\n\"1\";\"BR-101\"\n"
