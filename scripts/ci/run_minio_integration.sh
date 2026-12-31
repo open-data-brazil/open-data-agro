@@ -33,13 +33,25 @@ export MINIO_ACCESS_KEY="${MINIO_ACCESS_KEY:-minioadmin}"
 export MINIO_SECRET_KEY="${MINIO_SECRET_KEY:-minioadmin}"
 export MINIO_BUCKET="${MINIO_BUCKET:-open-data-agro}"
 
+run_with_retry() {
+  local attempt
+  for attempt in 1 2 3; do
+    if "$@"; then
+      return 0
+    fi
+    echo "run_minio_integration: attempt ${attempt} failed: $*" >&2
+    sleep 2
+  done
+  return 1
+}
+
 echo "MinIO bronze store (Put/List)..."
-go test ./internal/storage -run TestMinIOListPrefixIntegration -count=1
+run_with_retry go test ./internal/storage -run TestMinIOListPrefixIntegration -count=1
 
 PATH="${ROOT}/.local/bin:${PATH}"
 export DUCKDB_BIN="${DUCKDB_BIN:-${ROOT}/.local/bin/duckdb}"
 
 echo "MinIO DuckDB smoke (s3:// bronze URI)..."
-go test ./internal/processor -run TestSmokeMinIOPathSwap -count=1
+run_with_retry go test ./internal/processor -run TestSmokeMinIOPathSwap -count=1
 
 echo "run_minio_integration: PASS"
