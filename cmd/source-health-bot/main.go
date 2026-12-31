@@ -46,6 +46,12 @@ func main() {
 		report.Summary.CriticalCount,
 		report.Summary.UpdatedCount,
 	)
+	if report.Summary.MetadataOnlyCount > 0 {
+		fmt.Printf("metadata-only confirmations: %d\n", report.Summary.MetadataOnlyCount)
+	}
+	for _, alert := range report.Alerts {
+		fmt.Printf("alert: %s (%s, day %d): %s\n", alert.DatasetID, alert.Severity, alert.ConsecutiveFailureDays, alert.Message)
+	}
 	fmt.Printf("reports: %s/latest.json\n", *reportDir)
 	fmt.Printf("suggested commit: %s\n", report.CommitMessage)
 }

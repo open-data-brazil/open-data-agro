@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **CI hardening and status badges** — CI now uses least-privilege `contents: read` permissions, non-persisted checkout credentials, per-job timeouts, and manual `workflow_dispatch`; README shows CI and Source health badges.
+- **Source health observability** — `source-health-bot` prints metadata-only confirmations and individual alerts to stdout, and report rendering plus metadata-only update detection are covered by unit tests.
 - **Real hardware ML (Phase 32 Track R):** CEPEA soja Paranaguá history rebuild + local soy feature mart + `make ml-train-soy-real-full` (B3 gate PASS on hardware; CEPEA DB export still Cloudflare-blocked — live mirror + anchors + research bridges)
 - **Real frete forecast (Phase 32 Track F):** CONAB frete walk-forward LightGBM (`scripts/ml/*frete*`), hardware run on local gold, `make ml-train-frete` / `make ci-ml-frete`
 - **Price early-warning models (Phase 31 / Epic C):** LightGBM point + quantile walk-forward (`scripts/ml/train_soy.py`), B3 gate vs seasonal-naive, SHAP/ablation + early-warning eval reports, registry under `.local/ml/`; `make ml-train-soy` / `make ci-ml-train-soy` (`toolchain/python-requirements-ml.txt`)

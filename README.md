@@ -1,5 +1,7 @@
 # Open Data Agro
 
+[![CI](https://github.com/open-data-brazil/open-data-agro/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-brazil/open-data-agro/actions/workflows/ci.yml)
+[![Source health](https://github.com/open-data-brazil/open-data-agro/actions/workflows/source-health-bot.yml/badge.svg)](https://github.com/open-data-brazil/open-data-agro/actions/workflows/source-health-bot.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **100% open-source** (MIT) toolkit for Brazilian **agricultural open data** — curated datasets, fetch pipelines, and developer-friendly APIs aligned to official primary sources (MAPA, IBGE, CONAB, INMET, Embrapa, and related `.gov.br` agencies).
