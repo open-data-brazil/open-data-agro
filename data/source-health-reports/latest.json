@@ -1,14 +1,13 @@
 {
   "summary": {
-    "executedAt": "2026-12-31T12:58:03.828894851Z",
+    "executedAt": "2026-12-31T13:18:48.327095697Z",
     "runDate": "2026-12-31",
     "totalDatasets": 131,
-    "okCount": 131,
-    "warningCount": 0,
+    "okCount": 127,
+    "warningCount": 4,
     "criticalCount": 0,
-    "updatedCount": 15,
-    "deprecatedCount": 0,
-    "metadataOnlyCount": 3
+    "updatedCount": 11,
+    "deprecatedCount": 0
   },
   "outcomes": [
     {
@@ -34,7 +33,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:28.238804395Z",
+      "probedAt": "2026-12-31T13:15:14.990129471Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -61,7 +60,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:28.718535727Z",
+      "probedAt": "2026-12-31T13:15:14.989854023Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -88,7 +87,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:18.025034952Z",
+      "probedAt": "2026-12-31T13:15:23.259280004Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -114,7 +113,7 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:18.025331352Z",
+      "probedAt": "2026-12-31T13:15:27.251419779Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -140,7 +139,7 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:23.01958559Z",
+      "probedAt": "2026-12-31T13:15:21.161581199Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -163,11 +162,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "468e90f8886c556629a12b59a69471f7de32a2f0cd3458b6ad2d736af2f92762",
+          "sampleSha256": "d216fb54920cd42a3d7f0105faba68ce4de515aaef0723205e82d91f4e7ba063",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:23.740530293Z",
+      "probedAt": "2026-12-31T13:15:27.266656968Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -176,25 +175,13 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-12-20_2026-12-26.xlsx",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "176d3bf83561082bf3f23ee396772ba660fbb7b9b93d58eef82ccf301f91a68a",
-          "contentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-        },
-        {
-          "role": "portal",
           "url": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "b6bc7912b859588c1a397f797eea417444be9c66d70bd856956c5a71073783c3",
-          "contentType": "text/html;charset=utf-8"
+          "status": "resolve_error",
+          "error": "fetch LPC listing: Get \"https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas\": read tcp 10.1.1.21:35404-\u003e161.148.164.31:443: read: connection reset by peer"
         }
       ],
-      "probedAt": "2026-12-31T12:57:24.205644897Z",
-      "overallOk": true,
+      "probedAt": "2026-12-31T13:15:27.507925553Z",
+      "overallOk": false,
       "hasUpdate": false
     },
     {
@@ -219,7 +206,7 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:18.025013275Z",
+      "probedAt": "2026-12-31T13:15:14.989897091Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -242,7 +229,7 @@
           "error": "probe failed after 3 attempts: unexpected status 404 for https://www.gov.br/anp/pt-br/assuntos/precos-e-indices/precos-de-combustiveis"
         }
       ],
-      "probedAt": "2026-12-31T12:57:18.025097874Z",
+      "probedAt": "2026-12-31T13:15:14.990458624Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -251,17 +238,23 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://dados.gov.br/api/publico/conjuntos-dados/volume-trafego-praca-pedagio",
-          "status": "metadata_only",
-          "sampleSha256": "c5cc3c0a9d96cffb1cce1c8c6b1e3f0ef9a87fd5d5fdfd5bd8bd3a62bc5688a7",
-          "lastModified": "2026-09-30T12:49:32",
-          "contentType": "application/json",
-          "error": "national portal preview returned status 422",
+          "url": "https://app.powerbi.com/view?r=eyJrIjoiMmI5ZTg5ZTItMDQyMC00MGQyLWJhNzMtM2QxOTY2NGFkZmIyIiwidCI6Ijg3YmJlOWRlLWE4OTItNGNkZS1hNDY2LTg4Zjk4MmZiYzQ5MCJ9",
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleSha256": "df308b8753aa704ff17e61ab031e46c56346bd42534ec2660c1cc94e335dd918",
+          "lastModified": "2026-12-28T09:09:56.717",
+          "contentType": "application/vnd.powerbi.report",
           "updated": true
+        },
+        {
+          "role": "portal",
+          "url": "https://dados.antt.gov.br/dataset/volume-trafego-praca-pedagio",
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://dados.antt.gov.br/dataset/volume-trafego-praca-pedagio\": read tcp 10.1.1.21:39412-\u003e200.198.195.143:443: read: connection reset by peer"
         }
       ],
-      "probedAt": "2026-12-31T12:57:18.025324167Z",
-      "overallOk": false,
+      "probedAt": "2026-12-31T13:15:14.990540084Z",
+      "overallOk": true,
       "hasUpdate": true
     },
     {
@@ -269,17 +262,23 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://dados.gov.br/api/publico/conjuntos-dados/receita-por-praca",
-          "status": "metadata_only",
-          "sampleSha256": "647ee6e1308b5d49f76ea8be2f1b35b24867e112339277d25bea54b177bbc166",
-          "lastModified": "2026-06-08T22:54:26",
-          "contentType": "application/json",
-          "error": "national portal preview returned status 422",
+          "url": "https://app.powerbi.com/view?r=eyJrIjoiZmE4OTZhYzgtOWE3YS00NmI3LWE1ZDItNjM0MmRlZThiMDE4IiwidCI6Ijg3YmJlOWRlLWE4OTItNGNkZS1hNDY2LTg4Zjk4MmZiYzQ5MCJ9",
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleSha256": "f18b125bec0fde97558e0894b7d66395894e45d1280de2036b992319bc6896d9",
+          "lastModified": "2026-12-28T09:09:56.717",
+          "contentType": "application/vnd.powerbi.report",
           "updated": true
+        },
+        {
+          "role": "portal",
+          "url": "https://dados.antt.gov.br/dataset/receita-por-praca",
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://dados.antt.gov.br/dataset/receita-por-praca\": read tcp 10.1.1.21:39414-\u003e200.198.195.143:443: read: connection reset by peer"
         }
       ],
-      "probedAt": "2026-12-31T12:57:18.912346433Z",
-      "overallOk": false,
+      "probedAt": "2026-12-31T13:15:17.226193474Z",
+      "overallOk": true,
       "hasUpdate": true
     },
     {
@@ -287,17 +286,23 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://dados.gov.br/api/publico/conjuntos-dados/praca-de-pedagio",
-          "status": "metadata_only",
-          "sampleSha256": "d4a11d1c914e010467b413880c63f4bffb8f87641c547281d13808ceaf41d746",
-          "lastModified": "2026-11-03T18:07:51",
-          "contentType": "application/json",
-          "error": "national portal preview returned status 422",
+          "url": "https://app.powerbi.com/view?r=eyJrIjoiODc1ZDFjMDUtZWExYi00MjE0LWExMTYtMGNmMzEyYjJiNzZiIiwidCI6Ijg3YmJlOWRlLWE4OTItNGNkZS1hNDY2LTg4Zjk4MmZiYzQ5MCJ9",
+          "status": "ok",
+          "httpStatus": 200,
+          "sampleSha256": "402196547d8fbec1046e7a5af7adfc19ad9e086075d2baa05b78bc053e9d9431",
+          "lastModified": "2026-12-28T09:09:56.717",
+          "contentType": "application/vnd.powerbi.report",
           "updated": true
+        },
+        {
+          "role": "portal",
+          "url": "https://dados.antt.gov.br/dataset/praca-de-pedagio",
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://dados.antt.gov.br/dataset/praca-de-pedagio\": read tcp 10.1.1.21:39420-\u003e200.198.195.143:443: read: connection reset by peer"
         }
       ],
-      "probedAt": "2026-12-31T12:57:20.434493355Z",
-      "overallOk": false,
+      "probedAt": "2026-12-31T13:15:17.232032312Z",
+      "overallOk": true,
       "hasUpdate": true
     },
     {
@@ -319,11 +324,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "a0e01477dcedb89d10154d888dd0c8df84bf9b4a89bbe1eb5a1f7c53293d6d3b",
-          "lastModified": "Thu, 31 Dec 2026 10:30:00 GMT",
+          "lastModified": "Thu, 31 Dec 2026 10:22:02 GMT",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:20.651838283Z",
+      "probedAt": "2026-12-31T13:15:17.331267702Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -345,11 +350,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "54a64cb08b9d33a164953c70397396292cb3c4133de541d57661e44816c37add",
+          "sampleSha256": "ecd8fc01f6f0a5d17013fb8c35f07fd2672ec9402acb31602f3997fa319a372b",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:20.751137894Z",
+      "probedAt": "2026-12-31T13:15:19.277196496Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -367,7 +372,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:18.02503343Z",
+      "probedAt": "2026-12-31T13:15:20.935748962Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -385,7 +390,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:22.651905072Z",
+      "probedAt": "2026-12-31T13:15:22.86991734Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -403,7 +408,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:22.845984397Z",
+      "probedAt": "2026-12-31T13:15:23.458179789Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -421,7 +426,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:23.548487499Z",
+      "probedAt": "2026-12-31T13:15:23.634742254Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -439,7 +444,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:32.57133265Z",
+      "probedAt": "2026-12-31T13:15:23.811245256Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -466,7 +471,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:32.691420805Z",
+      "probedAt": "2026-12-31T13:15:23.861022629Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -488,11 +493,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "a05fa06c596ccf94da403dea155b5b23af5e13c082887994c36dfe4d128e4672",
+          "sampleSha256": "1d0da8fc82f5fea685e98a1b6b51c5377f130fbe05804ee21bed4803cfe7e666",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:32.768891199Z",
+      "probedAt": "2026-12-31T13:15:23.861299947Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -514,11 +519,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "989a3a18a52339c0fdfe507b5ed908352545bc2f181c51bf06766ebbb642da8b",
+          "sampleSha256": "2976e85582fb6298530c852fca91867f8e4778f04006941de2e8df8d5541b820",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:33.06141219Z",
+      "probedAt": "2026-12-31T13:15:23.978161624Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -540,11 +545,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "c82ec422a41d2b7c9b28caa0c58b433aa79ccbf90684dfee5f95ee198af86b94",
+          "sampleSha256": "e9c53ea014f48aede4f0c7daa0eec2c4635955437ab642e5b942ffac5f247261",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:33.30080722Z",
+      "probedAt": "2026-12-31T13:15:24.082199331Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -566,11 +571,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "5bfa2cd67c453ba5929d7440b5fd984cfb704379dac27612e22da7c4a25d6102",
+          "sampleSha256": "dbfadfe893b688a66c7676dd7a1d47732fb890b34b96064648ab6db5f6618456",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:33.616977448Z",
+      "probedAt": "2026-12-31T13:15:24.417636158Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -592,11 +597,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "f585ebcfea9e07dde18df4a2ca1b7318929a9609584ea15f7b9e217be0e14c43",
+          "sampleSha256": "8542ad18c8989dcb138a9e1fbcccf364b71536858d40cb706ed5da72f3c2933f",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:34.267213753Z",
+      "probedAt": "2026-12-31T13:15:14.990410928Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -618,11 +623,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "dfd7ca56431468b71f22ebefe6ab88deed632e33ed4e35aa66b17e94434d29e6",
+          "sampleSha256": "3de88783ac459027946e439e726f569ee2e4708c9c07cbdff3e10c09a0b78ac6",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:34.581045264Z",
+      "probedAt": "2026-12-31T13:15:27.264623395Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -637,13 +642,12 @@
           "sampleBytes": 1613,
           "sampleSha256": "b9220649777cbe19371fa54a87cbafa7798fc20482ab07090cc62ea286779d90",
           "lastModified": "2026-12-17T18:58:04",
-          "contentType": "text/plain;charset=UTF-8",
-          "updated": true
+          "contentType": "text/plain;charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:34.802026003Z",
+      "probedAt": "2026-12-31T13:15:27.523048719Z",
       "overallOk": true,
-      "hasUpdate": true
+      "hasUpdate": false
     },
     {
       "datasetId": "bndes.financiamento-agro",
@@ -656,13 +660,12 @@
           "sampleBytes": 2598,
           "sampleSha256": "86594fef4c74380a70c7f23e2f13a551e7ee86e3bf2190436620d915da795a27",
           "lastModified": "2026-12-17T18:57:59",
-          "contentType": "text/plain;charset=UTF-8",
-          "updated": true
+          "contentType": "text/plain;charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.339846613Z",
+      "probedAt": "2026-12-31T13:15:27.619043194Z",
       "overallOk": true,
-      "hasUpdate": true
+      "hasUpdate": false
     },
     {
       "datasetId": "cepea.soja-paranagua",
@@ -673,13 +676,13 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "492f50a846d9e667be2e79feec0d37ecf6c2ea716e9573e943d6ec10eda6729c",
-          "lastModified": "Thu, 31 Dec 2026 12:57:35 GMT",
+          "sampleSha256": "d0da461fbd0aa82be71eb2ae5de9cc472214aee713ae43a42723b4fdc7d1d08e",
+          "lastModified": "Thu, 31 Dec 2026 13:13:25 GMT",
           "contentType": "text/html; charset=UTF-8",
           "updated": true
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.383742368Z",
+      "probedAt": "2026-12-31T13:15:28.54757422Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -692,13 +695,13 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "8bc2590eb7b3eee6a0ed3aed9c686f5918f9126569bb2d5d6ef0e17309c4c9b2",
-          "lastModified": "Thu, 31 Dec 2026 12:57:35 GMT",
+          "sampleSha256": "aa681d8daa8b52c4f30985b82261290998e3d51c0bce4dacd5d01a0cc2bad29a",
+          "lastModified": "Thu, 31 Dec 2026 13:13:25 GMT",
           "contentType": "text/html; charset=UTF-8",
           "updated": true
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.809632045Z",
+      "probedAt": "2026-12-31T13:15:28.762714094Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -711,13 +714,13 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "0b69d862dea45c4417107bc6460f7efc74e394831db3d5a6b892dd10d19a71dd",
-          "lastModified": "Thu, 31 Dec 2026 12:57:36 GMT",
+          "sampleSha256": "bd136bb965b91149025d38739b0b829657e13c909891a44ea69dc93824ef2d46",
+          "lastModified": "Thu, 31 Dec 2026 13:15:28 GMT",
           "contentType": "text/html; charset=UTF-8",
           "updated": true
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.83798047Z",
+      "probedAt": "2026-12-31T13:15:28.785310741Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -730,13 +733,13 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "2bb3e2db12e748fc6e537f78aeec17678cf3385b1cd26ed32c774868319d6179",
-          "lastModified": "Thu, 31 Dec 2026 12:57:36 GMT",
+          "sampleSha256": "bd816bdead7f7a4630ecc5347218c3d21c8200faf39865abd7fb2f24dad429e0",
+          "lastModified": "Thu, 31 Dec 2026 13:15:28 GMT",
           "contentType": "text/html; charset=UTF-8",
           "updated": true
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.96634911Z",
+      "probedAt": "2026-12-31T13:15:28.813899445Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -760,7 +763,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm"
         }
       ],
-      "probedAt": "2026-12-31T12:57:36.89237936Z",
+      "probedAt": "2026-12-31T13:15:24.890180775Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -788,7 +791,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:43.435758139Z",
+      "probedAt": "2026-12-31T13:15:25.394652012Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -816,7 +819,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.925299986Z",
+      "probedAt": "2026-12-31T13:15:25.545909196Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -844,7 +847,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.967950228Z",
+      "probedAt": "2026-12-31T13:15:25.598699408Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -872,7 +875,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:45.536148349Z",
+      "probedAt": "2026-12-31T13:15:25.7119715Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -900,7 +903,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:45.820646173Z",
+      "probedAt": "2026-12-31T13:15:26.292309267Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -928,7 +931,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:46.432163563Z",
+      "probedAt": "2026-12-31T13:15:26.804213923Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -956,7 +959,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:46.435152063Z",
+      "probedAt": "2026-12-31T13:15:26.986266096Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -984,7 +987,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:46.726174647Z",
+      "probedAt": "2026-12-31T13:15:27.159562323Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1012,7 +1015,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:46.960580181Z",
+      "probedAt": "2026-12-31T13:15:25.192070589Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1040,7 +1043,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.156915283Z",
+      "probedAt": "2026-12-31T13:15:32.957549925Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1068,7 +1071,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.544547891Z",
+      "probedAt": "2026-12-31T13:15:33.04845355Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1096,7 +1099,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.650186713Z",
+      "probedAt": "2026-12-31T13:15:33.34410919Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1124,7 +1127,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.775631776Z",
+      "probedAt": "2026-12-31T13:15:33.759638439Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1152,7 +1155,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.966461306Z",
+      "probedAt": "2026-12-31T13:15:32.724053454Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1180,7 +1183,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.994869678Z",
+      "probedAt": "2026-12-31T13:15:34.275158479Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1208,7 +1211,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:48.191372093Z",
+      "probedAt": "2026-12-31T13:15:33.77054108Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1236,7 +1239,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:49.142330148Z",
+      "probedAt": "2026-12-31T13:15:34.279622117Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1264,7 +1267,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:49.142331134Z",
+      "probedAt": "2026-12-31T13:15:34.348355049Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1292,7 +1295,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:49.143932316Z",
+      "probedAt": "2026-12-31T13:15:34.456577347Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1320,7 +1323,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:49.961991009Z",
+      "probedAt": "2026-12-31T13:15:28.994833593Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1348,7 +1351,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:21.924648421Z",
+      "probedAt": "2026-12-31T13:15:29.367210649Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1376,7 +1379,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:24.769630566Z",
+      "probedAt": "2026-12-31T13:15:29.651840127Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1404,7 +1407,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:25.534009686Z",
+      "probedAt": "2026-12-31T13:15:29.719558377Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1421,7 +1424,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:25.843978623Z",
+      "probedAt": "2026-12-31T13:15:30.111102286Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1439,7 +1442,7 @@
           "contentType": "text/plain;charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:26.386106443Z",
+      "probedAt": "2026-12-31T13:15:30.467586287Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1457,7 +1460,7 @@
           "contentType": "text/plain;charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:27.156793866Z",
+      "probedAt": "2026-12-31T13:15:30.61969646Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1480,7 +1483,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:27.785212714Z",
+      "probedAt": "2026-12-31T13:15:31.021546961Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1497,7 +1500,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:27.966595329Z",
+      "probedAt": "2026-12-31T13:15:31.189518934Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1519,11 +1522,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "ab046917c3a8ba90691c5ee7b69eb20858b9910cff4df31e3245332c49e813bf",
+          "sampleSha256": "795dcd1091d67ab710ca68b78d63e339bf616b41a27c5018fcdbcb557a262c4c",
           "contentType": "text/html;charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:27.991175438Z",
+      "probedAt": "2026-12-31T13:15:31.886306909Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1551,7 +1554,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:28.584511849Z",
+      "probedAt": "2026-12-31T13:15:32.373055326Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1578,7 +1581,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:28.791906939Z",
+      "probedAt": "2026-12-31T13:15:28.99142541Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1604,7 +1607,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:28.931611443Z",
+      "probedAt": "2026-12-31T13:15:32.553751659Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1632,7 +1635,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:29.078897274Z",
+      "probedAt": "2026-12-31T13:15:34.687464107Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1660,7 +1663,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:29.24655188Z",
+      "probedAt": "2026-12-31T13:15:35.012961666Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1687,7 +1690,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:29.472925144Z",
+      "probedAt": "2026-12-31T13:15:35.019429591Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1715,7 +1718,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:29.597096574Z",
+      "probedAt": "2026-12-31T13:15:35.388588081Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1739,7 +1742,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://dadosabertos.ibama.gov.br/dataset/licencas-ambientais-de-atividades-e-empreendimentos-licenciados-pelo-ibama"
         }
       ],
-      "probedAt": "2026-12-31T12:57:29.694745151Z",
+      "probedAt": "2026-12-31T13:15:35.470061723Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1763,7 +1766,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://dadosabertos.ibama.gov.br/dataset/fiscalizacao-auto-de-infracao"
         }
       ],
-      "probedAt": "2026-12-31T12:57:29.801824722Z",
+      "probedAt": "2026-12-31T13:15:35.540585975Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1786,7 +1789,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://censoagro2017.ibge.gov.br/"
         }
       ],
-      "probedAt": "2026-12-31T12:57:29.95407777Z",
+      "probedAt": "2026-12-31T13:15:35.984202986Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1809,7 +1812,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pnad"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.436183071Z",
+      "probedAt": "2026-12-31T13:15:36.002863442Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1832,7 +1835,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.436476207Z",
+      "probedAt": "2026-12-31T13:15:36.149390386Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1855,7 +1858,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.459084655Z",
+      "probedAt": "2026-12-31T13:15:36.149780488Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1878,7 +1881,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.622722143Z",
+      "probedAt": "2026-12-31T13:15:36.499402409Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1901,7 +1904,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.68457301Z",
+      "probedAt": "2026-12-31T13:15:36.79095764Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1924,7 +1927,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://servicodados.ibge.gov.br/api/docs/localidades"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.834485741Z",
+      "probedAt": "2026-12-31T13:15:36.897769764Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1933,7 +1936,7 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://apisidra.ibge.gov.br/values/t/6588/n3/in%20n3%2011/p/202512/v/109/c48/39441",
+          "url": "https://apisidra.ibge.gov.br/values/t/6588/n3/in%20n3%2011/p/202512/v/109/c48/39443",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 460,
@@ -1947,7 +1950,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/lspa"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.844228469Z",
+      "probedAt": "2026-12-31T13:15:37.029392722Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -1956,11 +1959,11 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2716",
+          "url": "https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2713",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "2e4ff77266b2cc9cf21a4bf25f794bf1f766c24324845c498e5921ac5d35e3d2",
+          "sampleSha256": "a8b95cb6bdc910913a28a252ba917f9b8bb7cb0df65b9fbb1aa3cb49c3ca0736",
           "contentType": "application/json; charset=utf-8",
           "updated": true
         },
@@ -1971,7 +1974,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.902720938Z",
+      "probedAt": "2026-12-31T13:15:37.244263373Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -1985,8 +1988,7 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "eaf452b02dd432eaafdba2d39ab381fd806a05610c32842b11e4aa06823e833a",
-          "contentType": "application/json; charset=utf-8",
-          "updated": true
+          "contentType": "application/json; charset=utf-8"
         },
         {
           "role": "portal",
@@ -1995,9 +1997,9 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-31T12:57:30.917172121Z",
+      "probedAt": "2026-12-31T13:15:37.300035178Z",
       "overallOk": true,
-      "hasUpdate": true
+      "hasUpdate": false
     },
     {
       "datasetId": "ibge.pam-estabelecimentos",
@@ -2018,7 +2020,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.015991964Z",
+      "probedAt": "2026-12-31T13:15:37.330553875Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2041,7 +2043,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pevs"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.051775202Z",
+      "probedAt": "2026-12-31T13:15:44.928739526Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2064,7 +2066,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.07181749Z",
+      "probedAt": "2026-12-31T13:15:48.554319764Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2087,7 +2089,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.177204901Z",
+      "probedAt": "2026-12-31T13:15:50.569884566Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2110,7 +2112,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.283512883Z",
+      "probedAt": "2026-12-31T13:15:50.781468378Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2133,7 +2135,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.396463924Z",
+      "probedAt": "2026-12-31T13:15:45.55317662Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2156,7 +2158,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/ppm"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.613112354Z",
+      "probedAt": "2026-12-31T13:15:45.750106555Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2179,7 +2181,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.841811085Z",
+      "probedAt": "2026-12-31T13:15:34.870017969Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2188,11 +2190,11 @@
       "endpoints": [
         {
           "role": "source",
-          "url": "https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2740",
+          "url": "https://apisidra.ibge.gov.br/values/t/1612/n6/in%20n3%2011/p/2024/v/109/c81/2712",
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "13a306ce8be48cfda1872c5fd3f044ca4353b0ca4992bcee5da7d17337719999",
+          "sampleSha256": "818b38128d456ea7266d3252239533d02a6f8f0fd75736e606a80dea934a475c",
           "contentType": "application/json; charset=utf-8",
           "updated": true
         },
@@ -2203,7 +2205,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pam"
         }
       ],
-      "probedAt": "2026-12-31T12:57:32.091829197Z",
+      "probedAt": "2026-12-31T13:15:36.494482065Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2226,7 +2228,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/lspa"
         }
       ],
-      "probedAt": "2026-12-31T12:57:33.073019667Z",
+      "probedAt": "2026-12-31T13:15:36.683931825Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2249,7 +2251,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://censoagro2017.ibge.gov.br/"
         }
       ],
-      "probedAt": "2026-12-31T12:57:33.309664122Z",
+      "probedAt": "2026-12-31T13:15:36.838683761Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2272,7 +2274,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://censoagro2017.ibge.gov.br/"
         }
       ],
-      "probedAt": "2026-12-31T12:57:33.74469326Z",
+      "probedAt": "2026-12-31T13:15:36.980207544Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2295,7 +2297,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://sidra.ibge.gov.br/pesquisa/pnad"
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.119073258Z",
+      "probedAt": "2026-12-31T13:15:37.084878598Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2322,7 +2324,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.586235857Z",
+      "probedAt": "2026-12-31T13:15:37.316080367Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2344,11 +2346,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "6c14b7d71f0495d83f4b60ad0789ca4974f95e61de12a90e3ba0e9957b8eeedf",
+          "sampleSha256": "39d86d7673d2b2d19648eacd95e008553ce087d66ca5104b97d526bb998d1fe8",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:24.385740851Z",
+      "probedAt": "2026-12-31T13:15:37.622679441Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2370,11 +2372,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "6c14b7d71f0495d83f4b60ad0789ca4974f95e61de12a90e3ba0e9957b8eeedf",
+          "sampleSha256": "39d86d7673d2b2d19648eacd95e008553ce087d66ca5104b97d526bb998d1fe8",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.277029489Z",
+      "probedAt": "2026-12-31T13:15:37.622320692Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2397,12 +2399,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 2300,
-          "sampleSha256": "c1a12d72590f75e5f633499f7cb59096f6ede561aa0082f8dd462b386481e119",
+          "sampleSha256": "4836dee83bcd678e2c1246ed6fa964351e06fd1a21b3c0e046f1946606c65381",
           "lastModified": "Tue, 03 Feb 2026 20:49:45 GMT",
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.326637606Z",
+      "probedAt": "2026-12-31T13:15:38.82403647Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2425,12 +2427,12 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 2300,
-          "sampleSha256": "c1a12d72590f75e5f633499f7cb59096f6ede561aa0082f8dd462b386481e119",
+          "sampleSha256": "4836dee83bcd678e2c1246ed6fa964351e06fd1a21b3c0e046f1946606c65381",
           "lastModified": "Tue, 03 Feb 2026 20:49:45 GMT",
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.491981771Z",
+      "probedAt": "2026-12-31T13:15:39.703411948Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2453,11 +2455,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "6c14b7d71f0495d83f4b60ad0789ca4974f95e61de12a90e3ba0e9957b8eeedf",
+          "sampleSha256": "39d86d7673d2b2d19648eacd95e008553ce087d66ca5104b97d526bb998d1fe8",
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:35.989778139Z",
+      "probedAt": "2026-12-31T13:15:40.057159426Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2480,7 +2482,7 @@
           "error": "probe failed after 3 attempts: unexpected status 404 for https://www.gov.br/ana/pt-br/servicos/monitor-de-seca"
         }
       ],
-      "probedAt": "2026-12-31T12:57:36.058173395Z",
+      "probedAt": "2026-12-31T13:15:40.137951813Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2506,7 +2508,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:36.160921142Z",
+      "probedAt": "2026-12-31T13:15:40.58758171Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2529,11 +2531,11 @@
           "httpStatus": 200,
           "sampleBytes": 4096,
           "sampleSha256": "70ad62ab0da723a9c4a6a1aa67eed186795861a3d584312caf06322fb1ddfd5a",
-          "lastModified": "Thu, 31 Dec 2026 12:41:41 GMT",
+          "lastModified": "Thu, 31 Dec 2026 13:15:26 GMT",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:37.674894506Z",
+      "probedAt": "2026-12-31T13:15:40.749498213Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2551,7 +2553,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:38.35658114Z",
+      "probedAt": "2026-12-31T13:15:41.834376429Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2577,7 +2579,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:38.653595614Z",
+      "probedAt": "2026-12-31T13:15:42.144341304Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2601,7 +2603,7 @@
           "error": "probe failed after 3 attempts: unexpected status 404 for https://dados.agricultura.gov.br/dataset/agrofit-produtos-formulados"
         }
       ],
-      "probedAt": "2026-12-31T12:57:38.842279216Z",
+      "probedAt": "2026-12-31T13:15:42.471426623Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2628,7 +2630,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:39.624309707Z",
+      "probedAt": "2026-12-31T13:15:42.683003156Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2655,7 +2657,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:40.341466323Z",
+      "probedAt": "2026-12-31T13:15:43.371035742Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2681,7 +2683,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:40.874241098Z",
+      "probedAt": "2026-12-31T13:15:43.46465931Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2707,7 +2709,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:41.101499922Z",
+      "probedAt": "2026-12-31T13:15:43.789463193Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2733,7 +2735,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:41.313473335Z",
+      "probedAt": "2026-12-31T13:15:43.795997523Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2759,7 +2761,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:41.887089176Z",
+      "probedAt": "2026-12-31T13:15:44.85733139Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2785,7 +2787,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:42.034904382Z",
+      "probedAt": "2026-12-31T13:15:37.486993576Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2812,7 +2814,7 @@
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:42.244180898Z",
+      "probedAt": "2026-12-31T13:15:37.691648087Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2839,7 +2841,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:42.556567271Z",
+      "probedAt": "2026-12-31T13:15:40.129275788Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -2849,11 +2851,8 @@
         {
           "role": "source",
           "url": "https://api-comexstat.mdic.gov.br/general",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 401,
-          "sampleSha256": "1deb810a842841eb2e0a4abe635fe4e7c642ecd47af50843ef8cdf8d99d3510d",
-          "contentType": "application/json"
+          "status": "unavailable",
+          "error": "https://api-comexstat.mdic.gov.br/general: probe failed after 3 attempts: Post \"https://api-comexstat.mdic.gov.br/general\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
         },
         {
           "role": "portal",
@@ -2866,8 +2865,8 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:42.957698644Z",
-      "overallOk": true,
+      "probedAt": "2026-12-31T13:15:42.159831756Z",
+      "overallOk": false,
       "hasUpdate": false
     },
     {
@@ -2876,11 +2875,8 @@
         {
           "role": "source",
           "url": "https://api-comexstat.mdic.gov.br/general",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 3054,
-          "sampleSha256": "22e8c5af6d6952a52f04c26295e7c3617c5e330a630a4b4e0d52c09223292f31",
-          "contentType": "application/json"
+          "status": "unavailable",
+          "error": "https://api-comexstat.mdic.gov.br/general: probe failed after 3 attempts: Post \"https://api-comexstat.mdic.gov.br/general\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
         },
         {
           "role": "portal",
@@ -2893,8 +2889,8 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:43.313412058Z",
-      "overallOk": true,
+      "probedAt": "2026-12-31T13:15:44.848293085Z",
+      "overallOk": false,
       "hasUpdate": false
     },
     {
@@ -2903,11 +2899,8 @@
         {
           "role": "source",
           "url": "https://api-comexstat.mdic.gov.br/general",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 283,
-          "sampleSha256": "660b8bb5aa2d50fa439ed9d61bc98f610c1ab121ec9c39be269ab904fd8e8f4b",
-          "contentType": "application/json"
+          "status": "unavailable",
+          "error": "https://api-comexstat.mdic.gov.br/general: probe failed after 3 attempts: Post \"https://api-comexstat.mdic.gov.br/general\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
         },
         {
           "role": "portal",
@@ -2920,8 +2913,8 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:43.40862123Z",
-      "overallOk": true,
+      "probedAt": "2026-12-31T13:15:44.979408364Z",
+      "overallOk": false,
       "hasUpdate": false
     },
     {
@@ -2933,7 +2926,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 775,
-          "sampleSha256": "8d796663b4014a5391834fd2a08fbb4fe05d574adde04e4ae56d8563dd245ec8",
+          "sampleSha256": "eb07ffc0dfdb11bcd5755c245063231cfebb8ab4f3603a4607142372fd057f41",
           "contentType": "application/json",
           "updated": true
         },
@@ -2948,7 +2941,7 @@
           "contentType": "text/html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:43.613049576Z",
+      "probedAt": "2026-12-31T13:15:45.086273551Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -2975,7 +2968,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:43.91208229Z",
+      "probedAt": "2026-12-31T13:15:45.161995687Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3001,7 +2994,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.189841114Z",
+      "probedAt": "2026-12-31T13:15:45.578165574Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3025,7 +3018,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://www.oecd.org/en/data/datasets/oecd-fao-agricultural-outlook.html"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.469398092Z",
+      "probedAt": "2026-12-31T13:15:45.749706523Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3047,11 +3040,11 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "259306fb18d6b5f87106efd1e31a395789a85f8268ac0cc9af662914f98866bf",
+          "sampleSha256": "1175910e3030ccf26d76da6b3abfaa206c2aa2c83aa40fb8893f92329d8a71a4",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.510639946Z",
+      "probedAt": "2026-12-31T13:15:45.951973994Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3068,7 +3061,7 @@
           "contentType": "text/html; charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.562586839Z",
+      "probedAt": "2026-12-31T13:15:46.318845658Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3087,14 +3080,11 @@
         {
           "role": "portal",
           "url": "https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados",
-          "status": "ok",
-          "httpStatus": 200,
-          "sampleBytes": 4096,
-          "sampleSha256": "d398487f169110a92952869faf11577d0e7524c8d06e892b5b1ebd31e2131ab6",
-          "contentType": "text/html;charset=utf-8"
+          "status": "unavailable",
+          "error": "probe failed after 3 attempts: Get \"https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados\": dial tcp 161.148.164.31:443: connect: connection refused"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.623444944Z",
+      "probedAt": "2026-12-31T13:15:48.845286538Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3112,7 +3102,7 @@
           "contentType": "text/plain;charset=UTF-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.666472136Z",
+      "probedAt": "2026-12-31T13:15:48.794267113Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3125,7 +3115,7 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "1b1779ee036466c5a0e26e15f1d93992daa3600ce24aadc79e2f32ee67efad71",
+          "sampleSha256": "05c66a0cd5eb445cdeb636aec3ca2f07c63ecd35f796e08c5e8ffb05a409198e",
           "contentType": "text/html; charset=utf-8",
           "updated": true
         },
@@ -3136,7 +3126,7 @@
           "error": "probe failed after 3 attempts: Get \"https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas\": dial tcp 161.148.164.31:443: connect: connection refused"
         }
       ],
-      "probedAt": "2026-12-31T12:57:44.666589758Z",
+      "probedAt": "2026-12-31T13:15:45.992298401Z",
       "overallOk": true,
       "hasUpdate": true
     },
@@ -3150,8 +3140,7 @@
           "httpStatus": 200,
           "sampleBytes": 973,
           "sampleSha256": "dc1bc7c8c3eaab45e72c886a286b0542c819f7104958ca6f8eee937fc57eca98",
-          "contentType": "application/json; charset=utf-8",
-          "updated": true
+          "contentType": "application/json; charset=utf-8"
         },
         {
           "role": "portal",
@@ -3159,13 +3148,13 @@
           "status": "ok",
           "httpStatus": 200,
           "sampleBytes": 4096,
-          "sampleSha256": "6b78fa45a2f3870ce707f72820ad770a390dff41e4df4d69c3c383121493ae4b",
+          "sampleSha256": "ea1e4a84576f6130a0ccf2afedccdfa22b2ee7a6242574ec5d64f9341bff8cad",
           "contentType": "text/html; charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.022749642Z",
+      "probedAt": "2026-12-31T13:15:45.994537482Z",
       "overallOk": true,
-      "hasUpdate": true
+      "hasUpdate": false
     },
     {
       "datasetId": "usda.wasde",
@@ -3187,7 +3176,7 @@
           "error": "probe failed after 3 attempts: unexpected status 403 for https://www.usda.gov/oce/commodity-markets/wasde"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.454455482Z",
+      "probedAt": "2026-12-31T13:15:48.059168108Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3215,7 +3204,7 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:47.72184277Z",
+      "probedAt": "2026-12-31T13:15:48.486967905Z",
       "overallOk": true,
       "hasUpdate": false
     },
@@ -3243,34 +3232,65 @@
           "contentType": "text/html;charset=utf-8"
         }
       ],
-      "probedAt": "2026-12-31T12:57:31.154480818Z",
+      "probedAt": "2026-12-31T13:15:35.23756169Z",
       "overallOk": true,
       "hasUpdate": false
     }
   ],
-  "alerts": [],
+  "alerts": [
+    {
+      "datasetId": "anp.combustiveis-precos-medios-municipios",
+      "severity": "warning",
+      "message": "Possible link deprecation — official source unreachable after retries. (fetch LPC listing: Get \"https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas\": read tcp 10.1.1.21:35404-\u003e161.148.164.31:443: read: connection reset by peer)",
+      "endpoints": [
+        "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/levantamento-de-precos-de-combustiveis-ultimas-semanas-pesquisadas"
+      ],
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "mdic.comex-importacao-ncm-mes",
+      "severity": "warning",
+      "message": "Possible link deprecation — official source unreachable after retries. (https://api-comexstat.mdic.gov.br/general: probe failed after 3 attempts: Post \"https://api-comexstat.mdic.gov.br/general\": context deadline exceeded (Client.Timeout exceeded while awaiting headers))",
+      "endpoints": [
+        "https://api-comexstat.mdic.gov.br/general",
+        "https://comexstat.mdic.gov.br/"
+      ],
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "mdic.comex-exportacao-uf-ncm",
+      "severity": "warning",
+      "message": "Possible link deprecation — official source unreachable after retries. (https://api-comexstat.mdic.gov.br/general: probe failed after 3 attempts: Post \"https://api-comexstat.mdic.gov.br/general\": context deadline exceeded (Client.Timeout exceeded while awaiting headers))",
+      "endpoints": [
+        "https://api-comexstat.mdic.gov.br/general",
+        "https://comexstat.mdic.gov.br/"
+      ],
+      "consecutiveFailureDays": 1
+    },
+    {
+      "datasetId": "mdic.comex-importacao-diesel-ncm",
+      "severity": "warning",
+      "message": "Possible link deprecation — official source unreachable after retries. (https://api-comexstat.mdic.gov.br/general: probe failed after 3 attempts: Post \"https://api-comexstat.mdic.gov.br/general\": context deadline exceeded (Client.Timeout exceeded while awaiting headers))",
+      "endpoints": [
+        "https://api-comexstat.mdic.gov.br/general",
+        "https://comexstat.mdic.gov.br/"
+      ],
+      "consecutiveFailureDays": 1
+    }
+  ],
   "updated": [
     "antt.volume-trafego-pedagio",
     "antt.receita-por-praca",
     "antt.pracas-pedagio",
-    "bndes.desembolsos-linhas-agro",
-    "bndes.financiamento-agro",
     "cepea.soja-paranagua",
     "cepea.soja-parana",
     "cepea.milho",
     "cepea.boi-gordo",
     "ibge.pam-area-quantidade",
-    "ibge.pam-rendimento-valor",
     "ibge.pam-culturas-estendidas",
     "nasa.power-agroclimatology",
-    "transportes.mtr-bit-malha-shapefile",
-    "un.comtrade-bulk"
+    "transportes.mtr-bit-malha-shapefile"
   ],
   "deprecated": [],
-  "metadataOnly": [
-    "antt.volume-trafego-pedagio",
-    "antt.receita-por-praca",
-    "antt.pracas-pedagio"
-  ],
-  "commitMessage": "chore(source-health): daily probe 2026-12-31T12:58:03Z — 15 updated samples — 3 metadata-only confirmations"
+  "commitMessage": "chore(source-health): daily probe 2026-12-31T13:18:48Z — 4 unreachable (day 1 warning) — 11 updated samples"
 }
