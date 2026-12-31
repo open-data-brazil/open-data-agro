@@ -11,7 +11,7 @@ import (
 
 const (
 	userAgent   = "open-data-agro/0.1.0 (+https://github.com/open-data-brazil/open-data-agro)"
-	odata4Base  = "http://www.ipeadata.gov.br/api/odata4"
+	odata4Base  = "https://www.ipeadata.gov.br/api/odata4"
 )
 
 // DownloadResult holds a fetched IPEA OData response and HTTP metadata.
@@ -109,6 +109,7 @@ func isRetryable(err error) bool {
 	msg := strings.ToLower(err.Error())
 	return strings.Contains(msg, "timeout") ||
 		strings.Contains(msg, "connection reset") ||
+		strings.Contains(msg, "connection refused") ||
 		strings.Contains(msg, "status 5")
 }
 

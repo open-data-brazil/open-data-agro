@@ -119,7 +119,7 @@ func SourcePortalURL(datasetID DatasetID) string {
 const DNITDadosAbertosPortalURL = "https://servicos.dnit.gov.br/dadosabertos/"
 
 // IPEADataPortalURL is the IPEA data portal URL.
-const IPEADataPortalURL = "http://www.ipea.gov.br/portal/"
+const IPEADataPortalURL = "https://www.ipea.gov.br/portal/"
 
 // ANADadosAbertosPortalURL is the ANA open data portal URL.
 const ANADadosAbertosPortalURL = "https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos"

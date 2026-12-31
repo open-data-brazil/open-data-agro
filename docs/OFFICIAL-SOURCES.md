@@ -242,7 +242,7 @@ Federal highway jurisdiction segments — BR code, UF, km range, administration,
 |------------|--------|--------|
 | `ipea.series-macro-regionais` | IPEA OData4 — componentes IDH agro/com rural | **P1 — implemented** |
 
-**Fonte oficial:** [IPEA Data](http://www.ipeadata.gov.br/) · OData4 `ValoresSerie(SERCODIGO='...')` — series `ADH_P_AGRO_RUR`, `ADH_P_COM_RUR`
+**Fonte oficial:** [IPEA Data](https://www.ipeadata.gov.br/) · OData4 `ValoresSerie(SERCODIGO='...')` — series `ADH_P_AGRO_RUR`, `ADH_P_COM_RUR`
 
 Regional macro indicators by territory — annual refdate grain for Brazil and UF-level states.
 
