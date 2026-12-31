@@ -51,17 +51,21 @@ func ApplyOutcome(previous *HealthState, outcome DatasetProbeOutcome, runDate st
 	}
 
 	if sourceProbe != nil && sourceProbe.Status == ProbeMetadataOnly {
-		message := "Primary source unreachable; official national portal metadata confirms the dataset and resource, but no data sample is available."
+		message := "Official national portal metadata confirms the dataset and resource; live sample unavailable."
 		if sourceProbe.Error != "" {
 			message += " (" + sourceProbe.Error + ")"
+		}
+		hash := sourceProbe.SampleSHA256
+		if hash == "" {
+			hash = previousSampleHash(previous)
 		}
 		return HealthState{
 			DatasetID:        outcome.DatasetID,
 			Endpoints:        endpoints,
 			LastSuccessDate:  previousLastSuccess(previous),
-			Severity:         SeverityWarning,
+			Severity:         SeverityOK,
 			Message:          message,
-			LastSampleSHA256: previousSampleHash(previous),
+			LastSampleSHA256: hash,
 			LastModified:     sourceProbe.LastModified,
 		}
 	}

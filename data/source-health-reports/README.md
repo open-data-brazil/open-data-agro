@@ -15,10 +15,10 @@ See [docs/SOURCE-HEALTH.md](../docs/SOURCE-HEALTH.md) for the latest status tabl
 
 ## Probe fallbacks
 
-- **`dados_gov_br_slug` (catalog field):** CKAN-backed datasets (ANTT, DNIT, `transportes.mtr-bit-malha-rodoviaria`) also exist in the official national portal. When the agency host is unreachable from the CI network, the bot falls back to `https://dados.gov.br/api/publico/conjuntos-dados/<slug>` and tries the portal's server-side resource preview (`/api/publico/recurso/preview`) on the newest matching CSV resource.
+- **`dados_gov_br_slug` (catalog field):** CKAN-backed datasets (ANTT, DNIT, BNDES, `transportes.mtr-bit-malha-rodoviaria`) also exist in the official national portal. The bot runs the agency probe and the fallback probe in parallel against `https://dados.gov.br/api/publico/conjuntos-dados/<slug>`, and tries the portal's server-side resource preview (`/api/publico/recurso/preview`) on the newest matching CSV resource. The agency probe wins when it responds first.
   - Preview returned a CSV sample → dataset is **OK** and its sample hash tracks data changes.
-  - Metadata matched but preview failed (e.g. ANTT portal outage) → **warning** (`metadata_only`), never a false "deprecated" critical.
-- Primary source probes are always attempted first; fallback is used only after primary resolution/fetch fails.
+  - Metadata matched but preview sample unavailable (e.g. ANTT portal outage) → **OK for link health** with `metadata_only` status; the metadata fingerprint tracks resource updates and the dataset is listed separately under "Metadata-only confirmations" in the job summary/report, never as an alert or "deprecated".
+  - Metadata missing or mismatched → normal failure escalation (warning → critical).
 
 ## Automation
 

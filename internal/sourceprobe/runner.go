@@ -83,7 +83,10 @@ func Run(ctx context.Context, outcomes []DatasetProbeOutcome, opts RunOptions) (
 
 func detectUpdate(previous *HealthState, outcome *DatasetProbeOutcome) {
 	source := sourceEndpoint(*outcome)
-	if source == nil || source.Status != ProbeOK {
+	if source == nil || (source.Status != ProbeOK && source.Status != ProbeMetadataOnly) {
+		return
+	}
+	if source.SampleSHA256 == "" {
 		return
 	}
 	if previous == nil || previous.LastSampleSHA256 == "" {
@@ -120,6 +123,14 @@ func buildReport(
 	summary.DeprecatedCount = len(deprecated)
 	summary.OKCount = summary.TotalDatasets - summary.WarningCount - summary.CriticalCount
 
+	metadataOnly := make([]string, 0)
+	for _, outcome := range outcomes {
+		if source := sourceEndpoint(outcome); source != nil && source.Status == ProbeMetadataOnly {
+			metadataOnly = append(metadataOnly, outcome.DatasetID)
+		}
+	}
+	summary.MetadataOnlyCount = len(metadataOnly)
+
 	commitMessage := buildCommitMessage(executedAt, deprecated, updated, summary)
 
 	return &DailyReport{
@@ -128,6 +139,7 @@ func buildReport(
 		Alerts:        alerts,
 		Updated:       updated,
 		Deprecated:    deprecated,
+		MetadataOnly:  metadataOnly,
 		CommitMessage: commitMessage,
 	}
 }
@@ -135,6 +147,9 @@ func buildReport(
 func buildCommitMessage(executedAt time.Time, deprecated, updated []string, summary ReportSummary) string {
 	stamp := executedAt.UTC().Format(time.RFC3339)
 	if len(deprecated) == 0 && len(updated) == 0 {
+		if summary.MetadataOnlyCount > 0 {
+			return fmt.Sprintf("chore(source-health): daily probe %s — all %d links OK (%d metadata-only confirmations)", stamp, summary.TotalDatasets, summary.MetadataOnlyCount)
+		}
 		return fmt.Sprintf("chore(source-health): daily probe %s — all %d links OK", stamp, summary.TotalDatasets)
 	}
 	parts := []string{fmt.Sprintf("chore(source-health): daily probe %s", stamp)}
@@ -146,6 +161,9 @@ func buildCommitMessage(executedAt time.Time, deprecated, updated []string, summ
 	}
 	if len(updated) > 0 {
 		parts = append(parts, fmt.Sprintf("%d updated samples", len(updated)))
+	}
+	if summary.MetadataOnlyCount > 0 {
+		parts = append(parts, fmt.Sprintf("%d metadata-only confirmations", summary.MetadataOnlyCount))
 	}
 	return strings.Join(parts, " — ")
 }

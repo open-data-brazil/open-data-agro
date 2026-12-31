@@ -92,7 +92,7 @@ func TestApplyOutcomeSkippedClearsFailureStreak(t *testing.T) {
 	}
 }
 
-func TestApplyOutcomeMetadataOnlyIsWarningNotCritical(t *testing.T) {
+func TestApplyOutcomeMetadataOnlyIsOKWithMessage(t *testing.T) {
 	previous := &HealthState{
 		DatasetID:              "antt.test",
 		ConsecutiveFailureDays: 9,
@@ -104,22 +104,29 @@ func TestApplyOutcomeMetadataOnlyIsWarningNotCritical(t *testing.T) {
 	outcome := DatasetProbeOutcome{
 		DatasetID: "antt.test",
 		Endpoints: []EndpointProbe{{
-			Role:   "source",
-			URL:    "https://dados.gov.br/api/publico/conjuntos-dados/antt-test",
-			Status: ProbeMetadataOnly,
-			Error:  "national portal preview returned status 422",
+			Role:         "source",
+			URL:          "https://dados.gov.br/api/publico/conjuntos-dados/antt-test",
+			Status:       ProbeMetadataOnly,
+			SampleSHA256: "abc123",
+			Error:        "national portal preview returned status 422",
 		}},
 	}
 
 	state := ApplyOutcome(previous, outcome, "2026-12-31")
-	if state.Severity != SeverityWarning {
-		t.Fatalf("expected warning, got %s", state.Severity)
+	if state.Severity != SeverityOK {
+		t.Fatalf("expected ok, got %s", state.Severity)
 	}
 	if state.ConsecutiveFailureDays != 0 {
 		t.Fatalf("expected failure streak reset, got %d", state.ConsecutiveFailureDays)
 	}
-	if !strings.Contains(state.Message, "official national portal metadata confirms") {
+	if !strings.Contains(state.Message, "national portal metadata confirms") {
 		t.Fatalf("unexpected message: %q", state.Message)
+	}
+	if state.LastSampleSHA256 != "abc123" {
+		t.Fatalf("expected metadata fingerprint persisted, got %q", state.LastSampleSHA256)
+	}
+	if _, ok := HealthAlert(state); ok {
+		t.Fatal("metadata-only confirmation must not raise a health alert")
 	}
 }
 

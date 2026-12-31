@@ -91,12 +91,17 @@ func probeDadosGovBr(ctx context.Context, entry catalog.RegistryEntry) (sourcepr
 	}
 	sample, contentType, previewErr := fetchDadosGovBrPreview(ctx, payload, slug)
 	if previewErr != nil {
+		fingerprint := sha256.Sum256([]byte(strings.Join([]string{
+			dataset.Name, dataset.Title, resource.ID, resource.Format, resource.Name, resource.URL, resource.LastModified,
+		}, "|")))
 		return sourceprobe.EndpointProbe{
 			Role:         "source",
 			URL:          apiURL,
 			Status:       sourceprobe.ProbeMetadataOnly,
 			Error:        previewErr.Error(),
+			SampleSHA256: hex.EncodeToString(fingerprint[:]),
 			LastModified: lastModified,
+			ContentType:  "application/json",
 		}, nil
 	}
 

@@ -13,10 +13,23 @@ func renderJobSummary(report *DailyReport) string {
 	fmt.Fprintf(&b, "- Datasets probed: %d\n", report.Summary.TotalDatasets)
 	fmt.Fprintf(&b, "- OK: %d · Warning: %d · Critical: %d\n", report.Summary.OKCount, report.Summary.WarningCount, report.Summary.CriticalCount)
 	fmt.Fprintf(&b, "- Updated samples: %d\n", report.Summary.UpdatedCount)
-	fmt.Fprintf(&b, "- Deprecated (2+ days): %d\n\n", report.Summary.DeprecatedCount)
+	fmt.Fprintf(&b, "- Deprecated (2+ days): %d\n", report.Summary.DeprecatedCount)
+	fmt.Fprintf(&b, "- Metadata-only confirmations: %d\n\n", report.Summary.MetadataOnlyCount)
+
+	if len(report.MetadataOnly) > 0 {
+		b.WriteString("### Metadata-only confirmations (link verified; live sample unavailable)\n\n")
+		for _, id := range report.MetadataOnly {
+			fmt.Fprintf(&b, "- `%s`\n", id)
+		}
+		b.WriteString("\n")
+	}
 
 	if len(report.Alerts) == 0 {
-		b.WriteString("All official source links responded to sample GET probes.\n")
+		if report.Summary.MetadataOnlyCount == 0 {
+			b.WriteString("All official source links responded to sample GET probes.\n")
+		} else {
+			b.WriteString("No source failures. Metadata-only confirmations had no live sample available.\n")
+		}
 		return b.String()
 	}
 
@@ -72,7 +85,8 @@ func renderSourceHealthDoc(report *DailyReport) string {
 	fmt.Fprintf(&b, "| Warning | %d |\n", report.Summary.WarningCount)
 	fmt.Fprintf(&b, "| Critical | %d |\n", report.Summary.CriticalCount)
 	fmt.Fprintf(&b, "| Updated samples | %d |\n", report.Summary.UpdatedCount)
-	fmt.Fprintf(&b, "| Deprecated/unreachable | %d |\n\n", report.Summary.DeprecatedCount)
+	fmt.Fprintf(&b, "| Deprecated/unreachable | %d |\n", report.Summary.DeprecatedCount)
+	fmt.Fprintf(&b, "| Metadata-only confirmations | %d |\n\n", report.Summary.MetadataOnlyCount)
 
 	if len(report.Updated) > 0 {
 		b.WriteString("## Updated samples (hash changed)\n\n")
@@ -85,6 +99,14 @@ func renderSourceHealthDoc(report *DailyReport) string {
 	if len(report.Deprecated) > 0 {
 		b.WriteString("## Deprecated or unreachable\n\n")
 		for _, id := range report.Deprecated {
+			fmt.Fprintf(&b, "- `%s`\n", id)
+		}
+		b.WriteString("\n")
+	}
+
+	if len(report.MetadataOnly) > 0 {
+		b.WriteString("## Metadata-only confirmations (link verified; live sample unavailable)\n\n")
+		for _, id := range report.MetadataOnly {
 			fmt.Fprintf(&b, "- `%s`\n", id)
 		}
 		b.WriteString("\n")

@@ -78,6 +78,7 @@ type ReportSummary struct {
 	CriticalCount   int       `json:"criticalCount"`
 	UpdatedCount    int       `json:"updatedCount"`
 	DeprecatedCount int       `json:"deprecatedCount"`
+	MetadataOnlyCount int     `json:"metadataOnlyCount,omitempty"`
 }
 
 // DailyReport is written to latest.json and daily archive.
@@ -87,5 +88,6 @@ type DailyReport struct {
 	Alerts       []SourceAlert         `json:"alerts"`
 	Updated      []string              `json:"updated"`
 	Deprecated   []string              `json:"deprecated"`
+	MetadataOnly []string              `json:"metadataOnly,omitempty"`
 	CommitMessage string               `json:"commitMessage"`
 }

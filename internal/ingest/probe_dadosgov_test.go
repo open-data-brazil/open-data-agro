@@ -167,6 +167,9 @@ func TestProbeDadosGovBrPreviewUnavailableIsMetadataOnly(t *testing.T) {
 	if probe.LastModified != "2026-11-03T18:07:51" {
 		t.Fatalf("last modified: got %q", probe.LastModified)
 	}
+	if probe.SampleSHA256 == "" {
+		t.Fatal("expected metadata fingerprint hash")
+	}
 }
 
 func TestProbeCatalogEntryUsesDadosGovBrFallback(t *testing.T) {
