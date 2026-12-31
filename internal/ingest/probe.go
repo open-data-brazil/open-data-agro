@@ -12,8 +12,67 @@ import (
 	"github.com/open-data-brazil/open-data-agro/internal/sourceprobe"
 )
 
+type fallbackProbeResult struct {
+	probe sourceprobe.EndpointProbe
+	err   error
+}
+
 // ProbeCatalogEntry resolves the operational URL and probes a sample request (ingest-compatible).
+// When a dataset declares a dados.gov.br slug, the primary and national-portal fallback probes
+// race so a geo-blocked agency host cannot stall the run; primary wins whenever it responds first.
 func ProbeCatalogEntry(ctx context.Context, client *sourceprobe.Client, entry catalog.RegistryEntry) sourceprobe.EndpointProbe {
+	if strings.TrimSpace(entry.DadosGovBrSlug) == "" {
+		return probeCatalogPrimary(ctx, client, entry)
+	}
+
+	probeCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
+
+	primaryCh := make(chan sourceprobe.EndpointProbe, 1)
+	go func() {
+		primaryCh <- probeCatalogPrimary(probeCtx, client, entry)
+	}()
+	fallbackCh := make(chan fallbackProbeResult, 1)
+	go func() {
+		probe, err := probeDadosGovBr(probeCtx, entry)
+		fallbackCh <- fallbackProbeResult{probe: probe, err: err}
+	}()
+
+	var primary *sourceprobe.EndpointProbe
+	var fallback *fallbackProbeResult
+	for {
+		select {
+		case p := <-primaryCh:
+			primary = &p
+			if p.Status == sourceprobe.ProbeOK || p.Status == sourceprobe.ProbeSkipped {
+				cancel()
+				return p
+			}
+			if fallback != nil {
+				return mergeFallbackFailure(*primary, fallback.err)
+			}
+		case f := <-fallbackCh:
+			fallback = &f
+			if f.err == nil {
+				cancel()
+				return f.probe
+			}
+			if primary != nil {
+				return mergeFallbackFailure(*primary, f.err)
+			}
+		}
+	}
+}
+
+func mergeFallbackFailure(primary sourceprobe.EndpointProbe, fallbackErr error) sourceprobe.EndpointProbe {
+	if fallbackErr == nil {
+		return primary
+	}
+	primary.Error += "; dados.gov.br fallback: " + fallbackErr.Error()
+	return primary
+}
+
+func probeCatalogPrimary(ctx context.Context, client *sourceprobe.Client, entry catalog.RegistryEntry) sourceprobe.EndpointProbe {
 	spec, err := BuildProbeSpec(entry)
 	if err != nil {
 		if errors.Is(err, ErrProbeSkipped) {
@@ -24,19 +83,11 @@ func ProbeCatalogEntry(ctx context.Context, client *sourceprobe.Client, entry ca
 				Error:  err.Error(),
 			}
 		}
-		message := err.Error()
-		if strings.TrimSpace(entry.DadosGovBrSlug) != "" {
-			if fallback, fbErr := probeDadosGovBr(ctx, entry); fbErr == nil {
-				return fallback
-			} else {
-				message += "; dados.gov.br fallback: " + fbErr.Error()
-			}
-		}
 		return sourceprobe.EndpointProbe{
 			Role:   "source",
 			URL:    strings.TrimSpace(entry.SourceURL),
 			Status: sourceprobe.ProbeResolveError,
-			Error:  message,
+			Error:  err.Error(),
 		}
 	}
 
@@ -63,19 +114,11 @@ func ProbeCatalogEntry(ctx context.Context, client *sourceprobe.Client, entry ca
 		probeErrs = append(probeErrs, fmt.Errorf("%s: %w", target, probeErr))
 	}
 	if len(probeErrs) > 0 {
-		message := joinErrorMessages(probeErrs)
-		if strings.TrimSpace(entry.DadosGovBrSlug) != "" {
-			if fallback, fbErr := probeDadosGovBr(ctx, entry); fbErr == nil {
-				return fallback
-			} else {
-				message += "; dados.gov.br fallback: " + fbErr.Error()
-			}
-		}
 		return sourceprobe.EndpointProbe{
 			Role:   "source",
 			URL:    spec.URL,
 			Status: sourceprobe.ProbeUnavailable,
-			Error:  message,
+			Error:  joinErrorMessages(probeErrs),
 		}
 	}
 
@@ -193,8 +236,11 @@ func probeDataset(ctx context.Context, client *sourceprobe.Client, entry catalog
 	sourceProbe := ProbeCatalogEntry(ctx, client, entry)
 	outcome.Endpoints = append(outcome.Endpoints, sourceProbe)
 
-	if portalProbe, ok := ProbePortalURL(ctx, client, entry, sourceProbe.URL); ok {
-		outcome.Endpoints = append(outcome.Endpoints, portalProbe)
+	// National-portal fallback already proved the dataset; do not wait on a geo-blocked agency portal.
+	if !strings.HasPrefix(sourceProbe.URL, dadosGovBrDatasetURL) {
+		if portalProbe, ok := ProbePortalURL(ctx, client, entry, sourceProbe.URL); ok {
+			outcome.Endpoints = append(outcome.Endpoints, portalProbe)
+		}
 	}
 
 	source := sourceEndpointOutcome(&outcome)
