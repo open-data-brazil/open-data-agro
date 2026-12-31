@@ -1,33 +1,21 @@
 ### Source health probe
 
-- Executed at: 2026-12-31T11:19:09Z
+- Executed at: 2026-12-31T12:34:11Z
 - Run date: 2026-12-31
 - Datasets probed: 131
-- OK: 122 · Warning: 2 · Critical: 7
-- Updated samples: 14
-- Deprecated (2+ days): 7
+- OK: 126 · Warning: 5 · Critical: 0
+- Updated samples: 16
+- Deprecated (2+ days): 0
 
 ### Source health alerts
 
-- **antt.volume-trafego-pedagio** (critical, day 8): Consultation link deprecated — official source unreachable for 2 or more consecutive days.
-  - https://dados.antt.gov.br/dataset/volume-trafego-praca-pedagio
-- **antt.receita-por-praca** (critical, day 8): Consultation link deprecated — official source unreachable for 2 or more consecutive days.
-  - https://dados.antt.gov.br/dataset/receita-por-praca
-- **antt.pracas-pedagio** (critical, day 8): Consultation link deprecated — official source unreachable for 2 or more consecutive days.
-  - https://dados.antt.gov.br/dataset/praca-de-pedagio
+- **antt.volume-trafego-pedagio** (warning, day 0): Primary source unreachable; official national portal metadata confirms the dataset and resource, but no data sample is available. (national portal preview returned status 422)
+  - https://dados.gov.br/api/publico/conjuntos-dados/volume-trafego-praca-pedagio
+- **antt.receita-por-praca** (warning, day 0): Primary source unreachable; official national portal metadata confirms the dataset and resource, but no data sample is available. (national portal preview returned status 422)
+  - https://dados.gov.br/api/publico/conjuntos-dados/receita-por-praca
+- **antt.pracas-pedagio** (warning, day 0): Primary source unreachable; official national portal metadata confirms the dataset and resource, but no data sample is available. (national portal preview returned status 422)
+  - https://dados.gov.br/api/publico/conjuntos-dados/praca-de-pedagio
 - **bndes.desembolsos-linhas-agro** (warning, day 1): Possible link deprecation — official source unreachable after retries.
   - https://dadosabertos.bndes.gov.br/dataset/desembolsos
 - **bndes.financiamento-agro** (warning, day 1): Possible link deprecation — official source unreachable after retries.
   - https://dadosabertos.bndes.gov.br/dataset/desembolsos
-- **dnit.condicoes-conservacao-rodovias** (critical, day 29): Consultation link deprecated — official source unreachable for 2 or more consecutive days.
-  - https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=condicoes-do-pavimento
-  - https://servicos.dnit.gov.br/dadosabertos/dataset/condicoes-do-pavimento
-- **dnit.snv-rodovias-federais** (critical, day 29): Consultation link deprecated — official source unreachable for 2 or more consecutive days.
-  - https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias
-  - https://servicos.dnit.gov.br/dadosabertos/dataset/jurisdicao-de-vias
-- **ibama.sisfogo-incendios** (critical, day 17): Consultation link deprecated — official source unreachable for 2 or more consecutive days.
-  - https://dadosabertos.ibama.gov.br/dados/SISFOGO/ROI.csv
-  - https://dadosabertos.ibama.gov.br/dataset/sisfogo-incendios-florestais
-- **transportes.mtr-bit-malha-rodoviaria** (critical, day 29): Consultation link deprecated — official source unreachable for 2 or more consecutive days.
-  - https://servicos.dnit.gov.br/dadosabertos/api/3/action/package_show?id=jurisdicao-de-vias
-  - https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas
