@@ -18,10 +18,10 @@ jobs:
       - name: Run bot with stack dump on hang
         run: |
           set +e
-          timeout -s QUIT 60s /tmp/source-health-bot --report-dir /tmp/shr --concurrency 6 > /tmp/bot.log 2>&1
+          timeout -s QUIT 220s /tmp/source-health-bot --report-dir /tmp/shr --concurrency 6 > /tmp/bot.log 2>&1
           rc=$?
           echo "bot-rc=$rc"
           echo "== stdout summary lines"
           grep -E '^source-health-bot:|^reports:|^suggested' /tmp/bot.log || true
           echo "== stuck goroutines"
-          awk 'BEGIN{RS="\n\n"; ORS="\n\n"} /open-data-agro/ { n=split($0, L, "\n"); print L[1]; for(i=1;i<=n;i++) if (L[i] ~ /open-data-agro|created by|Client\)\.do|dialConn|ReadLoop|roundTrip|probeDados|context\.With/) print L[i] }' /tmp/bot.log | head -c 22000
+          awk 'BEGIN{RS="\n\n"; ORS="\n\n"} /open-data-agro/ { n=split($0, L, "\n"); print L[1]; for(i=1;i<=n;i++) if (L[i] ~ /open-data-agro\/internal|probeDados|Client\)\.do|roundTrip|dialConn|context\.With/) print L[i] }' /tmp/bot.log | head -c 16000
