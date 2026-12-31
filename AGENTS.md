@@ -1,6 +1,8 @@
 # AGENTS.md — Universal Entry Point for Coding Agents
 
 > **Read this first** in any new agent session (Cursor, Claude Code, Codex, Windsurf, etc.).
+>
+> **Local harness notice:** `agent-harness/`, `agent-rules/`, and `.cursor/rules/` are gitignored and not shipped in this repository. If they are absent in your checkout, skip the harness commands below and follow this file together with `docs/` and `CONTRIBUTING.md`.
 
 **Project:** open-data-agro  
 **Language:** 100% English — code, comments, docs, commits, and all agent output.

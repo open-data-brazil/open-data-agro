@@ -110,6 +110,46 @@ func TestProbePowerBIDashboardRejectsUnavailableReport(t *testing.T) {
 	}
 }
 
+func TestPowerBIReportIDRejectsInvalidToken(t *testing.T) {
+	for _, embedURL := range []string{
+		"https://app.powerbi.com/view",
+		"https://app.powerbi.com/view?r=not-a-valid-token",
+	} {
+		if _, err := powerBIReportID(embedURL); err == nil {
+			t.Fatalf("expected invalid embed token error for %q", embedURL)
+		}
+	}
+}
+
+func TestFindPowerBIEmbedURLOnlyOfficialHost(t *testing.T) {
+	resources := []json.RawMessage{
+		json.RawMessage(`{"format":"HTML","url":"https://example.test/view?r=abc"}`),
+		json.RawMessage(`{"format":"CSV","url":"https://app.powerbi.com/view"}`),
+	}
+	if got := findPowerBIEmbedURL(resources); got != "" {
+		t.Fatalf("expected no embed URL, got %q", got)
+	}
+	const valid = "https://app.powerbi.com/view?r=abc"
+	resources = append(resources, json.RawMessage(`{"format":"HTML","url":"`+valid+`"}`))
+	if got := findPowerBIEmbedURL(resources); got != valid {
+		t.Fatalf("findPowerBIEmbedURL: got %q want %q", got, valid)
+	}
+}
+
+func TestExtractPowerBIClusterURIResolvedMarker(t *testing.T) {
+	html := []byte(`<script>var resolvedClusterUri = 'https://wabi-brazil-south-d-primary-redirect.analysis.windows.net/';</script>`)
+	got, err := extractPowerBIClusterURI(html)
+	if err != nil {
+		t.Fatalf("extractPowerBIClusterURI: %v", err)
+	}
+	if got != "https://wabi-brazil-south-d-primary-redirect.analysis.windows.net/" {
+		t.Fatalf("unexpected cluster URI: %q", got)
+	}
+	if _, err := extractPowerBIClusterURI([]byte("no cluster here")); err == nil {
+		t.Fatal("expected error for missing cluster URI")
+	}
+}
+
 func TestBuildPowerBIModelsURL(t *testing.T) {
 	got, err := buildPowerBIModelsURL("https://wabi-brazil-south-d-primary-redirect.analysis.windows.net/", "report-1")
 	if err != nil {

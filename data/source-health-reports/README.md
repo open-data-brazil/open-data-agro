@@ -28,6 +28,7 @@ See [docs/SOURCE-HEALTH.md](../docs/SOURCE-HEALTH.md) for the latest status tabl
 | Schedule | Daily 03:00 UTC (00:00 America/Sao_Paulo) |
 | Workflow | `.github/workflows/source-health-bot.yml` |
 | Local run | `make source-health-bot` |
+| Offline report check | `make ci-source-health-bot` |
 | Publish | `make source-health-publish` (or auto in CI) |
 | Direct push | Set `SOURCE_HEALTH_GITHUB_TOKEN` repo secret (PAT with `main` bypass) |
 | EIA probe | Optional `EIA_API_KEY` secret for `eia.petroleum-prices` sample probe |

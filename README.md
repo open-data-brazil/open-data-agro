@@ -19,6 +19,7 @@ make migrate-up
 make ci-go                    # Go tests + GE integration
 make ci-dbt                   # full offline pipeline mirror (dbt + collection)
 make collection-full-mvp      # local sprint exit (all collection MVPs)
+make source-health-bot        # probe all official source links
 ```
 
 Single-dataset smoke: `go run ./cmd/ingestor run conab.estimativa-graos` → bronze under `./lake/`.
@@ -54,19 +55,9 @@ Make Brazilian agricultural public data **easy to discover, embed offline, and i
 
 ---
 
-## Agent harness
+## Agent guidelines
 
-This repo uses the same LLM agent harness as [br-validators](https://github.com/AlexandreZanata/br-validators):
-
-- `agent-rules/` — coding and security rules for agents
-- `agent-harness/` — resolve, install, and task-scoped rules
-- `.cursor/rules/` — Cursor-specific rule files
-- [AGENTS.md](AGENTS.md) — entry point for coding agents
-
-```bash
-pip install -r agent-harness/requirements.txt
-./agent-harness/resolve-rules.sh data fetch api
-```
+Coding-agent instructions live in [AGENTS.md](AGENTS.md). The optional local rules/harness directories used with [br-validators](https://github.com/AlexandreZanata/br-validators) (`agent-rules/`, `agent-harness/`, `.cursor/rules/`) are gitignored and not distributed in a fresh clone; install them separately if you use that harness locally.
 
 ---
 
