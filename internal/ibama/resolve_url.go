@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	sisfogoDirectURL        = "https://dadosabertos.ibama.gov.br/dados/SISFOGO/ROI.csv"
+	sisfogoDirectURL        = "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/SISFOGO_ROI/sisfogo_roi.csv"
 	licencasDirectURL       = "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/SISLIC/sislic-licencas.csv"
 	autosPackageID          = "fiscalizacao-auto-de-infracao"
 	autosResourceName       = "Autos de infração"

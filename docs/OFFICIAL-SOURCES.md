@@ -185,6 +185,8 @@ Monthly export FOB (USD) and quantity (kg) for ag commodities; import CIF for fe
 
 **Fonte oficial:** [ANTT — Portal de Dados Abertos](https://dados.antt.gov.br/) · CKAN packages `praca-de-pedagio`, `volume-trafego-praca-pedagio`, `receita-por-praca`
 
+**Probe fallback:** when `dados.antt.gov.br` is unreachable, source health validates the same datasets on the official national portal ([`praca-de-pedagio`](https://dados.gov.br/dados/conjuntos-dados/praca-de-pedagio), [`volume-trafego-praca-pedagio`](https://dados.gov.br/dados/conjuntos-dados/volume-trafego-praca-pedagio), [`receita-por-praca`](https://dados.gov.br/dados/conjuntos-dados/receita-por-praca)) and tries its resource preview. The ANTT CKAN host stays the canonical source URL.
+
 Toll plaza locations (`antt.pracas-pedagio`), monthly traffic volume by vehicle category (`antt.volume-trafego-pedagio`), and monthly revenue per plaza (`antt.receita-por-praca`). Complements CONAB `conab.frete` (Phase 13) for highway logistics cost context. Tariff-by-category series (`antt.tarifas-pedagio`) deferred — CKAN package not published on dados.antt.gov.br (Phase 34 discovery).
 
 ### MAPA — Dados Abertos / ZARC (Phase 23)
@@ -229,6 +231,8 @@ Daily flow series for configured fluviometric stations. Complements INMET climat
 | `dnit.snv-rodovias-federais` | SNV — jurisdição de vias federais | **P0 — implemented** |
 
 **Fonte oficial:** [DNIT — Dados abertos](https://servicos.dnit.gov.br/dadosabertos/dataset/jurisdicao-de-vias) · CKAN package `jurisdicao-de-vias` (latest CSV, semicolon delimiter)
+
+**Probe fallback:** DNIT's host blocks some CI egress networks; source health falls back to the official national portal ([`jurisdicao-de-vias1`](https://dados.gov.br/dados/conjuntos-dados/jurisdicao-de-vias1), [`condicoes-do-pavimento1`](https://dados.gov.br/dados/conjuntos-dados/condicoes-do-pavimento1)) and verifies the newest matching CSV through its server-side resource preview.
 
 Federal highway jurisdiction segments — BR code, UF, km range, administration, surface type. Metadata preamble rows stripped before bronze parse.
 
@@ -333,7 +337,7 @@ PPM herd tables use UF territory (`n3`); PAM/LSPA reuse municipal/monthly SIDRA 
 
 | Dataset ID | Source | Status |
 |------------|--------|--------|
-| `ibama.sisfogo-incendios` | SISFOGO — registro de ocorrências de incêndios (ROI CSV) | **P0 — implemented** |
+| `ibama.sisfogo-incendios` | SISFOGO — registro de ocorrências de incêndios (ROI CSV, Azure Blob) | **P0 — implemented** |
 | `ibama.licencas-ambientais` | SisLic — licenças ambientais federais | **P0 — implemented** |
 | `ibama.autos-infracao` | Fiscalização — autos de infração (CSV bulk) | **P1 — implemented** |
 | `ana.pluviometria-redes` | ANA HidroWeb — pluviometria (tipoDados=2) | **P1 — implemented** |
@@ -341,6 +345,8 @@ PPM herd tables use UF territory (`n3`); PAM/LSPA reuse municipal/monthly SIDRA 
 | `transportes.mtr-bit-malha-shapefile` | MTR BIT — malha ferroviária (ZIP/DBF attributes) | **P2 — implemented** |
 
 **Fonte oficial:** [IBAMA dados abertos](https://dadosabertos.ibama.gov.br/) · [ANA dados abertos](https://www.gov.br/ana/pt-br/acesso-a-informacao/dados-abertos) · [Embrapa AgroAPI](https://www.agroapi.cnptia.embrapa.br/store/) · [MTR BIT Base-GEO](https://www.gov.br/transportes/pt-br/assuntos/dados-de-transportes/bit/bit-mapas)
+
+**SISFOGO migration (2026-12):** [dados.gov.br — Sisfogo ROI](https://dados.gov.br/dados/conjuntos-dados/sisfogo-roi) · CSV `https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/SISFOGO_ROI/sisfogo_roi.csv` (418k rows, 38 columns, UTF-8 BOM) · public API `https://sisfogo.sistema.gov.br/api/v1/roi/publico`
 
 **Gate:** `make br-sources-wave-5-env-logistics-mvp` · `make ci-br-sources-wave-5-env-logistics-mvp`
 

@@ -10,6 +10,7 @@ const (
 	ProbeUnavailable   ProbeStatus = "unavailable"
 	ProbeResolveError  ProbeStatus = "resolve_error"
 	ProbeSkipped       ProbeStatus = "skipped"
+	ProbeMetadataOnly  ProbeStatus = "metadata_only"
 )
 
 // EndpointProbe holds the result of probing one URL.

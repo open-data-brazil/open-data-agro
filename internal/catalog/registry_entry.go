@@ -52,6 +52,7 @@ type RegistryEntry struct {
 	CKANPackageID string       `json:"ckanPackageId,omitempty" yaml:"ckan_package_id,omitempty"`
 	CKANResourceFormat string  `json:"ckanResourceFormat,omitempty" yaml:"ckan_resource_format,omitempty"`
 	CKANResourceNameContains string `json:"ckanResourceNameContains,omitempty" yaml:"ckan_resource_name_contains,omitempty"`
+	DadosGovBrSlug string      `json:"dadosGovBrSlug,omitempty" yaml:"dados_gov_br_slug,omitempty"`
 	B3FilePrefix string       `json:"b3FilePrefix,omitempty" yaml:"b3_file_prefix,omitempty"`
 	B3CommodityPrefix string  `json:"b3CommodityPrefix,omitempty" yaml:"b3_commodity_prefix,omitempty"`
 	PSDCommodityCode string   `json:"psdCommodityCode,omitempty" yaml:"psd_commodity_code,omitempty"`

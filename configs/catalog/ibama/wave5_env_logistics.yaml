@@ -3,8 +3,10 @@
 
 entries:
   - dataset_id: ibama.sisfogo-incendios
-    source_url: https://dadosabertos.ibama.gov.br/dados/SISFOGO/ROI.csv
-    source_portal_url: https://dadosabertos.ibama.gov.br/dataset/sisfogo-incendios-florestais
+    # 2026-12 migration: old dadosabertos.ibama.gov.br/dados/SISFOGO/ROI.csv now returns 403.
+    # Official CSV moved to the IBAMA Azure blob; catalog page moved to dados.gov.br.
+    source_url: https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/SISFOGO_ROI/sisfogo_roi.csv
+    source_portal_url: https://dados.gov.br/dados/conjuntos-dados/sisfogo-roi
     format: csv
     delimiter: ";"
     schedule: monthly

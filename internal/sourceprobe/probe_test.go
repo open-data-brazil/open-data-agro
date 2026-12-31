@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 )
@@ -88,6 +89,37 @@ func TestApplyOutcomeSkippedClearsFailureStreak(t *testing.T) {
 	}
 	if state.ConsecutiveFailureDays != 0 {
 		t.Fatalf("expected failure streak cleared, got %d", state.ConsecutiveFailureDays)
+	}
+}
+
+func TestApplyOutcomeMetadataOnlyIsWarningNotCritical(t *testing.T) {
+	previous := &HealthState{
+		DatasetID:              "antt.test",
+		ConsecutiveFailureDays: 9,
+		FirstFailureDate:       "2026-12-20",
+		LastFailureDate:        "2026-12-30",
+		LastSuccessDate:        "2026-12-19",
+		Severity:               SeverityCritical,
+	}
+	outcome := DatasetProbeOutcome{
+		DatasetID: "antt.test",
+		Endpoints: []EndpointProbe{{
+			Role:   "source",
+			URL:    "https://dados.gov.br/api/publico/conjuntos-dados/antt-test",
+			Status: ProbeMetadataOnly,
+			Error:  "national portal preview returned status 422",
+		}},
+	}
+
+	state := ApplyOutcome(previous, outcome, "2026-12-31")
+	if state.Severity != SeverityWarning {
+		t.Fatalf("expected warning, got %s", state.Severity)
+	}
+	if state.ConsecutiveFailureDays != 0 {
+		t.Fatalf("expected failure streak reset, got %d", state.ConsecutiveFailureDays)
+	}
+	if !strings.Contains(state.Message, "official national portal metadata confirms") {
+		t.Fatalf("unexpected message: %q", state.Message)
 	}
 }
 

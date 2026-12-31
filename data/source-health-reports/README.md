@@ -13,6 +13,13 @@ Daily output from `source-health-bot` (GitHub Action or `make source-health-bot`
 
 See [docs/SOURCE-HEALTH.md](../docs/SOURCE-HEALTH.md) for the latest status table.
 
+## Probe fallbacks
+
+- **`dados_gov_br_slug` (catalog field):** CKAN-backed datasets (ANTT, DNIT, `transportes.mtr-bit-malha-rodoviaria`) also exist in the official national portal. When the agency host is unreachable from the CI network, the bot falls back to `https://dados.gov.br/api/publico/conjuntos-dados/<slug>` and tries the portal's server-side resource preview (`/api/publico/recurso/preview`) on the newest matching CSV resource.
+  - Preview returned a CSV sample → dataset is **OK** and its sample hash tracks data changes.
+  - Metadata matched but preview failed (e.g. ANTT portal outage) → **warning** (`metadata_only`), never a false "deprecated" critical.
+- Primary source probes are always attempted first; fallback is used only after primary resolution/fetch fails.
+
 ## Automation
 
 | Item | Value |

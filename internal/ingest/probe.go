@@ -16,15 +16,27 @@ import (
 func ProbeCatalogEntry(ctx context.Context, client *sourceprobe.Client, entry catalog.RegistryEntry) sourceprobe.EndpointProbe {
 	spec, err := BuildProbeSpec(entry)
 	if err != nil {
-		status := sourceprobe.ProbeResolveError
 		if errors.Is(err, ErrProbeSkipped) {
-			status = sourceprobe.ProbeSkipped
+			return sourceprobe.EndpointProbe{
+				Role:   "source",
+				URL:    strings.TrimSpace(entry.SourceURL),
+				Status: sourceprobe.ProbeSkipped,
+				Error:  err.Error(),
+			}
+		}
+		message := err.Error()
+		if strings.TrimSpace(entry.DadosGovBrSlug) != "" {
+			if fallback, fbErr := probeDadosGovBr(ctx, entry); fbErr == nil {
+				return fallback
+			} else {
+				message += "; dados.gov.br fallback: " + fbErr.Error()
+			}
 		}
 		return sourceprobe.EndpointProbe{
 			Role:   "source",
 			URL:    strings.TrimSpace(entry.SourceURL),
-			Status: status,
-			Error:  err.Error(),
+			Status: sourceprobe.ProbeResolveError,
+			Error:  message,
 		}
 	}
 
@@ -51,11 +63,19 @@ func ProbeCatalogEntry(ctx context.Context, client *sourceprobe.Client, entry ca
 		probeErrs = append(probeErrs, fmt.Errorf("%s: %w", target, probeErr))
 	}
 	if len(probeErrs) > 0 {
+		message := joinErrorMessages(probeErrs)
+		if strings.TrimSpace(entry.DadosGovBrSlug) != "" {
+			if fallback, fbErr := probeDadosGovBr(ctx, entry); fbErr == nil {
+				return fallback
+			} else {
+				message += "; dados.gov.br fallback: " + fbErr.Error()
+			}
+		}
 		return sourceprobe.EndpointProbe{
 			Role:   "source",
 			URL:    spec.URL,
 			Status: sourceprobe.ProbeUnavailable,
-			Error:  errors.Join(probeErrs...).Error(),
+			Error:  message,
 		}
 	}
 
@@ -69,6 +89,14 @@ func ProbeCatalogEntry(ctx context.Context, client *sourceprobe.Client, entry ca
 		LastModified: result.LastModified,
 		ContentType:  result.ContentType,
 	}
+}
+
+func joinErrorMessages(errs []error) string {
+	parts := make([]string, len(errs))
+	for i, err := range errs {
+		parts[i] = err.Error()
+	}
+	return strings.Join(parts, "; ")
 }
 
 func probeHeaders(entry catalog.RegistryEntry) map[string]string {
