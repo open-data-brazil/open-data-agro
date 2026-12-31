@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **CI security scan** — CI Go toolchain pinned to `1.26.12` and vulnerable modules updated (`golang.org/x/net`, `golang.org/x/text`, `excelize/v2`, `klauspost/compress`, `andybalholm/brotli`); `govulncheck ./...` now reports no vulnerabilities.
+- **Source health bot workflow** — critical upstream-source alerts are published in the job summary and `CRITICAL-ALERTS.md` without failing the scheduled workflow; `source-health-bot` exits 0 after writing reports.
+- **Source probe alignment** — IBAMA probes now check the direct resource URLs used by ingest (`licencas-ambientais`, `autos-infracao`); CEPEA probes check the official portal first and fall back to the Notícias Agrícolas mirror.
 - **CI DuckDB CLI path** — `make duckdb-install` now symlinks `.local/bin/duckdb` to the pinned `~/.duckdb/cli/$(DUCKDB_VERSION)/duckdb` (with `latest` fallback) and verifies the binary; fixes broken `latest` symlink that failed go DuckDB integration and `analytics-init` on main.
 
 ### Added

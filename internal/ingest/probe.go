@@ -29,29 +29,39 @@ func ProbeCatalogEntry(ctx context.Context, client *sourceprobe.Client, entry ca
 	}
 
 	var result *sourceprobe.SampleResult
-	var probeErr error
-	if spec.Method == "POST" || spec.Body != "" {
-		result, probeErr = client.ProbeHTTP(ctx, sourceprobe.HTTPRequest{
-			Method:  spec.Method,
-			URL:     spec.URL,
-			Headers: spec.Headers,
-			Body:    spec.Body,
-		})
-	} else {
-		result, probeErr = client.ProbeURLWithHeaders(ctx, spec.URL, spec.Headers)
+	var probeErrs []error
+	probedURL := spec.URL
+	for _, target := range append([]string{spec.URL}, spec.FallbackURLs...) {
+		var probeErr error
+		if spec.Method == "POST" || spec.Body != "" {
+			result, probeErr = client.ProbeHTTP(ctx, sourceprobe.HTTPRequest{
+				Method:  spec.Method,
+				URL:     target,
+				Headers: spec.Headers,
+				Body:    spec.Body,
+			})
+		} else {
+			result, probeErr = client.ProbeURLWithHeaders(ctx, target, spec.Headers)
+		}
+		if probeErr == nil {
+			probedURL = target
+			probeErrs = nil
+			break
+		}
+		probeErrs = append(probeErrs, fmt.Errorf("%s: %w", target, probeErr))
 	}
-	if probeErr != nil {
+	if len(probeErrs) > 0 {
 		return sourceprobe.EndpointProbe{
 			Role:   "source",
 			URL:    spec.URL,
 			Status: sourceprobe.ProbeUnavailable,
-			Error:  probeErr.Error(),
+			Error:  errors.Join(probeErrs...).Error(),
 		}
 	}
 
 	return sourceprobe.EndpointProbe{
 		Role:         "source",
-		URL:          spec.URL,
+		URL:          probedURL,
 		Status:       sourceprobe.ProbeOK,
 		HTTPStatus:   result.HTTPStatus,
 		SampleBytes:  result.SampleBytes,

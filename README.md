@@ -4,7 +4,7 @@
 
 **100% open-source** (MIT) toolkit for Brazilian **agricultural open data** — curated datasets, fetch pipelines, and developer-friendly APIs aligned to official primary sources (MAPA, IBGE, CONAB, INMET, Embrapa, and related `.gov.br` agencies).
 
-> **Status:** **Collection sprint complete** (Phases 0–19) — Go local-first stack: ingest → Great Expectations → dbt → DuckDB for **47 catalog datasets** across CONAB, IBGE, INMET, BCB, CEPEA, and ANP. Sprint exit gate: `make ci-collection-full-mvp` (mirrored in GitHub Actions `dbt` job). Next: analytics crossing (Phase 20+) — see [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status:** **131 catalog datasets** across Brazilian and international official sources (CONAB, IBGE, INMET, BCB, CEPEA, ANP, MAPA, IBAMA, DNIT, ANTAQ, USDA, FAO, World Bank, and others) — Go local-first stack: ingest → Great Expectations → dbt → DuckDB, plus daily source-health probes ([docs/SOURCE-HEALTH.md](docs/SOURCE-HEALTH.md)). Offline exit gate: `make ci-collection-full-mvp` (mirrored in GitHub Actions `dbt` job). See [docs/ROADMAP.md](docs/ROADMAP.md) for what comes next.
 
 ---
 

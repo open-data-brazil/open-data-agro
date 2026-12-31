@@ -48,8 +48,4 @@ func main() {
 	)
 	fmt.Printf("reports: %s/latest.json\n", *reportDir)
 	fmt.Printf("suggested commit: %s\n", report.CommitMessage)
-
-	if report.Summary.CriticalCount > 0 {
-		os.Exit(2)
-	}
 }

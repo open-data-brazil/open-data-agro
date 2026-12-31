@@ -132,6 +132,60 @@ func TestBuildProbeSpecEIAAppendsAPIKey(t *testing.T) {
 	}
 }
 
+func TestBuildProbeSpecIBAMADirectResources(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		id  string
+		url string
+	}{
+		{
+			id:  "ibama.licencas-ambientais",
+			url: "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/SISLIC/sislic-licencas.csv",
+		},
+		{
+			id:  "ibama.autos-infracao",
+			url: "https://stibamadadosabertosprd.blob.core.windows.net/dados-abertos/dados/SIFISC/auto_infracao/auto_infracao/auto_infracao_csv.zip",
+		},
+	}
+	for _, tc := range cases {
+		spec, err := BuildProbeSpec(catalog.RegistryEntry{
+			DatasetID: catalog.MustParseDatasetID(tc.id),
+			SourceURL: tc.url,
+		})
+		if err != nil {
+			t.Fatalf("BuildProbeSpec(%s): %v", tc.id, err)
+		}
+		if spec.URL != tc.url {
+			t.Fatalf("%s url: got %q want direct resource %q", tc.id, spec.URL, tc.url)
+		}
+		if got := spec.Headers["Accept"]; got != "*/*" {
+			t.Fatalf("%s accept: got %q want */*", tc.id, got)
+		}
+	}
+}
+
+func TestBuildProbeSpecCEPEOfficialWithMirrorFallback(t *testing.T) {
+	t.Parallel()
+
+	const portal = "https://www.cepea.org.br/br/indicador/soja.aspx"
+	spec, err := BuildProbeSpec(catalog.RegistryEntry{
+		DatasetID:       catalog.MustParseDatasetID("cepea.soja-paranagua"),
+		SourceURL:       portal,
+		SourcePortalURL: portal,
+	})
+	if err != nil {
+		t.Fatalf("BuildProbeSpec: %v", err)
+	}
+	if spec.URL != portal {
+		t.Fatalf("url: got %q want official portal %q", spec.URL, portal)
+	}
+	wantMirror := "https://www.noticiasagricolas.com.br/cotacoes/soja/soja-indicador-cepea-esalq-porto-paranagua"
+	if len(spec.FallbackURLs) != 1 || spec.FallbackURLs[0] != wantMirror {
+		t.Fatalf("fallback urls: got %v want [%s]", spec.FallbackURLs, wantMirror)
+	}
+}
+
 func TestBuildProbeSpecWTORequiresAPIKey(t *testing.T) {
 	t.Setenv("WTO_API_KEY", "")
 

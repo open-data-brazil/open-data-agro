@@ -23,10 +23,11 @@ import (
 
 // ProbeSpec describes an HTTP probe aligned with ingest fetch semantics.
 type ProbeSpec struct {
-	Method  string
-	URL     string
-	Headers map[string]string
-	Body    string
+	Method       string
+	URL          string
+	Headers      map[string]string
+	Body         string
+	FallbackURLs []string
 }
 
 func BuildProbeSpec(entry catalog.RegistryEntry) (ProbeSpec, error) {
@@ -47,6 +48,16 @@ func BuildProbeSpec(entry catalog.RegistryEntry) (ProbeSpec, error) {
 			return ProbeSpec{}, err
 		}
 		return ProbeSpec{URL: url, Headers: probeHeaders(entry)}, nil
+	case "cepea":
+		url, err := cepea.ResolveURL(entry)
+		if err != nil {
+			return ProbeSpec{}, err
+		}
+		spec := ProbeSpec{URL: url, Headers: probeHeaders(entry)}
+		if mirror, err := cepea.MirrorURL(datasetID); err == nil && mirror != url {
+			spec.FallbackURLs = []string{mirror}
+		}
+		return spec, nil
 	case "ibge":
 		if url, err := ibge.BuildProbeURL(entry); err == nil {
 			return ProbeSpec{URL: url, Headers: map[string]string{"Accept": "application/json"}}, nil
@@ -169,12 +180,6 @@ func BuildProbeSpec(entry catalog.RegistryEntry) (ProbeSpec, error) {
 }
 
 func resolveLegacyProbeURL(entry catalog.RegistryEntry, agency string) (string, error) {
-	if agency == "cepea" {
-		if mirror, err := cepea.MirrorURL(entry.DatasetID.String()); err == nil {
-			return mirror, nil
-		}
-	}
-
 	url, err := ResolveSourceURL(entry)
 	if err != nil {
 		return "", err

@@ -39,15 +39,16 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.26.6'
+          go-version: '1.26.12'
           cache-dependency-path: go.sum
 
       - name: Sync workspace
         run: go work sync
 
+      # Critical source alerts are reported in the job summary and CRITICAL-ALERTS.md.
+      # They reflect upstream availability, not a failing workflow.
       - name: Probe official source links
         run: make source-health-bot
-        id: probe
 
       - name: Write job summary
         if: always()
@@ -56,8 +57,6 @@ jobs:
             cat data/source-health-reports/job-summary.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      # Probe exits 2 when critical sources exist, but reports are already on disk.
-      # Always test + publish, then fail the job below so main stays the source of truth.
       - name: Unit tests (sourceprobe)
         if: success() || failure()
         run: |
@@ -67,10 +66,3 @@ jobs:
       - name: Publish reports to main
         if: (success() || failure()) && inputs.dry_run != true
         run: bash scripts/source-health-publish.sh
-
-      - name: Probe had critical failures
-        if: failure() && steps.probe.outcome == 'failure'
-        run: |
-          echo "One or more sources are critically degraded (2+ consecutive failure days)."
-          echo "Reports were published; see data/source-health-reports/CRITICAL-ALERTS.md"
-          exit 1
