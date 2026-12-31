@@ -91,6 +91,9 @@ func probeDadosGovBr(ctx context.Context, entry catalog.RegistryEntry) (sourcepr
 	}
 	sample, contentType, previewErr := fetchDadosGovBrPreview(ctx, payload, slug)
 	if previewErr != nil {
+		if dashboardProbe, ok := probePowerBIDashboard(ctx, dataset.Resources); ok {
+			return dashboardProbe, nil
+		}
 		fingerprint := sha256.Sum256([]byte(strings.Join([]string{
 			dataset.Name, dataset.Title, resource.ID, resource.Format, resource.Name, resource.URL, resource.LastModified,
 		}, "|")))

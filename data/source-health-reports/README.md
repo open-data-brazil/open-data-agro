@@ -17,7 +17,8 @@ See [docs/SOURCE-HEALTH.md](../docs/SOURCE-HEALTH.md) for the latest status tabl
 
 - **`dados_gov_br_slug` (catalog field):** CKAN-backed datasets (ANTT, DNIT, BNDES, `transportes.mtr-bit-malha-rodoviaria`) also exist in the official national portal. The bot runs the agency probe and the fallback probe in parallel against `https://dados.gov.br/api/publico/conjuntos-dados/<slug>`, and tries the portal's server-side resource preview (`/api/publico/recurso/preview`) on the newest matching CSV resource. The agency probe wins when it responds first.
   - Preview returned a CSV sample → dataset is **OK** and its sample hash tracks data changes.
-  - Metadata matched but preview sample unavailable (e.g. ANTT portal outage) → **OK for link health** with `metadata_only` status; the metadata fingerprint tracks resource updates and the dataset is listed separately under "Metadata-only confirmations" in the job summary/report, never as an alert or "deprecated".
+  - Preview sample unavailable (e.g. ANTT CKAN outage) → verifies the official Power BI dashboard resource listed in the dataset metadata through Power BI's public report model endpoint (`modelsAndExploration`), fingerprinting the report model refresh metadata → **OK**.
+  - Neither live sample nor official dashboard could be verified, but metadata matches → **OK for link health** with `metadata_only` status; the metadata fingerprint tracks resource updates and the dataset is listed separately under "Metadata-only confirmations" in the job summary/report, never as an alert or "deprecated".
   - Metadata missing or mismatched → normal failure escalation (warning → critical).
 
 ## Automation
