@@ -20,6 +20,7 @@ See [docs/SOURCE-HEALTH.md](../docs/SOURCE-HEALTH.md) for the latest status tabl
   - Preview sample unavailable (e.g. ANTT CKAN outage) → verifies the official Power BI dashboard resource listed in the dataset metadata through Power BI's public report model endpoint (`modelsAndExploration`), fingerprinting the report model refresh metadata → **OK**.
   - Neither live sample nor official dashboard could be verified, but metadata matches → **OK for link health** with `metadata_only` status; the metadata fingerprint tracks resource updates and the dataset is listed separately under "Metadata-only confirmations" in the job summary/report, never as an alert or "deprecated".
   - Metadata missing or mismatched → normal failure escalation (warning → critical).
+- **Second-pass retry:** datasets still failing after the first pass are retried once in a bounded 2-minute pass (after a short delay) to absorb transient runner/network errors before reporting day-1 warnings.
 
 ## Automation
 

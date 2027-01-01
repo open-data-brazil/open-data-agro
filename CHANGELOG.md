@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Source-health second-pass retry** — datasets that fail the first probe pass are retried once in a bounded 2-minute pass to absorb transient network errors; workflow timeout raised to 20 minutes.
 - **Atomic report/state writes** — source-health reports, docs, health states, and probe outcomes now use temp-file + rename writes so interruptions cannot leave partial JSON/Markdown.
 - **Source-health robustness** — `dados_gov_br_slug` fallback format now falls back to the catalog `format` (XLSX/CSV/etc.), `Run` validates `run_date`, generated maintenance guidance documents fallback fields/commands, and retry classification has table-driven tests.
 - **Makefile gates and legacy checks** — added `make vulncheck`, `make verify` (tests + lint + govulncheck + docs status); `make lint` now pins `golangci-lint` v2.12.2 via `go run` to match CI; `ci-docs-status` now also runs data-history, benchmark, Prohort and Phase 6 checks; local-only check scripts skip gracefully when untracked `.local/` artifacts are absent.

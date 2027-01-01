@@ -23,7 +23,7 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ secrets.SOURCE_HEALTH_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
       EIA_API_KEY: ${{ secrets.EIA_API_KEY }}

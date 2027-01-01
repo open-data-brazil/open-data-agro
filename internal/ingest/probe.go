@@ -201,7 +201,12 @@ func ProbeSourceURLForTest(entry catalog.RegistryEntry) (string, error) {
 	return spec.URL, nil
 }
 
+var probeRetryDelay = 2 * time.Second
+
+const probeRetryBudget = 2 * time.Minute
+
 // ProbeAll probes every catalog dataset with ingest-compatible URLs and headers.
+// Failed datasets get one bounded second-pass retry to absorb transient network errors.
 func ProbeAll(ctx context.Context, reg *catalog.Registry, concurrency int) []sourceprobe.DatasetProbeOutcome {
 	entries := reg.Entries()
 	results := make([]sourceprobe.DatasetProbeOutcome, len(entries))
@@ -224,7 +229,55 @@ func ProbeAll(ctx context.Context, reg *catalog.Registry, concurrency int) []sou
 	}
 
 	wg.Wait()
+	retryFailedProbes(ctx, client, entries, results, concurrency)
 	return results
+}
+
+func retryFailedProbes(
+	ctx context.Context,
+	client *sourceprobe.Client,
+	entries []catalog.RegistryEntry,
+	results []sourceprobe.DatasetProbeOutcome,
+	concurrency int,
+) {
+	failed := make([]int, 0)
+	for i := range results {
+		if !results[i].OverallOK {
+			failed = append(failed, i)
+		}
+	}
+	if len(failed) == 0 || ctx.Err() != nil {
+		return
+	}
+	if probeRetryDelay > 0 {
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(probeRetryDelay):
+		}
+	}
+
+	retryCtx, cancel := context.WithTimeout(ctx, probeRetryBudget)
+	defer cancel()
+	sem := make(chan struct{}, concurrency)
+	var wg sync.WaitGroup
+	for _, idx := range failed {
+		wg.Add(1)
+		go func(idx int) {
+			defer wg.Done()
+			select {
+			case sem <- struct{}{}:
+			case <-retryCtx.Done():
+				return
+			}
+			defer func() { <-sem }()
+			retry := probeDataset(retryCtx, client, entries[idx])
+			if retry.OverallOK {
+				results[idx] = retry
+			}
+		}(idx)
+	}
+	wg.Wait()
 }
 
 func probeDataset(ctx context.Context, client *sourceprobe.Client, entry catalog.RegistryEntry) sourceprobe.DatasetProbeOutcome {
