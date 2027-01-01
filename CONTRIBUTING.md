@@ -62,6 +62,10 @@ Branch naming: `feat/`, `fix/`, `docs/`, `test/`, `chore/`
 make test
 make lint
 make build
+make ci-go                 # Go tests + race (ingest/sourceprobe) + DuckDB/GE integration
+make ci-docs-status        # README / OFFICIAL-SOURCES / checklist consistency
+make ci-source-health-bot  # source-health probe smoke test
+make ci-dbt                # offline dbt + collection pipeline mirror (when dbt is installed)
 ./bin/ingestor --help
 ```
 

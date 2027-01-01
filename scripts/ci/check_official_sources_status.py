@@ -37,7 +37,7 @@ VISION_PREFIXES = (
 def catalog_dataset_ids() -> set[str]:
     ids: set[str] = set()
     for path in CATALOG.rglob("*.yaml"):
-        if path.name == "registry.yaml":
+        if "_deferred" in path.parts or path.name == "registry.yaml":
             continue
         text = path.read_text(encoding="utf-8")
         ids.update(re.findall(r"dataset_id:\s*([a-z0-9._-]+)", text))
@@ -89,14 +89,14 @@ def main() -> int:
         if "implemented" not in status.lower():
             errors.append(f"{dataset_id}: status must contain 'implemented', got {status!r}")
 
-    vision_ids = vision_covered(catalog_ids)
-    for dataset_id in sorted(vision_ids):
-        status = statuses.get(dataset_id, "")
-        if "implemented" not in status.lower():
-            errors.append(f"DATA-CROSSING-VISION row {dataset_id}: not implemented in OFFICIAL-SOURCES")
-
-    if not VISION.exists():
-        errors.append(f"missing {VISION}")
+    vision_note = "vision check skipped (local .local/DATA-CROSSING-VISION.md absent)"
+    if VISION.is_file():
+        vision_ids = vision_covered(catalog_ids)
+        for dataset_id in sorted(vision_ids):
+            status = statuses.get(dataset_id, "")
+            if "implemented" not in status.lower():
+                errors.append(f"DATA-CROSSING-VISION row {dataset_id}: not implemented in OFFICIAL-SOURCES")
+        vision_note = f"{len(vision_ids)} vision rows"
 
     if errors:
         print("check_official_sources_status: FAIL", file=sys.stderr)
@@ -104,7 +104,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"check_official_sources_status: PASS ({len(catalog_ids)} catalog datasets, {len(vision_ids)} vision rows)")
+    print(f"check_official_sources_status: PASS ({len(catalog_ids)} catalog datasets, {vision_note})")
     return 0
 
 

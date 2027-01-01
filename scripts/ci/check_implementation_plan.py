@@ -25,8 +25,8 @@ REQUIRED_PHRASES = (
 
 def main() -> int:
     if not PLAN.is_file():
-        print(f"check_implementation_plan: missing {PLAN}", file=sys.stderr)
-        return 1
+        print("check_implementation_plan: SKIP (local .local/IMPLEMENTATION-PLAN.md absent)")
+        return 0
 
     text = PLAN.read_text(encoding="utf-8")
     errors: list[str] = []

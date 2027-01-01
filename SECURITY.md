@@ -74,7 +74,9 @@ When official agencies (MAPA, IBGE, CONAB, INMET) change schemas, we treat misal
 
 ## Security practices (project)
 
-- Dependencies pinned and audited in CI (when scaffold exists)
+- Dependencies pinned, updated via Dependabot, and audited in CI with `govulncheck ./...`
+- CI runs with least-privilege `contents: read` permissions, non-persisted checkout credentials, and bounded job timeouts
+- Source-health probes fail over to the official national open-data portal (`dados.gov.br`) and agency dashboards when primary hosts are unreachable
 - No secrets in committed data or scripts
 - Golden test vectors from [official sources](docs/OFFICIAL-SOURCES.md)
 - All contributions must be MIT-compatible — see [docs/OPEN-SOURCE.md](docs/OPEN-SOURCE.md)

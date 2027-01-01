@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Source-health commit message** — runs with day-1 warnings but no updated samples no longer produce an "all links OK" suggested commit message.
 - **CI security scan** — CI Go toolchain pinned to `1.26.12` and vulnerable modules updated (`golang.org/x/net`, `golang.org/x/text`, `excelize/v2`, `klauspost/compress`, `andybalholm/brotli`); `govulncheck ./...` now reports no vulnerabilities.
 - **Source health bot workflow** — critical upstream-source alerts are published in the job summary and `CRITICAL-ALERTS.md` without failing the scheduled workflow; `source-health-bot` exits 0 after writing reports.
 - **Source probe alignment** — IBAMA probes now check the direct resource URLs used by ingest (`licencas-ambientais`, `autos-infracao`); CEPEA probes check the official portal first and fall back to the Notícias Agrícolas mirror.
@@ -27,6 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Source-health report isolation and CLI validation** — `--report-dir` runs no longer overwrite `docs/SOURCE-HEALTH.md` unless `--docs-path` is set or the default report directory is used; `source-health-bot` validates `--report-dir`, `--concurrency`, and `--run-date`; archive pruning and custom-docs behavior are covered by tests.
+- **Repository quality gates** — fixed `check_readme_status.py` (dynamic active-catalog count), `check_official_sources_status.py` (skips `_deferred/` and treats untracked `.local` vision doc as optional) and `check_implementation_plan.py` (SKIP when local plan absent); added `make ci-docs-status` and wired it into the CI `quality` job.
+- **Docs and contributor hygiene** — refreshed docs index/agent notes, `.env.example` stack pins, `SECURITY.md`, and `CONTRIBUTING.md`; added PR template, `.editorconfig`, and catalog validation for all `dados_gov_br_slug` entries.
 - **CI hardening and status badges** — CI now uses least-privilege `contents: read` permissions, non-persisted checkout credentials, per-job timeouts, and manual `workflow_dispatch`; README shows CI and Source health badges; Dependabot is configured for Go modules, GitHub Actions, and Python toolchain requirements.
 - **Metadata-only outcome consistency** — `probeDataset` marks metadata-only fallback outcomes as `OverallOK` (matching the health summary metric) and retry/update behavior is covered by additional unit tests.
 - **Docs and fallback tests** — README and AGENTS.md now clarify that the optional agent harness directories are local/gitignored; README documents `make source-health-bot`; added tests for Power BI embed token/cluster URI parsing and official host checks.

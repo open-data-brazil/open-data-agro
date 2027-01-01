@@ -200,6 +200,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Docs and checklist consistency
+        run: make ci-docs-status
+
       - name: Setup Go
         uses: actions/setup-go@v7
         with:

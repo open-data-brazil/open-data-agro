@@ -18,6 +18,16 @@
 | [POSTGRES-UNIFIED-SYNC.md](POSTGRES-UNIFIED-SYNC.md) | Gold marts → PostgreSQL `analytics` schema (Stage G) |
 | [NEW-PROJECT-CHECKLIST.md](NEW-PROJECT-CHECKLIST.md) | Pre-implementation checklist |
 
+## Data operations & quality
+
+| Document | Purpose |
+|----------|---------|
+| [SOURCE-HEALTH.md](SOURCE-HEALTH.md) | Daily source link health report (auto-generated) |
+| [DEFERRED-SOURCES.md](DEFERRED-SOURCES.md) | Deferred/blocked datasets and re-enable checklist |
+| [REFRESH-POLICY.md](REFRESH-POLICY.md) | Refresh cadence and validation policy |
+| [DATA-HISTORY-RANGES.md](DATA-HISTORY-RANGES.md) | Historical coverage ranges per dataset |
+| [NEW-DATASET-CHECKLIST.md](NEW-DATASET-CHECKLIST.md) | Step-by-step checklist for adding datasets |
+
 ## Governance (license, security, releases)
 
 | Document | Purpose |
@@ -39,7 +49,8 @@
 
 ## For agents
 
-1. Read [GLOSSARY.md](GLOSSARY.md) before naming anything in code.
-2. Implement only schemas traced to [OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md).
-3. Check [API-CONTRACT.md](API-CONTRACT.md) before adding public exports.
-4. Run `./agent-harness/resolve-rules.sh` for task-specific rules.
+1. Read [AGENTS.md](../AGENTS.md), [GLOSSARY.md](GLOSSARY.md), and [CONTRIBUTING.md](../CONTRIBUTING.md) first.
+2. Optional local harness directories (`agent-harness/`, `agent-rules/`, `.cursor/rules/`) are gitignored and may be absent in a fresh clone; if present, use their rule-resolution scripts.
+3. Implement only schemas traced to [OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md).
+4. Check [API-CONTRACT.md](API-CONTRACT.md) before adding public exports.
+5. Run `make ci-docs-status` and the relevant `make ci-*` gates before pushing.

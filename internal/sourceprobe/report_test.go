@@ -1,8 +1,12 @@
 package sourceprobe
 
 import (
+	"context"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestBuildReportMetadataOnlyConfirmation(t *testing.T) {
@@ -87,6 +91,78 @@ func TestDetectUpdateMetadataOnlyFingerprint(t *testing.T) {
 	}
 }
 
+func TestRunCustomReportDirDoesNotWriteDocs(t *testing.T) {
+	t.Chdir(t.TempDir())
+	outcome := DatasetProbeOutcome{
+		DatasetID: "conab.test",
+		Endpoints: []EndpointProbe{{Role: "source", URL: "https://example.test", Status: ProbeOK, SampleSHA256: "abc"}},
+	}
+	reportDir := filepath.Join("tmp-reports")
+	if _, err := Run(context.Background(), []DatasetProbeOutcome{outcome}, RunOptions{
+		ReportDir: reportDir,
+		RunDate:   "2026-12-31",
+	}); err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(reportDir, "latest.json")); err != nil {
+		t.Fatalf("expected latest.json in custom report dir: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join("docs", "SOURCE-HEALTH.md")); !os.IsNotExist(err) {
+		t.Fatalf("custom report dir must not write docs/SOURCE-HEALTH.md (err=%v)", err)
+	}
+
+	customDocs := filepath.Join("custom-docs", "HEALTH.md")
+	if _, err := Run(context.Background(), []DatasetProbeOutcome{outcome}, RunOptions{
+		ReportDir: reportDir,
+		DocsPath:  customDocs,
+		RunDate:   "2026-12-31",
+	}); err != nil {
+		t.Fatalf("Run with custom docs path: %v", err)
+	}
+	if _, err := os.Stat(customDocs); err != nil {
+		t.Fatalf("expected custom docs path to be written: %v", err)
+	}
+}
+
+func TestRunDefaultReportDirWritesDocs(t *testing.T) {
+	t.Chdir(t.TempDir())
+	outcome := DatasetProbeOutcome{
+		DatasetID: "conab.test",
+		Endpoints: []EndpointProbe{{Role: "source", URL: "https://example.test", Status: ProbeOK, SampleSHA256: "abc"}},
+	}
+	if _, err := Run(context.Background(), []DatasetProbeOutcome{outcome}, RunOptions{RunDate: "2026-12-31"}); err != nil {
+		t.Fatalf("Run: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join("data", "source-health-reports", "latest.json")); err != nil {
+		t.Fatalf("expected default report dir output: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join("docs", "SOURCE-HEALTH.md")); err != nil {
+		t.Fatalf("expected default run to write docs/SOURCE-HEALTH.md: %v", err)
+	}
+}
+
+func TestPruneDailyArchives(t *testing.T) {
+	dir := t.TempDir()
+	oldName := time.Now().UTC().AddDate(0, 0, -(dailyRetentionDays+1)).Format("2006-01-02") + ".json"
+	recentName := time.Now().UTC().AddDate(0, 0, -1).Format("2006-01-02") + ".json"
+	for _, name := range []string{oldName, recentName, "notes.txt", "invalid.json"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte("{}"), 0o644); err != nil {
+			t.Fatalf("write %s: %v", name, err)
+		}
+	}
+	if err := pruneDailyArchives(dir); err != nil {
+		t.Fatalf("pruneDailyArchives: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, oldName)); !os.IsNotExist(err) {
+		t.Fatalf("expected old archive %s to be pruned", oldName)
+	}
+	for _, name := range []string{recentName, "notes.txt", "invalid.json"} {
+		if _, err := os.Stat(filepath.Join(dir, name)); err != nil {
+			t.Fatalf("expected %s to remain: %v", name, err)
+		}
+	}
+}
+
 func TestRenderJobSummaryCleanAndAlert(t *testing.T) {
 	clean := buildReport([]DatasetProbeOutcome{{
 		DatasetID: "test.clean",
@@ -109,5 +185,8 @@ func TestRenderJobSummaryCleanAndAlert(t *testing.T) {
 	summary := renderJobSummary(withAlert)
 	if !strings.Contains(summary, "### Source health alerts") || !strings.Contains(summary, "**test.fail** (warning, day 0)") {
 		t.Fatalf("unexpected alert summary:\n%s", summary)
+	}
+	if strings.Contains(withAlert.CommitMessage, "all ") || !strings.Contains(withAlert.CommitMessage, "1 unreachable (day 1 warning)") {
+		t.Fatalf("day-1 warning commit message must not claim all links OK: %q", withAlert.CommitMessage)
 	}
 }

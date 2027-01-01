@@ -15,6 +15,7 @@ const dailyRetentionDays = 90
 // RunOptions configures a daily source health probe run.
 type RunOptions struct {
 	ReportDir   string
+	DocsPath    string
 	Concurrency int
 	RunDate     string
 }
@@ -29,6 +30,10 @@ func Run(ctx context.Context, outcomes []DatasetProbeOutcome, opts RunOptions) (
 	}
 	if opts.RunDate == "" {
 		opts.RunDate = time.Now().UTC().Format("2006-01-02")
+	}
+	docsPath := opts.DocsPath
+	if docsPath == "" && filepath.Clean(opts.ReportDir) == filepath.Join("data", "source-health-reports") {
+		docsPath = filepath.Join("docs", "SOURCE-HEALTH.md")
 	}
 
 	healthDir := filepath.Join(opts.ReportDir, "source-health")
@@ -70,7 +75,7 @@ func Run(ctx context.Context, outcomes []DatasetProbeOutcome, opts RunOptions) (
 	}
 
 	report := buildReport(outcomes, alerts, updated, deprecated, opts.RunDate)
-	if err := writeReports(opts.ReportDir, report); err != nil {
+	if err := writeReports(opts.ReportDir, docsPath, report); err != nil {
 		return nil, err
 	}
 	if err := pruneDailyArchives(filepath.Join(opts.ReportDir, "daily")); err != nil {
@@ -146,7 +151,7 @@ func buildReport(
 
 func buildCommitMessage(executedAt time.Time, deprecated, updated []string, summary ReportSummary) string {
 	stamp := executedAt.UTC().Format(time.RFC3339)
-	if len(deprecated) == 0 && len(updated) == 0 {
+	if len(deprecated) == 0 && len(updated) == 0 && summary.WarningCount == 0 {
 		if summary.MetadataOnlyCount > 0 {
 			return fmt.Sprintf("chore(source-health): daily probe %s — all %d links OK (%d metadata-only confirmations)", stamp, summary.TotalDatasets, summary.MetadataOnlyCount)
 		}
@@ -180,7 +185,7 @@ func writeProbeOutcome(dir string, outcome DatasetProbeOutcome) error {
 	return os.WriteFile(filepath.Join(dir, outcome.DatasetID+".json"), data, 0o644)
 }
 
-func writeReports(reportDir string, report *DailyReport) error {
+func writeReports(reportDir, docsPath string, report *DailyReport) error {
 	if err := os.MkdirAll(reportDir, 0o755); err != nil {
 		return err
 	}
@@ -208,7 +213,14 @@ func writeReports(reportDir string, report *DailyReport) error {
 		return err
 	}
 
-	docsPath := filepath.Join("docs", "SOURCE-HEALTH.md")
+	if docsPath == "" {
+		return nil
+	}
+	if dir := filepath.Dir(docsPath); dir != "." {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return err
+		}
+	}
 	return os.WriteFile(docsPath, []byte(renderSourceHealthDoc(report)), 0o644)
 }
 

@@ -6,18 +6,40 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
+	"time"
 
 	"github.com/open-data-brazil/open-data-agro/internal/catalog"
 	"github.com/open-data-brazil/open-data-agro/internal/ingest"
 	"github.com/open-data-brazil/open-data-agro/internal/sourceprobe"
 )
 
+func validateFlags(reportDir string, concurrency int, runDate string) error {
+	if strings.TrimSpace(reportDir) == "" {
+		return fmt.Errorf("report-dir must not be empty")
+	}
+	if concurrency <= 0 {
+		return fmt.Errorf("concurrency must be greater than zero")
+	}
+	if runDate != "" {
+		if _, err := time.Parse("2006-01-02", runDate); err != nil {
+			return fmt.Errorf("invalid run-date %q: expected YYYY-MM-DD", runDate)
+		}
+	}
+	return nil
+}
+
 func main() {
 	reportDir := flag.String("report-dir", "data/source-health-reports", "directory for probe reports")
 	concurrency := flag.Int("concurrency", 6, "parallel probe workers")
 	runDate := flag.String("run-date", "", "run date YYYY-MM-DD (default: today UTC)")
 	flag.Parse()
+
+	if err := validateFlags(*reportDir, *concurrency, *runDate); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(2)
+	}
 
 	reg, err := catalog.LoadDefaultRegistry()
 	if err != nil {

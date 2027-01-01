@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
-"""Verify README.md reflects post-collection sprint status."""
+"""Verify README.md reflects the current catalog count and verification commands."""
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
+CATALOG = ROOT / "configs" / "catalog"
 
 STALE_PHRASES = (
     "Phase 0 Go platform scaffold",
+    "47 catalog datasets",
 )
 
-REQUIRED_PHRASES = (
-    "Collection sprint complete",
-    "make ci-collection-full-mvp",
-    "make ci-go",
-    "docs/ROADMAP.md",
-)
+
+def active_catalog_count() -> int:
+    ids: set[str] = set()
+    for path in CATALOG.rglob("*.yaml"):
+        if "_deferred" in path.parts or path.name == "registry.yaml":
+            continue
+        text = path.read_text(encoding="utf-8")
+        ids.update(re.findall(r"dataset_id:\s*([a-z0-9._-]+)", text))
+    return len(ids)
 
 
 def main() -> int:
@@ -26,6 +32,7 @@ def main() -> int:
         print(f"check_readme_status: missing {README}", file=sys.stderr)
         return 1
 
+    count = active_catalog_count()
     text = README.read_text(encoding="utf-8")
     errors: list[str] = []
 
@@ -33,7 +40,15 @@ def main() -> int:
         if phrase in text:
             errors.append(f"stale phrase still present: {phrase!r}")
 
-    for phrase in REQUIRED_PHRASES:
+    required = (
+        f"{count} catalog datasets",
+        "make ci-collection-full-mvp",
+        "make ci-go",
+        "make source-health-bot",
+        "docs/ROADMAP.md",
+        "docs/SOURCE-HEALTH.md",
+    )
+    for phrase in required:
         if phrase not in text:
             errors.append(f"missing required phrase: {phrase!r}")
 
@@ -43,7 +58,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print("check_readme_status: PASS (README reflects collection sprint exit)")
+    print(f"check_readme_status: PASS ({count} active catalog datasets reflected)")
     return 0
 
 

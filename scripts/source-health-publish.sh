@@ -28,7 +28,7 @@ try_push_main() {
 }
 
 create_branch_name() {
-  date -u +"%Y-%m-%d"
+  date -u +"%Y-%m-%dT%H%M%SZ"
 }
 
 open_pull_request() {
