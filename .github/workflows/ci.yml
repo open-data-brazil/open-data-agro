@@ -54,6 +54,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: toolchain/python-requirements.txt
 
       - name: Install Python toolchain (GE tests)
         run: pip install -r toolchain/python-requirements.txt
@@ -119,6 +121,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: toolchain/python-requirements.txt
 
       - name: Install Python toolchain
         run: pip install -r toolchain/python-requirements.txt
@@ -206,6 +210,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: toolchain/python-requirements.txt
 
       - name: Install Python toolchain
         run: pip install -r toolchain/python-requirements.txt

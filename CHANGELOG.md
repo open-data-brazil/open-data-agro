@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CI artifact upload** — `actions/upload-artifact` updated from v5 to v7, removing the Node.js 20 deprecation annotation.
 - **dbt-core pin** — kept `dbt-core==1.11.11` (and ignored `>=1.12.0` in Dependabot) because 1.12.x pulls `dbt-core-experimental-parser`, whose sdist downloads a GitHub release wheel and fails pip install with HTTP 403 in CI; `dbt-duckdb>=1.12.0` remains compatible.
 - **MinIO CI flake guard** — `scripts/ci/run_minio_integration.sh` retries the Put/List and DuckDB S3 smoke tests up to three times to absorb transient connection resets right after MinIO startup.
+- **CI cache and local parity** — GitHub Actions Python jobs now cache pip downloads keyed by `toolchain/python-requirements.txt`; `make ci-go` runs the same ingest/sourceprobe race tests as CI.
 - **Source probe retries** — `connection refused` is now treated as retryable in source probes and ANP downloads, preventing transient CDN/TLS refusals from raising false day-1 warnings.
 - **CI DuckDB CLI path** — `make duckdb-install` now symlinks `.local/bin/duckdb` to the pinned `~/.duckdb/cli/$(DUCKDB_VERSION)/duckdb` (with `latest` fallback) and verifies the binary; fixes broken `latest` symlink that failed go DuckDB integration and `analytics-init` on main.
 

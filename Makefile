@@ -91,6 +91,7 @@ test:
 ci-go: duckdb-install python-install
 	go work sync
 	go test ./...
+	go test -race ./internal/ingest/... ./internal/sourceprobe/... -count=1
 	PATH="$(PWD)/.local/bin:$$PATH" DUCKDB_BIN="$(PWD)/.local/bin/duckdb" DUCKDB_INTEGRATION=1 go test ./internal/processor -run 'SmokeLocal|PreviewPromote' -count=1
 	GE_INTEGRATION=1 go test ./internal/processor -run 'Quality' -count=1
 
