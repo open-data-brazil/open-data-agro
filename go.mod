@@ -52,5 +52,3 @@ require (
 	golang.org/x/sys v0.51.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
-
-replace github.com/rogpeppe/go-internal => github.com/rogpeppe/go-internal v1.12.0

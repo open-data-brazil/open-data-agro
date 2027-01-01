@@ -26,8 +26,8 @@ STALE = (
 
 def main() -> int:
     if not REF.is_file():
-        print(f"check_prohort_official_reference: missing {REF}", file=sys.stderr)
-        return 1
+        print("check_prohort_official_reference: SKIP (local .local/phases/11-conab-mercado/OFFICIAL-REFERENCE.md absent)")
+        return 0
 
     text = REF.read_text(encoding="utf-8")
     errors: list[str] = []

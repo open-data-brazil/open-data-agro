@@ -115,9 +115,10 @@ func renderSourceHealthDoc(report *DailyReport) string {
 	b.WriteString("## Maintenance\n\n")
 	b.WriteString("When a link fails for 2+ consecutive days:\n\n")
 	b.WriteString("1. Verify the official portal manually.\n")
-	b.WriteString("2. Update `configs/catalog/*.yaml` `source_url` if moved.\n")
-	b.WriteString("3. Update [docs/OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md).\n")
-	b.WriteString("4. Re-run `make source-health-bot` locally to confirm recovery.\n\n")
+	b.WriteString("2. For CKAN datasets, check/update `dados_gov_br_slug` so probes can fall back to `dados.gov.br` metadata + resource preview (or the official Power BI dashboard).\n")
+	b.WriteString("3. Update `configs/catalog/*.yaml` `source_url` if moved.\n")
+	b.WriteString("4. Update [docs/OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md).\n")
+	b.WriteString("5. Run `make ci-source-health-bot` (isolated `/tmp` report dir) and `make source-health-bot` locally to confirm recovery.\n\n")
 	b.WriteString("Reports archive: `data/source-health-reports/daily/`.\n")
 	return b.String()
 }

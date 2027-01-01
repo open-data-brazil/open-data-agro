@@ -329,6 +329,20 @@ func TestProbeCatalogEntryUsesDadosGovBrFallback(t *testing.T) {
 	}
 }
 
+func TestExpectedResourceFormatFallsBackToEntryFormat(t *testing.T) {
+	t.Parallel()
+
+	if got := expectedResourceFormat(catalog.RegistryEntry{Format: catalog.FormatXLSX}); got != "XLSX" {
+		t.Fatalf("format fallback: got %q want XLSX", got)
+	}
+	if got := expectedResourceFormat(catalog.RegistryEntry{CKANResourceFormat: "CSV", Format: catalog.FormatXLSX}); got != "CSV" {
+		t.Fatalf("explicit CKAN format: got %q want CSV", got)
+	}
+	if got := expectedResourceFormat(catalog.RegistryEntry{}); got != "CSV" {
+		t.Fatalf("default format: got %q want CSV", got)
+	}
+}
+
 func TestSelectDadosGovBrResourceNoMatch(t *testing.T) {
 	dataset := &dadosGovBrDataset{
 		Resources: []json.RawMessage{

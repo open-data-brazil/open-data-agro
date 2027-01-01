@@ -93,12 +93,25 @@ func TestApplyOutcomeSkippedClearsFailureStreak(t *testing.T) {
 	}
 }
 
-func TestIsRetryableConnectionRefused(t *testing.T) {
-	if !isRetryable(errors.New("dial tcp 200.225.101.94:443: connect: connection refused")) {
-		t.Fatal("expected connection refused to be retryable")
+func TestIsRetryable(t *testing.T) {
+	t.Parallel()
+
+	retryable := []error{
+		errors.New("dial tcp 200.225.101.94:443: connect: connection refused"),
+		errors.New("read tcp: i/o timeout"),
+		errors.New("connection reset by peer"),
+		errors.New("unexpected status 503"),
+		errors.New("unexpected status 429"),
 	}
-	if isRetryable(errors.New("unexpected status 404")) {
-		t.Fatal("expected HTTP 404 not to be retryable")
+	for _, err := range retryable {
+		if !isRetryable(err) {
+			t.Errorf("expected retryable error: %v", err)
+		}
+	}
+	for _, err := range []error{nil, errors.New("unexpected status 404"), errors.New("parse failed")} {
+		if isRetryable(err) {
+			t.Errorf("expected non-retryable error: %v", err)
+		}
 	}
 }
 

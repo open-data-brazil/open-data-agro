@@ -16,6 +16,7 @@
 cp .env.example .env
 docker compose up -d postgres
 make migrate-up
+make verify                   # fast gate: tests + lint + govulncheck + docs status
 make ci-go                    # Go tests + GE integration
 make ci-dbt                   # full offline pipeline mirror (dbt + collection)
 make collection-full-mvp      # local sprint exit (all collection MVPs)

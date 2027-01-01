@@ -31,6 +31,9 @@ func Run(ctx context.Context, outcomes []DatasetProbeOutcome, opts RunOptions) (
 	if opts.RunDate == "" {
 		opts.RunDate = time.Now().UTC().Format("2006-01-02")
 	}
+	if _, err := time.Parse("2006-01-02", opts.RunDate); err != nil {
+		return nil, fmt.Errorf("invalid run date %q: expected YYYY-MM-DD", opts.RunDate)
+	}
 	docsPath := opts.DocsPath
 	if docsPath == "" && filepath.Clean(opts.ReportDir) == filepath.Join("data", "source-health-reports") {
 		docsPath = filepath.Join("docs", "SOURCE-HEALTH.md")
@@ -174,15 +177,12 @@ func buildCommitMessage(executedAt time.Time, deprecated, updated []string, summ
 }
 
 func writeProbeOutcome(dir string, outcome DatasetProbeOutcome) error {
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
 	data, err := json.MarshalIndent(outcome, "", "  ")
 	if err != nil {
 		return err
 	}
 	data = append(data, '\n')
-	return os.WriteFile(filepath.Join(dir, outcome.DatasetID+".json"), data, 0o644)
+	return writeFileAtomic(filepath.Join(dir, outcome.DatasetID+".json"), data, 0o644)
 }
 
 func writeReports(reportDir, docsPath string, report *DailyReport) error {
@@ -203,25 +203,20 @@ func writeReports(reportDir, docsPath string, report *DailyReport) error {
 		return err
 	}
 
-	if err := os.WriteFile(filepath.Join(reportDir, "job-summary.md"), []byte(renderJobSummary(report)), 0o644); err != nil {
+	if err := writeFileAtomic(filepath.Join(reportDir, "job-summary.md"), []byte(renderJobSummary(report)), 0o644); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(reportDir, "CRITICAL-ALERTS.md"), []byte(renderCriticalAlerts(report)), 0o644); err != nil {
+	if err := writeFileAtomic(filepath.Join(reportDir, "CRITICAL-ALERTS.md"), []byte(renderCriticalAlerts(report)), 0o644); err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(reportDir, "pr-body.md"), []byte(renderPRBody(report)), 0o644); err != nil {
+	if err := writeFileAtomic(filepath.Join(reportDir, "pr-body.md"), []byte(renderPRBody(report)), 0o644); err != nil {
 		return err
 	}
 
 	if docsPath == "" {
 		return nil
 	}
-	if dir := filepath.Dir(docsPath); dir != "." {
-		if err := os.MkdirAll(dir, 0o755); err != nil {
-			return err
-		}
-	}
-	return os.WriteFile(docsPath, []byte(renderSourceHealthDoc(report)), 0o644)
+	return writeFileAtomic(docsPath, []byte(renderSourceHealthDoc(report)), 0o644)
 }
 
 func writeJSON(path string, value any) error {
@@ -230,7 +225,39 @@ func writeJSON(path string, value any) error {
 		return err
 	}
 	data = append(data, '\n')
-	return os.WriteFile(path, data, 0o644)
+	return writeFileAtomic(path, data, 0o644)
+}
+
+func writeFileAtomic(path string, data []byte, perm os.FileMode) error {
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	tmp, err := os.CreateTemp(dir, ".tmp-*")
+	if err != nil {
+		return err
+	}
+	tmpName := tmp.Name()
+	cleanup := func() { _ = os.Remove(tmpName) }
+	if _, err := tmp.Write(data); err != nil {
+		_ = tmp.Close()
+		cleanup()
+		return err
+	}
+	if err := tmp.Chmod(perm); err != nil {
+		_ = tmp.Close()
+		cleanup()
+		return err
+	}
+	if err := tmp.Close(); err != nil {
+		cleanup()
+		return err
+	}
+	if err := os.Rename(tmpName, path); err != nil {
+		cleanup()
+		return err
+	}
+	return nil
 }
 
 func pruneDailyArchives(dailyDir string) error {

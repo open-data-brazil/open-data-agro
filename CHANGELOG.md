@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Atomic report/state writes** — source-health reports, docs, health states, and probe outcomes now use temp-file + rename writes so interruptions cannot leave partial JSON/Markdown.
+- **Source-health robustness** — `dados_gov_br_slug` fallback format now falls back to the catalog `format` (XLSX/CSV/etc.), `Run` validates `run_date`, generated maintenance guidance documents fallback fields/commands, and retry classification has table-driven tests.
+- **Makefile gates and legacy checks** — added `make vulncheck`, `make verify` (tests + lint + govulncheck + docs status); `make lint` now pins `golangci-lint` v2.12.2 via `go run` to match CI; `ci-docs-status` now also runs data-history, benchmark, Prohort and Phase 6 checks; local-only check scripts skip gracefully when untracked `.local/` artifacts are absent.
+- **Dependency hygiene** — merged Dependabot PRs #12 (`numpy>=2.6.0`) and #13 (`pyarrow>=27.0.0`); grouped future pip toolchain updates; removed the obsolete `rogpeppe/go-internal` replace directive.
 - **Source-health report isolation and CLI validation** — `--report-dir` runs no longer overwrite `docs/SOURCE-HEALTH.md` unless `--docs-path` is set or the default report directory is used; `source-health-bot` validates `--report-dir`, `--concurrency`, and `--run-date`; archive pruning and custom-docs behavior are covered by tests.
 - **Repository quality gates** — fixed `check_readme_status.py` (dynamic active-catalog count), `check_official_sources_status.py` (skips `_deferred/` and treats untracked `.local` vision doc as optional) and `check_implementation_plan.py` (SKIP when local plan absent); added `make ci-docs-status` and wired it into the CI `quality` job.
 - **Docs and contributor hygiene** — refreshed docs index/agent notes, `.env.example` stack pins, `SECURITY.md`, and `CONTRIBUTING.md`; added PR template, `.editorconfig`, and catalog validation for all `dados_gov_br_slug` entries.

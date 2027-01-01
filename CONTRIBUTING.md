@@ -59,8 +59,7 @@ Branch naming: `feat/`, `fix/`, `docs/`, `test/`, `chore/`
 ### 4. Verify
 
 ```bash
-make test
-make lint
+make verify                # fast gate: tests + lint + govulncheck + docs status
 make build
 make ci-go                 # Go tests + race (ingest/sourceprobe) + DuckDB/GE integration
 make ci-docs-status        # README / OFFICIAL-SOURCES / checklist consistency

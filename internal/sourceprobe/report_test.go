@@ -51,6 +51,8 @@ func TestBuildReportMetadataOnlyConfirmation(t *testing.T) {
 		"| Metadata-only confirmations | 1 |",
 		"## Metadata-only confirmations (link verified; live sample unavailable)",
 		"- `antt.test`",
+		"`dados_gov_br_slug`",
+		"`make ci-source-health-bot`",
 	} {
 		if !strings.Contains(doc, want) {
 			t.Fatalf("health doc missing %q:\n%s", want, doc)
@@ -121,6 +123,38 @@ func TestRunCustomReportDirDoesNotWriteDocs(t *testing.T) {
 	}
 	if _, err := os.Stat(customDocs); err != nil {
 		t.Fatalf("expected custom docs path to be written: %v", err)
+	}
+}
+
+func TestWriteFileAtomic(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "nested", "report.json")
+	if err := writeFileAtomic(path, []byte("first"), 0o644); err != nil {
+		t.Fatalf("writeFileAtomic first: %v", err)
+	}
+	if err := writeFileAtomic(path, []byte("second"), 0o644); err != nil {
+		t.Fatalf("writeFileAtomic second: %v", err)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read atomic file: %v", err)
+	}
+	if string(data) != "second" {
+		t.Fatalf("atomic file content: got %q want %q", data, "second")
+	}
+	entries, err := os.ReadDir(filepath.Dir(path))
+	if err != nil {
+		t.Fatalf("read nested dir: %v", err)
+	}
+	if len(entries) != 1 || entries[0].Name() != "report.json" {
+		t.Fatalf("expected only report.json without temp leftovers, got %v", entries)
+	}
+}
+
+func TestRunRejectsInvalidRunDate(t *testing.T) {
+	t.Chdir(t.TempDir())
+	if _, err := Run(context.Background(), nil, RunOptions{RunDate: "01-01-2027"}); err == nil {
+		t.Fatal("expected invalid run date error")
 	}
 }
 

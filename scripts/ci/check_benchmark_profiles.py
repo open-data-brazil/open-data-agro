@@ -34,13 +34,17 @@ def main() -> int:
         if got != expected:
             errors.append(f"{name}: expected {expected} datasets, got {got}")
 
-    readme = README.read_text(encoding="utf-8") if README.is_file() else ""
-    if ".local/benchmark/profiles/" in readme:
-        errors.append("README still references .local/benchmark/profiles/ (use scripts/benchmark/profiles/)")
-    if "**16**" not in readme or "**18**" not in readme:
-        errors.append("README missing fast10=16 / fast10-stress=18 dataset counts")
-    if "benchmark-ingestor-fast10-stress" not in readme:
-        errors.append("README missing make benchmark-ingestor-fast10-stress")
+    readme_note = ""
+    if README.is_file():
+        readme = README.read_text(encoding="utf-8")
+        if ".local/benchmark/profiles/" in readme:
+            errors.append("README still references .local/benchmark/profiles/ (use scripts/benchmark/profiles/)")
+        if "**16**" not in readme or "**18**" not in readme:
+            errors.append("README missing fast10=16 / fast10-stress=18 dataset counts")
+        if "benchmark-ingestor-fast10-stress" not in readme:
+            errors.append("README missing make benchmark-ingestor-fast10-stress")
+    else:
+        readme_note = " (local .local/benchmark/README.md absent — docs check skipped)"
 
     if errors:
         print("check_benchmark_profiles: FAIL", file=sys.stderr)
@@ -50,7 +54,7 @@ def main() -> int:
 
     print(
         f"check_benchmark_profiles: PASS (fast10={EXPECTED['fast10.json']}, "
-        f"fast10-stress={EXPECTED['fast10-stress.json']})"
+        f"fast10-stress={EXPECTED['fast10-stress.json']}){readme_note}"
     )
     return 0
 

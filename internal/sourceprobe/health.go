@@ -202,13 +202,10 @@ func ReadHealthState(dir, datasetID string) (*HealthState, error) {
 
 // WriteHealthState persists health for a dataset.
 func WriteHealthState(dir string, state HealthState) error {
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
 	data, err := json.MarshalIndent(state, "", "  ")
 	if err != nil {
 		return err
 	}
 	data = append(data, '\n')
-	return os.WriteFile(filepath.Join(dir, state.DatasetID+".json"), data, 0o644)
+	return writeFileAtomic(filepath.Join(dir, state.DatasetID+".json"), data, 0o644)
 }

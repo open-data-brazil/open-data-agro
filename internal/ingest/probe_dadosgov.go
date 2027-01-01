@@ -157,6 +157,9 @@ func fetchDadosGovBrDataset(ctx context.Context, apiURL, slug string) (*dadosGov
 func expectedResourceFormat(entry catalog.RegistryEntry) string {
 	format := strings.ToUpper(strings.TrimSpace(entry.CKANResourceFormat))
 	if format == "" {
+		format = strings.ToUpper(strings.TrimSpace(string(entry.Format)))
+	}
+	if format == "" {
 		format = "CSV"
 	}
 	return format
