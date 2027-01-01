@@ -1,15 +1,14 @@
 ### Source health probe
 
-- Executed at: 2027-01-01T10:45:56Z
+- Executed at: 2027-01-01T23:02:17Z
 - Run date: 2027-01-01
 - Datasets probed: 131
 - OK: 130 · Warning: 1 · Critical: 0
-- Updated samples: 25
+- Updated samples: 26
 - Deprecated (2+ days): 0
 - Metadata-only confirmations: 0
 
 ### Source health alerts
 
-- **suframa.comercio-mercadorias-zfm** (warning, day 1): Possible link deprecation — official source unreachable after retries. (https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx: probe failed after 3 attempts: Get "https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx": dial tcp 161.148.164.31:443: i/o timeout)
-  - https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados/sao/copy2_of_RelatriodeNotasFiscaisVistoriadasporregiodecontroledaSuframa2021.xlsx
-  - https://www.gov.br/suframa/pt-br/acesso-a-informacao/dados-abertos/base-de-dados
+- **embrapa.agroapi-agrofit** (warning, day 1): Possible link deprecation — official source unreachable after retries. (https://www.agroapi.cnptia.embrapa.br/store/apis/info?name=AGROFIT&provider=agroapi&version=v1: probe failed after 3 attempts: Get "https://www.agroapi.cnptia.embrapa.br/store/apis/info?name=AGROFIT&provider=agroapi&version=v1": net/http: TLS handshake timeout)
+  - https://www.agroapi.cnptia.embrapa.br/store/apis/info?name=AGROFIT&provider=agroapi&version=v1
