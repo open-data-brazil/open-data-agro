@@ -46,4 +46,7 @@ func (n *Notifier) Notify(ctx context.Context, level slog.Level, message string,
 		return
 	}
 	defer func() { _ = resp.Body.Close() }()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		slog.Error("alert webhook rejected", "status", resp.StatusCode)
+	}
 }

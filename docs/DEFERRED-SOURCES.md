@@ -2,7 +2,7 @@
 
 These datasets were **removed from the active catalog** (`configs/catalog/`) on 2026-06-27 after manual validation (curl + ingestor `DownloadSource`). They are kept in `configs/catalog/_deferred/unreachable_sources.yaml` for reference only — the loader **skips** `_deferred/` paths, so neither the ingestor nor the source-health bot probes them.
 
-**Phase 51 re-audit (2026-06-27):** all nine entries below were probed again from CI network. **None** are ready for re-enable; see [`.local/phases/51-source-discovery-wave-5/DISCOVERY-REPORT-WAVE5.md`](../.local/phases/51-source-discovery-wave-5/DISCOVERY-REPORT-WAVE5.md) (local, gitignored).
+**Phase 51 re-audit (2026-06-27):** all nine entries below were probed again from CI network. **None** are ready for re-enable; see local, gitignored `.local/phases/51-source-discovery-wave-5/DISCOVERY-REPORT-WAVE5.md`.
 
 **Phase 57 re-audit (2026-06-27):** live probe via `make re-enable-deferred-mvp` — **0/9 re-enabled**. All YAML blockers unchanged; parser golden vectors pass (ready when URLs unblock). Discovery deferrals (`antt.tarifas-pedagio`, `inpe.cptec-indices-climaticos`, `embrapa.solos-brasil`) still blocked; `mapa.sigef-areas` re-enabled in Phase 52.
 

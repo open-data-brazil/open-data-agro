@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible defect in code, CI, docs, or data handling
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "For security vulnerabilities use SECURITY.md private advisories instead of a public issue."
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      placeholder: What is broken?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Include the exact command, dataset ID, and input if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Go version, OS, commit SHA, workflow run URL

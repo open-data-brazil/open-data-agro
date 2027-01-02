@@ -60,10 +60,18 @@ func renderCriticalAlerts(report *DailyReport) string {
 	b.WriteString("| Dataset | Days | Message | Endpoints |\n")
 	b.WriteString("|---------|------|---------|----------|\n")
 	for _, alert := range critical {
-		endpoints := strings.Join(alert.Endpoints, "<br>")
-		fmt.Fprintf(&b, "| `%s` | %d | %s | %s |\n", alert.DatasetID, alert.ConsecutiveFailureDays, alert.Message, endpoints)
+		endpoints := escapeMarkdownCell(strings.Join(alert.Endpoints, "<br>"))
+		fmt.Fprintf(&b, "| `%s` | %d | %s | %s |\n",
+			escapeMarkdownCell(alert.DatasetID), alert.ConsecutiveFailureDays, escapeMarkdownCell(alert.Message), endpoints)
 	}
 	return b.String()
+}
+
+func escapeMarkdownCell(value string) string {
+	value = strings.ReplaceAll(value, "\r\n", " ")
+	value = strings.ReplaceAll(value, "\n", " ")
+	value = strings.ReplaceAll(value, "\r", " ")
+	return strings.ReplaceAll(value, "|", `\|`)
 }
 
 func renderPRBody(report *DailyReport) string {

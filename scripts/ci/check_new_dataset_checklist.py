@@ -20,6 +20,8 @@ REQUIRED_SECTIONS = (
     "## 8. Phase reference doc",
     "## 9. Changelog",
     "## 10. Validation commands",
+    "make verify",
+    "make ci-docs-status",
     "check_official_sources_status.py",
     "conab.estimativa-graos",
 )

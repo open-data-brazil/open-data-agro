@@ -14,13 +14,17 @@ STALE_PHRASES = (
     "pnpm",
     "before writing the first line of code",
     "Per-dataset rows` — fill as implemented",
+    "47 catalog datasets",
+    "Go 1.22+",
 )
 
 REQUIRED_PHRASES = (
-    "Go 1.22+",
+    "Go 1.26+",
+    "make verify",
+    "make ci-docs-status",
     "make ci-collection-full-mvp",
     "check_official_sources_status.py",
-    "47 catalog datasets",
+    "131 catalog datasets",
 )
 
 

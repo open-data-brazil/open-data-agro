@@ -36,10 +36,7 @@ func main() {
 	}
 	defer repo.Close()
 
-	mvp := map[string]struct{}{
-		"conab.estimativa-graos":      {},
-		"conab.serie-historica-graos": {},
-	}
+	mvp := mvpDatasetIDs()
 
 	var seeded int
 	for _, entry := range reg.Entries() {
@@ -57,4 +54,11 @@ func main() {
 
 	fmt.Printf("seeded %d dataset(s) into catalog.dataset_registry (portal=%s)\n",
 		seeded, catalog.CONABSourcePortalURL)
+}
+
+func mvpDatasetIDs() map[string]struct{} {
+	return map[string]struct{}{
+		"conab.estimativa-graos":      {},
+		"conab.serie-historica-graos": {},
+	}
 }

@@ -178,7 +178,7 @@ ORDER BY table_name;
 
 ## Join-key indexes
 
-Created automatically when columns exist (aligned with [DATA-CROSSING-VISION](../.local/DATA-CROSSING-VISION.md)):
+Created automatically when columns exist (aligned with local `.local/DATA-CROSSING-VISION.md` planning notes):
 
 | Index suffix | Columns | Use |
 |--------------|---------|-----|

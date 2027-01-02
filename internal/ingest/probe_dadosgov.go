@@ -52,7 +52,7 @@ func dadosGovBrHeaders(slug string, post bool) map[string]string {
 		"Accept":          "application/json, text/plain, */*",
 		"Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8",
 		"Referer":         dadosGovBrPortalURL + slug,
-		"Origin":          "https://dados.gov.br",
+		"Origin":          dadosGovBrOrigin(),
 		"sec-fetch-site":  "same-origin",
 		"sec-fetch-mode":  "cors",
 		"sec-fetch-dest":  "empty",
@@ -61,6 +61,14 @@ func dadosGovBrHeaders(slug string, post bool) map[string]string {
 		headers["Content-Type"] = "application/json"
 	}
 	return headers
+}
+
+func dadosGovBrOrigin() string {
+	parsed, err := url.Parse(dadosGovBrPortalURL)
+	if err != nil || parsed.Scheme == "" || parsed.Host == "" {
+		return "https://dados.gov.br"
+	}
+	return parsed.Scheme + "://" + parsed.Host
 }
 
 // probeDadosGovBr falls back to the official Brazilian open data portal when

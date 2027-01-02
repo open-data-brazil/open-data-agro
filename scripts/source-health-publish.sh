@@ -56,6 +56,8 @@ main() {
     exit 0
   fi
 
+  git diff --cached --check
+
   commit_msg="$(read_commit_message)"
   git commit -m "${commit_msg}"
 

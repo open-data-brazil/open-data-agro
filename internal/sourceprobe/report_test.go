@@ -197,6 +197,32 @@ func TestPruneDailyArchives(t *testing.T) {
 	}
 }
 
+func TestRenderCriticalAlertsEscapesMarkdownTable(t *testing.T) {
+	alert := SourceAlert{
+		DatasetID:              "test|id",
+		Severity:               SeverityCritical,
+		Message:                "line1\nline2 | pipe",
+		Endpoints:              []string{"https://example.test/a|b", "https://example.test/c"},
+		ConsecutiveFailureDays: 2,
+	}
+	report := buildReport(
+		[]DatasetProbeOutcome{{DatasetID: "test|id"}},
+		[]SourceAlert{alert},
+		nil,
+		[]string{"test|id"},
+		"2026-12-31",
+	)
+	out := renderCriticalAlerts(report)
+	for _, want := range []string{`test\|id`, `line1 line2 \| pipe`, `a\|b<br>https://example.test/c`} {
+		if !strings.Contains(out, want) {
+			t.Fatalf("critical alerts missing escaped %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "line1\nline2") {
+		t.Fatalf("raw newline leaked into markdown table:\n%s", out)
+	}
+}
+
 func TestRenderJobSummaryCleanAndAlert(t *testing.T) {
 	clean := buildReport([]DatasetProbeOutcome{{
 		DatasetID: "test.clean",

@@ -1,8 +1,9 @@
-.PHONY: test lint build build-processor clean duckdb-install python-install dbt-deps dbt-build dbt-build-mercado dbt-build-mercado-precos dbt-build-mercado-prohort dbt-build-abastecimento dbt-build-anp dbt-build-armazenamento dbt-build-armazenamento-logistica dbt-build-agricultura-familiar dbt-build-ibge-localidades dbt-build-ibge-pam dbt-build-bcb-sgs dbt-build-cepea dbt-build-inmet-clima dbt-build-mdic-comex dbt-build-antt-pedagios dbt-build-mapa-zarc dbt-build-b3-futuros ibge-localidades-mvp ibge-localidades-live-smoke ibge-pam-mvp ci-ibge-pam-mvp inmet-clima-mvp bcb-sgs-mvp cepea-indicadores-mvp mdic-comex-mvp ci-mdic-comex-mvp dnit-antt-logistica-mvp ci-dnit-antt-logistica-mvp mapa-dados-mvp ci-mapa-dados-mvp b3-futuros-mvp ci-b3-futuros-mvp dbt-build-usda-psd usda-psd-mvp ci-usda-psd-mvp dbt-build-fao-faostat fao-faostat-mvp ci-fao-faostat-mvp dbt-build-worldbank-commodities worldbank-commodities-mvp ci-worldbank-commodities-mvp dbt-build-international-extended international-extended-mvp ci-international-extended-mvp dbt-build-br-new-sources br-new-sources-mvp ci-br-new-sources-mvp dbt-build-international-new-sources international-new-sources-mvp ci-international-new-sources-mvp dbt-build-br-sources-wave-2 br-sources-wave-2-mvp ci-br-sources-wave-2-mvp dbt-build-br-sources-wave-3 br-sources-wave-3-mvp ci-br-sources-wave-3-mvp dbt-build-international-sources-wave-2 international-sources-wave-2-mvp ci-international-sources-wave-2-mvp dbt-build-international-sources-wave-3 international-sources-wave-3-mvp ci-international-sources-wave-3-mvp ingestor-signoff-mvp ci-ingestor-signoff-mvp ingestor-signoff-wave-3-mvp ci-ingestor-signoff-wave-3-mvp verify-wave3-gold-manifest spot-check-wave3-duckdb dbt-build-noaa-climate noaa-climate-mvp ci-noaa-climate-mvp dbt-build-analytics-crossing analytics-crossing-mvp ci-analytics-crossing-mvp unified-db-sync ci-unified-db-sync seed-unified-db-gold anp-mvp ci-anp-mvp p1-collection-mvp ci-p1-collection-mvp collection-macro-mvp ci-collection-macro-mvp collection-full-mvp ci-collection-full-mvp ci-go ci-minio ci-validate-r2-env validate-r2-env validate-r2-env-live ci-delta-versioning ci-new-dataset-checklist ci-dbt ci-validate-codigo-ibge validate-codigo-ibge validate-codigo-ibge-lake benchmark-ingestor benchmark-ingestor-fast10 benchmark-ingestor-fast10-stress benchmark-ingestor-fast10-stress-clean migrate-install migrate-up migrate-down seed analytics-init analytics-smoke conab-reference conab-mvp conab-mercado-mvp conab-mercado-full-mvp conab-mercado-precos-mvp conab-mercado-precos-minimos-mvp conab-mercado-prohort-mvp conab-abastecimento-mvp conab-armazenamento-mvp conab-armazenamento-logistica-mvp conab-agricultura-familiar-mvp source-health-bot ci-source-health-bot source-health-publish re-enable-deferred-mvp ci-re-enable-deferred-mvp ci-docs-status vulncheck verify
+.PHONY: test lint build build-processor clean duckdb-install python-install dbt-deps dbt-build dbt-build-mercado dbt-build-mercado-precos dbt-build-mercado-prohort dbt-build-abastecimento dbt-build-anp dbt-build-armazenamento dbt-build-armazenamento-logistica dbt-build-agricultura-familiar dbt-build-ibge-localidades dbt-build-ibge-pam dbt-build-bcb-sgs dbt-build-cepea dbt-build-inmet-clima dbt-build-mdic-comex dbt-build-antt-pedagios dbt-build-mapa-zarc dbt-build-b3-futuros ibge-localidades-mvp ibge-localidades-live-smoke ibge-pam-mvp ci-ibge-pam-mvp inmet-clima-mvp bcb-sgs-mvp cepea-indicadores-mvp mdic-comex-mvp ci-mdic-comex-mvp dnit-antt-logistica-mvp ci-dnit-antt-logistica-mvp mapa-dados-mvp ci-mapa-dados-mvp b3-futuros-mvp ci-b3-futuros-mvp dbt-build-usda-psd usda-psd-mvp ci-usda-psd-mvp dbt-build-fao-faostat fao-faostat-mvp ci-fao-faostat-mvp dbt-build-worldbank-commodities worldbank-commodities-mvp ci-worldbank-commodities-mvp dbt-build-international-extended international-extended-mvp ci-international-extended-mvp dbt-build-br-new-sources br-new-sources-mvp ci-br-new-sources-mvp dbt-build-international-new-sources international-new-sources-mvp ci-international-new-sources-mvp dbt-build-br-sources-wave-2 br-sources-wave-2-mvp ci-br-sources-wave-2-mvp dbt-build-br-sources-wave-3 br-sources-wave-3-mvp ci-br-sources-wave-3-mvp dbt-build-international-sources-wave-2 international-sources-wave-2-mvp ci-international-sources-wave-2-mvp dbt-build-international-sources-wave-3 international-sources-wave-3-mvp ci-international-sources-wave-3-mvp ingestor-signoff-mvp ci-ingestor-signoff-mvp ingestor-signoff-wave-3-mvp ci-ingestor-signoff-wave-3-mvp verify-wave3-gold-manifest spot-check-wave3-duckdb dbt-build-noaa-climate noaa-climate-mvp ci-noaa-climate-mvp dbt-build-analytics-crossing analytics-crossing-mvp ci-analytics-crossing-mvp unified-db-sync ci-unified-db-sync seed-unified-db-gold anp-mvp ci-anp-mvp p1-collection-mvp ci-p1-collection-mvp collection-macro-mvp ci-collection-macro-mvp collection-full-mvp ci-collection-full-mvp ci-go ci-minio ci-validate-r2-env validate-r2-env validate-r2-env-live ci-delta-versioning ci-new-dataset-checklist ci-dbt ci-validate-codigo-ibge validate-codigo-ibge validate-codigo-ibge-lake benchmark-ingestor benchmark-ingestor-fast10 benchmark-ingestor-fast10-stress benchmark-ingestor-fast10-stress-clean migrate-install migrate-up migrate-down seed analytics-init analytics-smoke conab-reference conab-mvp conab-mercado-mvp conab-mercado-full-mvp conab-mercado-precos-mvp conab-mercado-precos-minimos-mvp conab-mercado-prohort-mvp conab-abastecimento-mvp conab-armazenamento-mvp conab-armazenamento-logistica-mvp conab-agricultura-familiar-mvp source-health-bot ci-source-health-bot source-health-publish re-enable-deferred-mvp ci-re-enable-deferred-mvp ci-docs-status vulncheck verify ci-shellcheck ci-python-compile
 
 BIN_DIR := bin
 DUCKDB_VERSION ?= 1.5.4
 GOLANGCI_LINT_VERSION ?= v2.12.2
+GOVULNCHECK_VERSION ?= latest
 LAKE_LOCAL_ROOT ?= ./lake
 LAKE_ABS := $(abspath $(LAKE_LOCAL_ROOT))
 DUCKDB_PATH ?= ./duckdb/open_data_agro.duckdb
@@ -89,9 +90,15 @@ test:
 	go test ./...
 
 vulncheck:
-	go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+	go run golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION) ./...
 
-verify: test lint vulncheck ci-docs-status
+ci-shellcheck:
+	find scripts -name '*.sh' -print0 | xargs -0 shellcheck -f gcc
+
+ci-python-compile:
+	python3 -m compileall -q scripts
+
+verify: test lint vulncheck ci-docs-status ci-shellcheck ci-python-compile
 
 # Mirror GitHub Actions CI jobs locally (see .github/workflows/ci.yml).
 ci-go: duckdb-install python-install
@@ -1343,6 +1350,8 @@ ci-docs-status:
 	python3 scripts/ci/check_benchmark_profiles.py
 	python3 scripts/ci/check_prohort_official_reference.py
 	python3 scripts/ci/check_phase6_quality_docs.py
+	python3 scripts/ci/check_docs_links.py
+	python3 scripts/ci/check_workflow_permissions.py
 
 source-health-publish:
 	bash scripts/source-health-publish.sh

@@ -1,7 +1,7 @@
 # New Project Checklist
 
-> Pre-coding checklist — **updated 2026-06-26** after collection sprint (Phases 0–19).  
-> Status: **Go local-first platform operational** — 47 catalog datasets with offline `make *-mvp` and CI gates.
+> Pre-coding checklist — **updated 2027-01-02** after collection waves and source-health hardening.  
+> Status: **Go local-first platform operational** — 131 catalog datasets with offline `make *-mvp` and CI gates.
 
 ---
 
@@ -39,30 +39,32 @@
 
 ## Official sources
 
-- [x] **Source catalog** — [OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md) (47 datasets, `**Pn — implemented**` status)
+- [x] **Source catalog** — [OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md) (131 active datasets, `**Pn — implemented**` status)
 - [x] **Per-dataset rows** — synced with `configs/catalog/`; gate: `python3 scripts/ci/check_official_sources_status.py`
 
 ---
 
 ## Agent harness
 
-- [x] **Harness installed** — `agent-rules/`, `agent-harness/`, `.cursor/rules/`
-- [x] **AGENTS.md** — project entry point
+- [x] **Harness optional** — `agent-rules/`, `agent-harness/`, `.cursor/rules/` are local/gitignored and not shipped
+- [x] **AGENTS.md** — project entry point (README/AGENTS explain the optional local harness)
 
 ---
 
 ## Implementation readiness
 
-- [x] **Toolchain** — **Go 1.22+**, DuckDB, dbt, Python quality scripts (see [ROADMAP.md](ROADMAP.md) stack table)
+- [x] **Toolchain** — **Go 1.26+**, DuckDB 1.5.4, dbt-core 1.11.11 / dbt-duckdb 1.12+, Python quality scripts (see [CI.md](CI.md))
 - [x] **Repo layout** — `cmd/ingestor`, `cmd/processor`, `internal/`, `dbt/`, `expectations/`, `lake/` local-first
 - [x] **Golden test vectors** — `internal/*/testdata/` + `go test ./internal/ingest/`
-- [x] **CI pipeline** — [`.github/workflows/ci.yml`](../.github/workflows/ci.yml); local mirror: `make ci-go`, `make ci-dbt`
+- [x] **CI pipeline** — [`.github/workflows/ci.yml`](../.github/workflows/ci.yml); local mirrors: `make verify`, `make ci-go`, `make ci-dbt`, `make ci-docs-status`
 
 **Collection sprint exit gates:**
 
 ```bash
 make collection-full-mvp      # local
 make ci-collection-full-mvp   # offline CI (also in GitHub Actions dbt job)
+make verify                   # fast local quality gate
+make ci-docs-status           # documentation and checklist consistency
 ```
 
 ---

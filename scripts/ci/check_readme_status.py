@@ -44,6 +44,7 @@ def main() -> int:
         f"{count} catalog datasets",
         "make ci-collection-full-mvp",
         "make ci-go",
+        "make verify",
         "make source-health-bot",
         "docs/ROADMAP.md",
         "docs/SOURCE-HEALTH.md",

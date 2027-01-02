@@ -22,6 +22,7 @@ for _ in $(seq 1 30); do
 done
 if ! curl -sf http://localhost:9000/minio/health/live >/dev/null 2>&1; then
   echo "run_minio_integration: MinIO did not become healthy" >&2
+  docker compose logs --tail=50 minio >&2 || true
   exit 1
 fi
 

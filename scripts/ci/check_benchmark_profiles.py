@@ -30,6 +30,16 @@ def main() -> int:
             errors.append(f"missing profile: {path}")
             continue
         profile = json.loads(path.read_text(encoding="utf-8"))
+        datasets = profile.get("datasets") if isinstance(profile, dict) else None
+        if not isinstance(datasets, list) or not datasets:
+            errors.append(f"{name}: missing non-empty datasets list")
+            continue
+        for item in datasets:
+            if isinstance(item, str) and item.strip():
+                continue
+            if isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"].strip():
+                continue
+            errors.append(f"{name}: invalid dataset entry {item!r}")
         got = count_datasets(profile)
         if got != expected:
             errors.append(f"{name}: expected {expected} datasets, got {got}")

@@ -13,6 +13,9 @@
 | [GLOSSARY.md](GLOSSARY.md) | Ubiquitous language — use these terms in code |
 | [OFFICIAL-SOURCES.md](OFFICIAL-SOURCES.md) | Primary sources per dataset (MAPA, IBGE, CONAB, INMET) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Module layout, layers, design patterns |
+| [CI.md](CI.md) | GitHub Actions workflows and local verification mirrors |
+| [TROUBLESHOOTING.md](TROUBLESHOOTING.md) | Common local/CI failures and upstream quirks |
+| [adr/README.md](adr/README.md) | Architecture Decision Records index and template |
 | [API-CONTRACT.md](API-CONTRACT.md) | Public API contract (functions, types, errors) |
 | [ROADMAP.md](ROADMAP.md) | Phases and priorities |
 | [POSTGRES-UNIFIED-SYNC.md](POSTGRES-UNIFIED-SYNC.md) | Gold marts → PostgreSQL `analytics` schema (Stage G) |

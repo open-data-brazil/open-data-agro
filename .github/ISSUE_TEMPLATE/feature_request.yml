@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a focused improvement to the toolkit, catalog, CI, or docs
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or gap
+      description: What is hard, missing, or unreliable today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Smallest change that solves the problem. New datasets must cite an official source.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked docs/ROADMAP.md and existing issues
+          required: true
+        - label: This proposal uses an official source (required for new datasets)

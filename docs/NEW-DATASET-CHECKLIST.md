@@ -82,6 +82,8 @@ Reference implementation: **`conab.estimativa-graos`** (Phases 10 + collection p
 ```bash
 go test ./internal/ingest -run Golden -count=1
 make <your-mvp-target>
+make verify
+make ci-docs-status
 python3 scripts/ci/check_official_sources_status.py
 ```
 

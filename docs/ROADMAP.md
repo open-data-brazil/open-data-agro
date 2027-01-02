@@ -148,7 +148,7 @@
 
 **Ingestor expansion (`.local/`):**
 
-- Phase 32 — source discovery ✅ — [SOURCE-DISCOVERY-CATALOG.md](../.local/SOURCE-DISCOVERY-CATALOG.md) (local, gitignored)
+- Phase 32 — source discovery ✅ — local, gitignored `.local/SOURCE-DISCOVERY-CATALOG.md`
 - Phase 33 — collection hardening ✅ — [DATA-HISTORY-RANGES.md](DATA-HISTORY-RANGES.md) · `make ci-collection-hardening-mvp`
 - Phase 34 — BR logistics extended ✅ — ANTT volume + receita · `make ci-br-logistica-extended-mvp`
 - Phase 35 — BR comex extended ✅ — MDIC import + export UF + diesel · `make ci-mdic-comex-extended-mvp`

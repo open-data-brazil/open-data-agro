@@ -343,6 +343,24 @@ func TestExpectedResourceFormatFallsBackToEntryFormat(t *testing.T) {
 	}
 }
 
+func TestDadosGovBrOriginDerivesFromPortalURL(t *testing.T) {
+	orig := dadosGovBrPortalURL
+	t.Cleanup(func() { dadosGovBrPortalURL = orig })
+
+	dadosGovBrPortalURL = "https://dados.gov.br/dados/conjuntos-dados/"
+	if got := dadosGovBrOrigin(); got != "https://dados.gov.br" {
+		t.Fatalf("origin: got %q want https://dados.gov.br", got)
+	}
+	dadosGovBrPortalURL = "http://127.0.0.1:1234/dados/conjuntos-dados/"
+	if got := dadosGovBrOrigin(); got != "http://127.0.0.1:1234" {
+		t.Fatalf("origin: got %q want http://127.0.0.1:1234", got)
+	}
+	dadosGovBrPortalURL = "://bad-url"
+	if got := dadosGovBrOrigin(); got != "https://dados.gov.br" {
+		t.Fatalf("fallback origin: got %q", got)
+	}
+}
+
 func TestSelectDadosGovBrResourceNoMatch(t *testing.T) {
 	dataset := &dadosGovBrDataset{
 		Resources: []json.RawMessage{

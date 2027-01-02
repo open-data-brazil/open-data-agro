@@ -20,6 +20,7 @@ make verify                   # fast gate: tests + lint + govulncheck + docs sta
 make ci-go                    # Go tests + GE integration
 make ci-dbt                   # full offline pipeline mirror (dbt + collection)
 make collection-full-mvp      # local sprint exit (all collection MVPs)
+make ci-docs-status           # README / docs links / checklist consistency
 make source-health-bot        # probe all official source links
 ```
 

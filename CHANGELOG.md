@@ -28,6 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Docs integrity and contributor workflow** — fixed five broken relative links, added `check_docs_links.py` (211 links) and `check_workflow_permissions.py` to `ci-docs-status`; added ADR template/index, `docs/CI.md`, `docs/TROUBLESHOOTING.md`, bug/feature issue templates, `.gitattributes`, and refreshed stale NEW-PROJECT-CHECKLIST dataset/toolchain counts.
+- **Test coverage for untested packages** — added unit tests for `alerts`, `antaq`, `copernicus`, `db`, `embrapa`, `japan`, `mexico`, `sagis`, `wto`, `cmd/processor`, and `cmd/seed`, plus markdown escaping, Origin derivation, healthy no-retry, and retry-classification tests.
+- **CI and local gate hardening** — `GOVULNCHECK_VERSION` Make variable; CI security job calls `make vulncheck`; added `ci-shellcheck` and Python `compileall` gates to `make verify` and CI; publish script runs `git diff --cached --check`; MinIO health failures dump container logs; benchmark profile schema validation added.
+- **Small runtime fixes** — Markdown table escaping for `CRITICAL-ALERTS.md`, dynamic `Origin` header for `dados.gov.br` fallback, non-2xx webhook delivery logging, and `connection refused` retry classification for ANTAQ and Embrapa clients.
 - **Source-health second-pass retry** — datasets that fail the first probe pass are retried once in a bounded 2-minute pass to absorb transient network errors; workflow timeout raised to 20 minutes.
 - **Atomic report/state writes** — source-health reports, docs, health states, and probe outcomes now use temp-file + rename writes so interruptions cannot leave partial JSON/Markdown.
 - **Source-health robustness** — `dados_gov_br_slug` fallback format now falls back to the catalog `format` (XLSX/CSV/etc.), `Run` validates `run_date`, generated maintenance guidance documents fallback fields/commands, and retry classification has table-driven tests.

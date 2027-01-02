@@ -58,6 +58,8 @@ Branch naming: `feat/`, `fix/`, `docs/`, `test/`, `chore/`
 
 ### 4. Verify
 
+See [docs/CI.md](docs/CI.md) for workflow triggers and the full local mirror matrix. Run the relevant checks before opening a PR:
+
 ```bash
 make verify                # fast gate: tests + lint + govulncheck + docs status
 make build
@@ -101,7 +103,7 @@ Security researchers: see severity table in [SECURITY.md](SECURITY.md).
 Required checklist for new/changed datasets:
 
 - [ ] Row in [docs/OFFICIAL-SOURCES.md](docs/OFFICIAL-SOURCES.md)
-- [ ] Business rules in [docs/DATA-RULES.md](docs/DATA-RULES.md) (when created)
+- [ ] Business rules in `docs/DATA-RULES.md` (when created)
 - [ ] Use case in `docs/use-cases/` (if new dataset type)
 - [ ] Golden vectors in `tests/vectors/`
 - [ ] Public API in [docs/API-CONTRACT.md](docs/API-CONTRACT.md)

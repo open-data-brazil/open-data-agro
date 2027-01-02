@@ -66,4 +66,4 @@ main branch
 | 2026-06 | Private security advisories via GitHub | [SECURITY.md](../SECURITY.md) |
 | 2026-06 | Agent harness from br-validators / GoodPracticesForLLMSandAgents | [AGENTS.md](../AGENTS.md) |
 
-Future architectural decisions: add ADR in `docs/adr/` using [agent-rules/11-documentation-and-glossary/adr-template.md](../agent-rules/11-documentation-and-glossary/adr-template.md).
+Future architectural decisions: add ADR in `docs/adr/` using [ADR-TEMPLATE.md](adr/ADR-TEMPLATE.md) and list it in [docs/adr/README.md](adr/README.md).
